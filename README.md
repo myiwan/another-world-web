@@ -1,7 +1,10 @@
+ANOTHER WORLD INTERPRETER HTML5 / JAVASCRIPT
 
-This is a fork of Fabien Sanglard's project, itself a fork of Gregory Montoir's original implementation, almost completely rewritten with a cleaner architecture and better code readability in mind, primarily for educational purposes.
+Il s'agit d'un « fork » du projet de Gregory Montoir. 
 
 https://github.com/cyxx/another_js
+
+Ce « fork » contient un débuggeur, un explorateur des objets et l'affichage des 4 buffers du jeu.
 
 LICENSE
 
