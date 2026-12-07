@@ -6,6 +6,19 @@ https://github.com/cyxx/another_js
 
 Ce « fork » contient un débuggeur, un explorateur des objets et l'affichage des 4 buffers du jeu.
 
+Menu principale :
+
+<img width="1873" height="945" alt="image" src="https://github.com/user-attachments/assets/94865f8c-13d2-48da-be5b-aa11e7b0a867" />
+
+Jeu avec le debuggeur et les 4 bufffers :
+
+<img width="1873" height="945" alt="image" src="https://github.com/user-attachments/assets/4084f217-a984-425e-bac8-42bf4e0f5fef" />
+
+Explorateur de formes :
+
+<img width="1873" height="945" alt="image" src="https://github.com/user-attachments/assets/98070fa1-dda5-44fa-b7cb-66a30f43cb9f" />
+
+
 LICENSE
 
 The source code is released under the terms of the GNU General Public License 2.0.
