@@ -1,6 +1,8 @@
 
 This is a fork of Fabien Sanglard's project, itself a fork of Gregory Montoir's original implementation, almost completely rewritten with a cleaner architecture and better code readability in mind, primarily for educational purposes.
 
+https://github.com/cyxx/another_js
+
 LICENSE
 
 The source code is released under the terms of the GNU General Public License 2.0.
