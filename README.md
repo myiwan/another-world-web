@@ -18,6 +18,10 @@ Explorateur de formes :
 
 <img width="1873" height="945" alt="image" src="https://github.com/user-attachments/assets/98070fa1-dda5-44fa-b7cb-66a30f43cb9f" />
 
+Explorateur de formes avec poses de points d'arrêt :
+
+<img width="1879" height="959" alt="image" src="https://github.com/user-attachments/assets/ea5269a6-7b42-4f45-b086-d499731ebe76" />
+
 
 LICENSE
 
