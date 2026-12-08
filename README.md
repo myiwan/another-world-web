@@ -10,6 +10,7 @@ Cette version enrichit le projet original avec plusieurs fonctionnalités dédi�
 
 - **Débogueur** : permet d'analyser l'exécution des scripts du jeu et d'utiliser des points d'arrêt (*breakpoints*).
 - **Explorateur de formes** : permet de parcourir et d'examiner les différentes formes graphiques utilisées dans le jeu.
+    Cet outil peut être utilisé de manière indépendante, en utiisant le fichier **explorateur_aw.html** 
 - **Visualisation des buffers** : affichage des quatre buffers graphiques du jeu.
 
 ### Scripts des niveaux
@@ -36,14 +37,19 @@ Le script prend en entrée une archive contenant les fichiers de données du jeu
 - L'archive contenant les fichiers de données du jeu doit obligatoirement être au format **.zip**.
 - Le fichier généré doit impérativement être nommé **aw_data.js**. Ce nom est celui attendu par le code source de l'interpréteur. Si vous souhaitez utiliser un nom différent, vous devrez également modifier le code source afin de l'adapter.
 
-### Exemple : Démo DOS
-
 Les fichiers de données peuvent être convertis à l'aide de la commande suivante :
 
 python3 extract_dos.py another_world_pc.zip > aw_data.js
 
 Une fois la conversion terminée, le fichier **aw_data.js** doit se trouver dans le même répertoire que le jeu pour pouvoir être utilisé par l'interpréteur.
 
+## CONFIGURATION REQUISE
+
+L'utilisation de cet interpréteur nécessite un navigateur Web récent, compatible avec les technologies HTML5 et JavaScript modernes.
+
+Les tests de fonctionnement ont été effectués avec **Mozilla Firefox version 157**.
+
+Il est donc recommandé d'utiliser une version récente de votre navigateur afin de garantir un fonctionnement optimal du programme.
 
 ## Captures d'écran
 
