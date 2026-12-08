@@ -1,4 +1,5 @@
 # ANOTHER WORLD INTERPRETER – HTML5 / JAVASCRIPT
+### Eric Chahi.
 
 Il s'agit d'un **fork du projet original développé par Grégory Montoir** :
 
@@ -72,6 +73,15 @@ Il est donc recommandé d'utiliser une version récente de votre navigateur afin
 ### Débogueur avec le point d'arrêt (adresse 0x2267)
 
 <img width="1879" height="959" alt="Débogueur avec point d'arrêt" src="https://github.com/user-attachments/assets/368011c6-c7cf-4d29-9fd1-7a953b3a01e8" />
+
+## CRÉDITS
+
+Un grand merci à :
+
+- **Éric Chahi**, bien évidemment, créateur de ce jeu mythique, sorti en 1991.
+- **Grégory Montoir**, qui a procédé à la rétro-ingénierie de la machine virtuelle originale et développé une implémentation complète et moderne de celle-ci.
+
+Merci également à tous ceux qui contribuent à préserver et à faire vivre ce jeu exceptionnel.
 
 ## LICENSE
 
