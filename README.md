@@ -73,8 +73,6 @@ Il est donc recommandé d'utiliser une version récente de votre navigateur afin
 
 <img width="1879" height="959" alt="Débogueur avec point d'arrêt" src="https://github.com/user-attachments/assets/368011c6-c7cf-4d29-9fd1-7a953b3a01e8" />
 
----
-
 ## LICENSE
 
 The source code is released under the terms of the **GNU General Public License v2.0 (GPL-2.0)**.
