@@ -4,7 +4,7 @@ Il s'agit d'un « fork » du projet de Gregory Montoir.
 
 https://github.com/cyxx/another_js
 
-Ce « fork » contient un débuggeur, un explorateur des objets et l'affichage des 4 buffers du jeu.
+Ce « fork » contient un débuggeur, un explorateur de formes et l'affichage des 4 buffers du jeu.
 
 Menu principale :
 
