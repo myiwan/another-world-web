@@ -1,5 +1,4 @@
 # ANOTHER WORLD INTERPRETER – HTML5 / JAVASCRIPT
-### Eric Chahi.
 
 Il s'agit d'un **fork du projet original développé par Grégory Montoir** :
 
