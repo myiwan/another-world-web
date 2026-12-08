@@ -47,7 +47,7 @@ Une fois la conversion terminée, le fichier **aw_data.js** doit se trouver dans
 
 L'utilisation de cet interpréteur nécessite un navigateur Web récent, compatible avec les technologies HTML5 et JavaScript modernes.
 
-Les tests de fonctionnement ont été effectués avec **Mozilla Firefox version 157**.
+Les tests de fonctionnement ont été effectués avec **Mozilla Firefox**.
 
 Il est donc recommandé d'utiliser une version récente de votre navigateur afin de garantir un fonctionnement optimal du programme.
 
