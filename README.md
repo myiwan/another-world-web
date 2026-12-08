@@ -22,7 +22,28 @@ L'outil est également fourni dans ce projet.
 
 [Consulter le code source de disasm.cpp](https://github.com/cyxx/rawgl/tree/master/tools/disasm)
 
----
+
+## FICHIERS DE DONNÉES
+
+Les fichiers de données originaux du jeu ne pouvant pas être librement distribués, vous devrez extraire et convertir les fichiers à partir de votre propre copie du jeu.
+
+Cette opération peut être réalisée à l'aide du script **extract_dos.py** présent dans ce projet.
+
+Le script prend en entrée une archive contenant les fichiers de données du jeu et génère un fichier JavaScript (`.js`) qui doit être intégré à la page HTML principale.
+
+**Important :**
+
+- L'archive contenant les fichiers de données du jeu doit obligatoirement être au format **.zip**.
+- Le fichier généré doit impérativement être nommé **aw_data.js**. Ce nom est celui attendu par le code source de l'interpréteur. Si vous souhaitez utiliser un nom différent, vous devrez également modifier le code source afin de l'adapter.
+
+### Exemple : Démo DOS
+
+Les fichiers de données peuvent être convertis à l'aide de la commande suivante :
+
+python3 extract_dos.py another_world_pc.zip > aw_data.js
+
+Une fois la conversion terminée, le fichier **aw_data.js** doit se trouver dans le même répertoire que le jeu pour pouvoir être utilisé par l'interpréteur.
+
 
 ## Captures d'écran
 
