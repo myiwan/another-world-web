@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Another World — Explorateur de formes</title>
+<style>
+  /* Points d'arrêt du debugger */
+.item.breakpoint {
+    background: #542323;
+    border-left: 4px solid #ff4545;
+    color: #fff;
+}
+
+.item.breakpoint::before {
+    content: "● ";
+    color: #ff4545;
+}
+
+.item.breakpoint:hover {
+    background: #713030;
+}
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#d8e5e5;font:14px system-ui, sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#0b1118;border-bottom:1px solid #29444b}h1{font-size:20px;letter-spacing:3px;margin:0;color:#e8f4f2}header p{margin:2px 0 0;color:#7f9b9d;font-size:12px}.toolbar,.buttons,.overlays,.stepbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}label{color:#a9c1c1}select,input,button{background:#17262e;color:#dce9e8;border:1px solid #34535a;border-radius:4px;padding:6px}button{cursor:pointer}button:hover,.tab.active{border-color:#5cc2bd;background:#1b3c42}main{display:grid;grid-template-columns:minmax(260px,1fr) minmax(400px,1.7fr) minmax(280px,1fr);gap:10px;padding:10px;height:calc(100vh - 105px);min-height:500px}.panel{background:#151f27;border:1px solid #2b444b;border-radius:7px;padding:10px;min-width:0;display:flex;flex-direction:column;overflow:hidden}h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#67c4bd;margin:0 0 9px}.controls{display:grid;gap:6px}.controls input,.controls select{width:100%}.muted{color:#8ba5a7;font-size:12px;line-height:1.5}.scroll{overflow:auto;min-height:0}.list{margin-top:7px}.item{padding:7px;border-bottom:1px solid #263941;cursor:pointer;font:12px ui-monospace,monospace}.item:hover,.item.selected{background:#174047}.item small{color:#7e9c9e}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.canvas-wrap{background:#05090c;border:1px solid #34535a;display:flex;justify-content:center;align-items:center;flex:1;min-height:180px;overflow:auto}canvas{width:min(100%,960px);height:auto;image-rendering:pixelated;background:#080d12}.overlays{padding:8px 0}.overlays label{font-size:12px}.stepbar{padding:4px 0}.stepbar input{flex:1}.info{white-space:pre-wrap;background:#0d151b;border:1px solid #263c43;border-radius:4px;padding:8px;min-height:60px;font-size:12px;color:#b9cece}.tabs{display:flex;gap:4px;margin-bottom:8px}.tab{flex:1}.tabpage{display:flex;flex-direction:column;min-height:0;flex:1}.hidden{display:none!important}.tree-node{padding:4px 3px 4px calc(5px + var(--depth)*15px);border-bottom:1px solid #22343b;font:12px ui-monospace,monospace;display:flex;gap:5px;align-items:center}.tree-node button{padding:1px 5px}.tree-node .jump{border:0;background:transparent;padding:2px;text-align:left;flex:1}.tree-node .jump.sel{color:#65d2c8}.tree-node .muted{font-size:10px}.right select{width:100%}footer{height:28px;padding:5px 14px;color:#84a2a3;background:#0b1118;border-top:1px solid #263e45;font-size:12px}body.expanded main{grid-template-columns:0 minmax(500px,1fr) 0}body.expanded .left,body.expanded .right{visibility:hidden;padding:0;border:0}body.expanded .center{grid-column:1/4}.center{transition:all .15s}@media(max-width:950px){main{grid-template-columns:1fr;height:auto}.panel{min-height:320px}.center{min-height:500px}header{align-items:flex-start;gap:10px;flex-direction:column}}
+.filepick{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #42616a;border-radius:6px;background:#172832;cursor:pointer}.filepick input{max-width:180px;color:#d8e5e5}
+</style>
+</head>
+<body>
+<header><div><h1>ANOTHER WORLD</h1><p>Explorateur de formes · portage HTML5 / JavaScript</p></div>
+<div class="toolbar">
+<label>Partie <select id="part"></select></label>
+<label>Banque <select id="bank"><option value="1">Banque 1</option><option value="2">Banque 2</option></select></label>
+<label>Palette <select id="palette"><option value="0">Amiga</option><option value="1">EGA</option><option value="2">VGA</option></select></label><label>N° palette <input id="paletteNum" type="number" min="0" max="31" value="0" style="width:58px"></label>
+<label class="filepick">Charger aw_data.js <input id="awFile" type="file" accept=".js,text/javascript"></label><button id="reload">Recharger</button>
+</div></header>
+<main id="layout">
+<aside class="panel left">
+<h2>Catalogue</h2>
+<div class="controls">
+<input id="search" placeholder="Rechercher une adresse (ex. 1A20)">
+<select id="filter"><option value="all">Toutes les formes</option><option value="roots">Racines</option><option value="drawn">Dessinées par bytecode</option><option value="variable">Position variable</option><option value="reused">Réutilisées</option><option value="unused">Non référencées / non dessinées</option></select>
+<select id="type"><option value="all">Tous types</option><option value="comp">Assemblages</option><option value="poly">Polygones</option></select>
+<select id="sort"><option value="offset">Adresse</option><option value="leaves">Nombre de feuilles</option><option value="depth">Profondeur</option><option value="refs">Références</option><option value="uses">Usages bytecode</option></select>
+</div>
+<div id="stats" class="muted"></div><div id="catalogue" class="scroll list"></div>
+</aside>
+<section class="panel center">
+<div class="section-head"><h2>Aperçu</h2><div class="buttons">
+<button id="expand">Agrandir</button><button id="zoomOut">−</button><span id="zoomLabel">×3</span><button id="zoomIn">+</button><button id="fit">Ajuster</button><button id="png">Exporter PNG</button></div></div>
+<div class="canvas-wrap"><canvas id="preview" width="320" height="200"></canvas></div>
+<div class="overlays">
+<label><input type="checkbox" id="boxes"> Boîtes</label><label><input type="checkbox" id="vertices"> Sommets</label><label><input type="checkbox" id="contours"> Contours</label>
+<label>Explosion <input id="explode" type="range" min="0" max="100" value="0"></label>
+<label>Niveau <select id="level"><option value="99">Tout</option><option value="0">Racine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+</div>
+<div class="stepbar"><button id="first">|◀</button><button id="prev">◀</button><input id="step" type="range" min="0" max="0" value="0"><button id="next">▶</button><button id="last">▶|</button><span id="stepText">0 / 0</span></div>
+<div id="info" class="info">Choisis une forme dans le catalogue.</div>
+</section>
+<aside class="panel right">
+<div class="tabs"><button class="tab active" data-tab="tree">Hiérarchie</button><button class="tab" data-tab="reuse">Réutilisation</button><button class="tab" data-tab="bytecode">Bytecode</button></div>
+<div id="tab-tree" class="tabpage">
+<div class="buttons"><button id="checkAll">Tout afficher</button><button id="uncheckAll">Tout masquer</button><button id="isolate">Isoler</button></div>
+<div id="tree" class="scroll tree"></div>
+</div>
+<div id="tab-reuse" class="tabpage hidden"><select id="reuseMode"><option value="parents">Parents de la sélection</option><option value="shared">Plus réutilisées</option><option value="duplicates">Doublons géométriques</option></select><p id="reuseInfo" class="muted"></p><div id="reuseList" class="scroll list"></div></div>
+<div id="tab-bytecode" class="tabpage hidden"><p id="bcInfo" class="muted"></p><div id="bcList" class="scroll list"></div></div>
+</aside>
+</main>
+<footer id="status">Chargement…</footer>
+<script>
+/* genere par tools/make_data_js.py - ne pas modifier a la main */
+window.AW_PARTS = {"16000":{"palette":"14","bytecode":"15","polygons1":"16","polygons2":null,"vars":{}},"16001":{"palette":"17","bytecode":"18","polygons1":"19","polygons2":null,"vars":{"188":16,"198":128,"242":6000,"220":33,"228":20}},"16002":{"palette":"1a","bytecode":"1b","polygons1":"1c","polygons2":"11","vars":{"188":16,"0":10,"1":7,"2":4,"4":64,"5":7,"6":99,"7":186,"8":134,"10":11,"11":12,"12":13,"13":15,"14":16,"15":17,"16":-1,"17":99,"18":19,"19":20,"20":21,"21":27,"22":29,"23":33,"24":-1,"25":98,"30":21,"31":13,"32":20,"33":13,"34":4,"35":7,"36":3,"37":186,"38":134,"39":186,"40":134,"45":114,"46":62,"55":10823,"84":129,"198":128,"199":7,"220":33,"228":20,"242":4000,"248":56,"250":1,"254":128,"255":2}},"16003":{"palette":"1d","bytecode":"1e","polygons1":"1f","polygons2":"11","vars":{"0":20,"1":7,"2":4,"4":64,"5":7,"6":99,"7":186,"8":134,"10":11,"11":12,"12":13,"13":15,"14":16,"15":17,"16":-1,"17":99,"18":19,"19":20,"20":21,"21":27,"22":29,"23":33,"24":-1,"25":98,"30":17,"31":29,"32":13,"33":12,"34":4,"35":7,"36":3,"37":186,"38":134,"39":186,"40":134,"45":114,"46":62,"55":11050,"84":129,"188":16,"198":128,"199":16,"220":33,"228":20,"242":4000,"248":56,"250":1,"254":128,"255":2}},"16004":{"palette":"20","bytecode":"21","polygons1":"22","polygons2":"11","vars":{"0":30,"1":7,"2":4,"4":64,"5":7,"6":99,"7":186,"8":134,"10":11,"11":12,"12":13,"13":15,"14":16,"15":17,"16":-1,"17":99,"18":19,"19":20,"20":21,"21":27,"22":29,"23":33,"24":-1,"25":98,"30":12,"31":21,"32":21,"33":13,"34":4,"35":7,"36":3,"37":186,"38":134,"39":186,"40":134,"45":114,"46":62,"55":11303,"84":129,"188":16,"198":128,"199":4,"220":33,"228":20,"242":4000,"248":56,"250":1,"254":128,"255":2}},"16005":{"palette":"23","bytecode":"24","polygons1":"25","polygons2":"11","vars":{"0":31,"1":7,"2":4,"4":64,"5":7,"6":99,"7":186,"8":134,"10":11,"11":12,"12":13,"13":15,"14":16,"15":17,"16":-1,"17":99,"18":19,"19":20,"20":21,"21":27,"22":29,"23":33,"24":-1,"25":98,"30":21,"31":11,"32":20,"33":16,"34":4,"35":7,"36":3,"37":186,"38":134,"39":186,"40":134,"45":114,"46":62,"55":10333,"84":129,"188":16,"198":128,"199":7,"220":33,"228":20,"242":4000,"248":56,"250":1,"254":128,"255":2}},"16006":{"palette":"26","bytecode":"27","polygons1":"28","polygons2":"11","vars":{"0":35,"1":7,"2":4,"4":64,"5":7,"6":99,"7":186,"8":134,"10":11,"11":12,"12":13,"13":15,"14":16,"15":17,"16":-1,"17":99,"18":19,"19":20,"20":21,"21":27,"22":29,"23":33,"24":-1,"25":98,"30":15,"31":33,"32":21,"33":12,"34":4,"35":7,"36":3,"37":186,"38":134,"39":186,"40":134,"45":114,"46":62,"55":12535,"84":129,"188":16,"198":128,"199":6,"220":33,"228":20,"242":4000,"248":56,"250":1,"254":128,"255":2}},"16007":{"palette":"29","bytecode":"2a","polygons1":"2b","polygons2":"11","vars":{"0":60,"1":7,"2":4,"4":64,"5":7,"6":99,"7":186,"8":134,"10":11,"11":12,"12":13,"13":15,"14":16,"15":17,"16":-1,"17":99,"18":19,"19":20,"20":21,"21":27,"22":29,"23":33,"24":-1,"25":98,"30":21,"31":15,"32":12,"33":20,"34":4,"35":7,"36":3,"37":186,"38":134,"39":186,"40":134,"45":114,"46":62,"55":10206,"84":129,"188":16,"198":128,"199":13,"220":33,"228":20,"242":4000,"248":56,"250":1,"254":128,"255":2}},"16008":{"palette":"7d","bytecode":"7e","polygons1":"7f","polygons2":null,"vars":{}}};
+</script>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const PARTS=[
+[16000,"Protection"],[16001,"Introduction"],[16002,"Eau"],[16003,"Prison"],
+[16004,"Cité"],[16005,"Arène"],[16006,"Luxe"],[16007,"Final"],[16008,"Mot de passe"]
+];
+const OP_LEN={0:4,1:3,2:3,3:4,4:3,5:1,6:1,7:3,8:4,9:4,11:3,12:4,13:2,14:3,15:3,16:2,17:1,18:6,19:3,20:4,21:4,22:4,23:4,24:6,25:3,26:6};
+const S={part:16002,bank:1,pal:0,data:null,code:null,assets:null,nodes:new Map(),order:[],roots:[],draws:[],palettes:[],dups:[],stats:{},off:-1,prims:[],hidden:new Set(),scale:3,step:0,expanded:false};
+const canvas=$("preview"),ctx=canvas.getContext("2d");
+ctx.imageSmoothingEnabled=false;
+const hex=n=>Number(n).toString(16).toUpperCase().padStart(4,"0");
+const tr=n=>Math.trunc(n);
+// Les ressources compressées sont importées depuis aw_data.js par le sélecteur.
+let EMB = null;
+const AW_PARTS = window.AW_PARTS;
+async function json(path){
+ if(path === "data/parts.json" && EMB) return EMB.parts;
+ throw Error("Charge d’abord le fichier aw_data.js.");
+}
+async function bytes(id){
+ if(id == null) return new Uint8Array();
+ if(EMB && EMB.rawRes && EMB.rawRes[id]) return EMB.rawRes[id];
+ throw Error(`Ressource ${id} absente. Vérifie le fichier aw_data.js.`);
+}
+async function inflateResource(base64, expectedSize, id){
+ if(typeof DecompressionStream === "undefined")
+  throw Error("Ce navigateur ne prend pas en charge DecompressionStream. Utilise une version récente de Firefox.");
+ const binary = atob(base64);
+ const compressed = new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++) compressed[i]=binary.charCodeAt(i);
+ const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate"));
+ const raw = new Uint8Array(await new Response(stream).arrayBuffer());
+ if(expectedSize && raw.length !== expectedSize)
+  throw Error(`Taille incorrecte pour la ressource ${id} : ${raw.length} au lieu de ${expectedSize}.`);
+ return raw;
+}
+async function importAwDataFile(file){
+ if(!file) return;
+ setStatus("Lecture de aw_data.js…");
+ const source = await file.text();
+ const encoded = new Map(), sizes = new Map();
+ const dataRe = /\bconst\s+data([0-9a-f]+)\s*=\s*["']([^"']+)["']\s*;/gi;
+ const sizeRe = /\bconst\s+size([0-9a-f]+)\s*=\s*(\d+)\s*;/gi;
+ let match;
+ while((match=dataRe.exec(source))) encoded.set(match[1].toLowerCase(), match[2]);
+ while((match=sizeRe.exec(source))) sizes.set(match[1].toLowerCase(), Number(match[2]));
+ if(encoded.size === 0) throw Error("Aucune ressource dataXX n’a été trouvée dans ce fichier.");
+ const rawRes = Object.create(null);
+ const ids = [...encoded.keys()];
+ let done = 0;
+ for(const id of ids){
+  const expected = sizes.get(id);
+  if(!expected) throw Error(`Taille size${id} absente dans aw_data.js.`);
+  rawRes[id] = await inflateResource(encoded.get(id), expected, id);
+  done++;
+  if(done % 5 === 0 || done === ids.length) setStatus(`Décompression des ressources : ${done}/${ids.length}…`);
+ }
+ // Vérifie que toutes les ressources nécessaires aux parties sont présentes.
+ for(const [part, desc] of Object.entries(AW_PARTS)){
+  for(const key of ["palette","bytecode","polygons1","polygons2"]){
+   const id=desc[key];
+   if(id != null && !rawRes[String(id).toLowerCase()])
+    throw Error(`Ressource ${id} requise par la partie ${part} absente de aw_data.js.`);
+  }
+ }
+ EMB = {parts:AW_PARTS, rawRes};
+ setStatus(`aw_data.js chargé : ${ids.length} ressources décompressées.`);
+ await loadPart();
+}
+function setStatus(t){$("status").textContent=t}
+function nodeBase(off){return {off,type:"unk",size:1,refs:new Map(),ref_count:0,depth:0,leaves:0,uses:[],uses_var:false,pal:-1,dup:-1}}
+function scanBank(data,code,bank){
+ S.data=data;S.nodes=new Map();S.order=[];S.roots=[];S.draws=[];S.palettes=[];S.dups=[];
+ let off=0,ok=true;
+ while(off<data.length){
+  const c=data[off],nd=nodeBase(off);let size=1,valid=true;
+  if(c>=0xc0){
+   if(off+4>data.length)valid=false;
+   else {const n=data[off+3];if(off+4+n*2>data.length)valid=false;
+    else {nd.type="poly";nd.color=c&63;nd.w=data[off+1];nd.h=data[off+2];nd.count=n;nd.pts=[];
+     for(let i=0;i<n;i++)nd.pts.push([data[off+4+i*2],data[off+5+i*2]]);
+     size=4+n*2;}}
+  }else if((c&63)===2){
+   if(off+4>data.length)valid=false;
+   else {const n=data[off+3];let p=off+4;nd.parts=[];
+    for(let i=0;i<=n;i++){
+     if(p+4>data.length){valid=false;break}
+     const addr=(data[p]<<8)|data[p+1],x=data[p+2],y=data[p+3];p+=4;
+     let color=-1;if(addr&0x8000){if(p+2>data.length){valid=false;break}color=data[p]&127;p+=2}
+     nd.parts.push({addr:(addr<<1)&0xfffe,x,y,color,bad:false});
+    }
+    if(valid){nd.type="comp";nd.x0=data[off+1];nd.y0=data[off+2];size=p-off;}
+   }
+  }else valid=false;
+  if(!valid){ok=false;nd.type="unk";size=1}
+  nd.size=size;S.nodes.set(off,nd);S.order.push(off);off+=size;
+ }
+ S.scanOk=ok;
+ // Graph links
+ for(const off of S.order){const n=S.nodes.get(off);if(n.type!=="comp")continue;
+  for(const p of n.parts){const target=S.nodes.get(p.addr);if(target){target.ref_count++;target.refs.set(off,(target.refs.get(off)||0)+1)}else p.bad=true;}
+ }
+ for(const off of S.order)if(S.nodes.get(off).ref_count===0)S.roots.push(off);
+ // Depth / leaf count, with cycle guard
+ function measure(off,guard=new Set()){
+  const n=S.nodes.get(off);if(n.measured)return;
+  if(n.type!=="comp"){n.depth=0;n.leaves=n.type==="poly"?1:0;n.measured=true;return}
+  if(guard.has(off))return;guard.add(off);let d=0,l=0;
+  for(const p of n.parts){if(S.nodes.has(p.addr)){measure(p.addr,guard);const t=S.nodes.get(p.addr);d=Math.max(d,t.depth+1);l+=t.leaves}}
+  guard.delete(off);n.depth=Math.max(1,d);n.leaves=l;n.measured=true;
+ }
+ for(const off of S.order)measure(off);
+ scanBytecode(code,bank);
+ attachUses();
+ findDuplicates();
+ computeStats();
+}
+function b(code,i){return i>=0&&i<code.length?code[i]:0}
+function scanBytecode(code,bank){
+ let pc=0;
+ while(pc<code.length){
+  const op=code[pc];let o=pc+1;
+  if(op&128){S.draws.push({pc,bank:1,off:(((op<<8)|b(code,o))<<1)&65534,xvar:false,yvar:false});pc+=4;continue}
+  if(op&64){
+   const off=((((b(code,o)<<8)|b(code,o+1))<<1)&65534);let xv=false,yv=false,which=1;o+=2;o++; // x
+   if(!(op&32)){if(!(op&16))o++;else xv=true}
+   o++; // y
+   if(!(op&8)){if(!(op&4))o++;else yv=true}
+   if(!(op&2)){if(op&1)o++}
+   else {if(op&1)which=2;else o++}
+   S.draws.push({pc,bank:which,off,xvar:xv,yvar:yv});pc=o;continue;
+  }
+  if(op===11)S.palettes.push([pc,b(code,o)]);
+  if(op===10){const cond=b(code,o);o+=2;if((cond&128)||(cond&64)===0)o++;else o+=2;pc=o+2;continue}
+  pc+=OP_LEN[op]||1;
+ }
+}
+function paletteAt(pc){let r=-1;for(const p of S.palettes){if(p[0]<=pc)r=p[1];else break}return r}
+function attachUses(){for(const d of S.draws){if(d.bank!==S.bank)continue;const n=S.nodes.get(d.off);if(!n)continue;n.uses.push(d.pc);if(d.xvar||d.yvar)n.uses_var=true;if(n.pal<0)n.pal=paletteAt(d.pc)}}
+function findDuplicates(){
+ const groups=new Map();
+ for(const off of S.order){const n=S.nodes.get(off);let key;
+  if(n.type==="poly")key=["P",n.w,n.h,...n.pts.map(p=>p.join(","))].join(";");
+  else if(n.type==="comp")key=["C",n.x0+","+n.y0,...n.parts.map(p=>`${p.addr}:${p.x},${p.y}:${p.color}`)].join(";");
+  else continue;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(off);
+ }
+ S.dups=[...groups.values()].filter(g=>g.length>1).sort((a,b)=>b.length-a.length||a[0]-b[0]);
+ S.dups.forEach((g,i)=>g.forEach(off=>S.nodes.get(off).dup=i));
+}
+function computeStats(){let polys=0,comps=0,reused=0,maxref=0,maxdepth=0,drawn=0;
+ for(const off of S.order){const n=S.nodes.get(off);if(n.type==="poly")polys++;if(n.type==="comp")comps++;if(n.ref_count>1)reused++;maxref=Math.max(maxref,n.ref_count);maxdepth=Math.max(maxdepth,n.depth);if(n.uses.length)drawn++}
+ S.stats={polys,comps,roots:S.roots.length,reused,maxref,maxdepth,drawn,dup_groups:S.dups.length,size:S.data.length};
+}
+function capture(off){
+ const out=[],chain=[];
+ function draw(at,color,zoom,x,y,depth){
+  if(depth>80)return;const n=S.nodes.get(at);if(!n)return;
+  if(n.type==="poly"){
+   const forced=(color&128)===0;if(!forced)color=n.color;
+   const w=tr(n.w*zoom/64),h=tr(n.h*zoom/64),x1=tr(x-w/2),y1=tr(y-h/2);
+   const vx=n.pts.map(p=>x1+tr(p[0]*zoom/64)),vy=n.pts.map(p=>y1+tr(p[1]*zoom/64));
+   out.push({off:at,color:color&127,forced,chain:[...chain],vx,vy,point:n.count===4&&w===0&&h<=1,x1,y1,w,h,depth});
+  }else if(n.type==="comp"){
+   const x0=tr(x-n.x0*zoom/64),y0=tr(y-n.y0*zoom/64);
+   n.parts.forEach((p,i)=>{const xx=tr(x0+p.x*zoom/64),yy=tr(y0+p.y*zoom/64);chain.push(i);draw(p.addr,p.color<0?255:p.color,zoom,xx,yy,depth+1);chain.pop()});
+  }
+ }
+ draw(off,255,64,160,100,0);return out;
+}
+function makeKey(chain){return chain.join(".")}
+function drawPixelLine(x0,y0,x1,y1,color){
+ x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
+ let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,err=dx+dy;
+ ctx.fillStyle=color;
+ while(true){
+  ctx.fillRect(x0,y0,1,1);
+  if(x0===x1&&y0===y1)break;
+  const e2=2*err;
+  if(e2>=dy){err+=dy;x0+=sx}
+  if(e2<=dx){err+=dx;y0+=sy}
+ }
+}
+// Remplissage par scanlines entières
+function fillPolygonRaster(xs,ys,color){
+ const n=Math.min(xs.length,ys.length);
+ if(n<3)return;
+ let minY=Infinity,maxY=-Infinity;
+ for(let i=0;i<n;i++){minY=Math.min(minY,ys[i]);maxY=Math.max(maxY,ys[i])}
+ minY=Math.floor(minY);maxY=Math.ceil(maxY);
+ ctx.fillStyle=color;
+ for(let y=minY;y<maxY;y++){
+  const scanY=y+0.5,intersections=[];
+  for(let i=0,j=n-1;i<n;j=i++){
+   const x1=xs[j],y1=ys[j],x2=xs[i],y2=ys[i];
+   if((y1<=scanY&&y2>scanY)||(y2<=scanY&&y1>scanY))
+    intersections.push(x1+(scanY-y1)*(x2-x1)/(y2-y1));
+  }
+  intersections.sort((a,b)=>a-b);
+  for(let i=0;i+1<intersections.length;i+=2){
+   const left=Math.ceil(intersections[i]-0.5);
+   const right=Math.ceil(intersections[i+1]-0.5);
+   if(right>left)ctx.fillRect(left,y,right-left,1);
+  }
+ }
+}
+function render(){
+ ctx.imageSmoothingEnabled=false;
+ ctx.clearRect(0,0,320,200);
+ ctx.fillStyle="#080d12";ctx.fillRect(0,0,320,200);
+ if(S.off<0){ctx.fillStyle="#789";ctx.fillText("Sélectionne une forme",90,100);return}
+ const visible=S.prims.filter(p=>!S.hidden.has(makeKey(p.chain))&&(S.level===99||p.depth<=S.level));
+ const explode=+$("explode").value/100;
+ for(const p of visible){
+  const cx=p.vx.reduce((a,b)=>a+b,0)/Math.max(1,p.vx.length);
+  const cy=p.vy.reduce((a,b)=>a+b,0)/Math.max(1,p.vy.length);
+  const factor=explode*(p.depth+1)*1.6;
+  const vx=p.vx.map(v=>Math.round(v+(cx-160)*factor/100));
+  const vy=p.vy.map(v=>Math.round(v+(cy-100)*factor/100));
+  const palette=S.paletteColors||Array.from({length:16},(_,i)=>`hsl(${i*23},45%,50%)`);
+  const col=palette[p.color&15]||"#fff";
+  if($("boxes").checked){
+   ctx.fillStyle="rgba(255,255,255,.35)";
+   const bx=Math.round(p.x1),by=Math.round(p.y1),bw=Math.max(1,Math.round(p.w)),bh=Math.max(1,Math.round(p.h));
+   ctx.fillRect(bx,by,bw,1);ctx.fillRect(bx,by+bh-1,bw,1);
+   ctx.fillRect(bx,by,1,bh);ctx.fillRect(bx+bw-1,by,1,bh);
+  }
+  if(p.point){ctx.fillStyle=col;ctx.fillRect(Math.round(p.x1),Math.round(p.y1),1,1);continue}
+  if(vx.length>=3){
+   fillPolygonRaster(vx,vy,col);
+   if($("contours").checked)
+    for(let i=0;i<vx.length;i++)drawPixelLine(vx[i],vy[i],vx[(i+1)%vx.length],vy[(i+1)%vx.length],"rgba(255,255,255,.8)");
+  }
+  if($("vertices").checked){
+   ctx.fillStyle="#fff";
+   for(let i=0;i<vx.length;i++)ctx.fillRect(vx[i],vy[i],2,2);
+  }
+ }
+}
+function paletteRGB(){
+ const p=S.assets.palette, n=+$("palette").value, pn=Math.max(0,Math.min(31,+$("paletteNum").value||0)), base=(n===0?0:1024)+pn*32;
+ const colors=[];
+ for(let i=0;i<16;i++){const c=(p[base+i*2]<<8)|p[base+i*2+1];
+  if(n===1){const ega=[0,0,0, 0,0,170, 0,170,0, 0,170,170, 170,0,0, 170,0,170, 170,85,0, 170,170,170, 85,85,85, 85,85,255, 85,255,85, 85,255,255, 255,85,85, 255,85,255, 255,255,85, 255,255,255];const ix=((c>>12)&15)*3;colors.push(`rgb(${ega[ix]||0},${ega[ix+1]||0},${ega[ix+2]||0})`)}
+  else colors.push(`rgb(${((c>>8)&15)*17},${((c>>4)&15)*17},${(c&15)*17})`);
+ }
+ S.paletteColors=colors;
+}
+function refreshCatalogue(){
+ const q=$("search").value.trim().toLowerCase().replace(/^0x/,""),f=$("filter").value,t=$("type").value,sort=$("sort").value;
+ let arr=S.order.filter(off=>{const n=S.nodes.get(off);if(t!=="all"&&n.type!==t)return false;
+  if(f==="roots"&&n.ref_count!==0)return false;if(f==="drawn"&&!n.uses.length)return false;
+  if(f==="variable"&&!n.uses_var)return false;if(f==="reused"&&n.ref_count<=1)return false;
+  if(f==="unused"&&(n.ref_count!==0||n.uses.length!==0))return false;
+  return !q||hex(off).toLowerCase().includes(q);
+ });
+ if(sort!=="offset"){const k={leaves:"leaves",depth:"depth",refs:"ref_count",uses:null}[sort];arr.sort((a,b)=>{const na=S.nodes.get(a),nb=S.nodes.get(b);const va=sort==="uses"?na.uses.length:na[k],vb=sort==="uses"?nb.uses.length:nb[k];return vb-va||a-b})}
+ $("catalogue").innerHTML="";for(const off of arr){const n=S.nodes.get(off),el=document.createElement("div");el.className="item"+(off===S.off?" selected":"");
+  el.innerHTML=`${hex(off)} &nbsp;${n.type==="comp"?"C":n.type==="poly"?"P":"?"} <small> f${n.leaves} · p${n.depth} · r${n.ref_count} · b${n.uses.length}</small>`;
+  el.onclick=()=>selectShape(off);$("catalogue").appendChild(el)}
+ $("stats").textContent=`${arr.length} / ${S.order.length} formes · ${S.stats.polys} polygones · ${S.stats.comps} assemblages · ${S.stats.dup_groups} groupes de doublons`;
+}
+function selectShape(off){S.off=off;S.hidden.clear();S.selectedKey="";const autoPal=S.nodes.get(off).pal;if(autoPal>=0){$("paletteNum").value=autoPal}paletteRGB();S.prims=capture(off);S.step=S.prims.length;$("step").max=Math.max(0,S.prims.length);$("step").value=S.step;$("stepText").textContent=`${S.step} / ${S.prims.length}`;refreshCatalogue();buildTree();updateInfo();refreshReuse();refreshBytecode();render()}
+function buildTree(){
+ const root=$("tree");root.innerHTML="";if(S.off<0)return;
+ let rendered=0;function add(off,chain,depth,parentSeen){
+  if(rendered++>=2500)return;
+  const n=S.nodes.get(off);if(!n)return;const key=makeKey(chain);
+  const row=document.createElement("div");row.className="tree-node";row.style.setProperty("--depth",depth);
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!S.hidden.has(key);cb.title="Afficher/masquer cette occurrence";cb.onchange=()=>{if(cb.checked)S.hidden.delete(key);else S.hidden.add(key);render()};
+  const jump=document.createElement("button");jump.className="jump"+(key===S.selectedKey?" sel":"");jump.textContent=`${hex(off)} ${n.type==="comp"?"Assemblage":"Polygone"} · ${n.leaves} feuille(s)`;
+  jump.onclick=()=>{S.selectedKey=key;updateInfo();buildTree()};
+  row.append(cb,jump);root.appendChild(row);
+  if(n.type==="comp"&&!parentSeen.has(off)&&depth<40){const seen=new Set(parentSeen);seen.add(off);n.parts.forEach((p,i)=>{if(S.nodes.has(p.addr)&&rendered<2500)add(p.addr,[...chain,i],depth+1,seen)})}
+ }
+ add(S.off,[],0,new Set());if(rendered>=2500){const note=document.createElement("p");note.className="muted";note.textContent="Arbre tronqué à 2 500 occurrences pour préserver les performances.";root.appendChild(note)}
+}
+function updateInfo(){if(S.off<0)return;const n=S.nodes.get(S.off);let t=`Forme 0x${hex(S.off)} · ${n.type==="comp"?"assemblage":"polygone"} · ${n.size} octets · ${n.leaves} feuilles · profondeur ${n.depth}\nRéférencée ${n.ref_count} fois · dessinée ${n.uses.length} fois par le bytecode`;
+ if(n.pal>=0)t+=` · palette ${n.pal}`;if(n.dup>=0)t+=`\nGéométrie identique à ${S.dups[n.dup].length-1} autre(s) forme(s).`;
+ $("info").textContent=t;S.selectedKey=S.selectedKey||""}
+function refreshReuse(){
+ const mode=$("reuseMode").value;let arr=[],txt="";
+ if(mode==="parents"&&S.off>=0){const n=S.nodes.get(S.off),parents=[...n.refs.keys()].sort((a,b)=>a-b);txt=`0x${hex(S.off)} est référencée par ${parents.length} composite(s), ${n.ref_count} fois au total.`;arr=parents.map(o=>[o,`0x${hex(o)} · composite ×${n.refs.get(o)}`])}
+ else if(mode==="shared"){arr=S.order.filter(o=>S.nodes.get(o).ref_count>1).sort((a,b)=>S.nodes.get(b).ref_count-S.nodes.get(a).ref_count).slice(0,60).map(o=>[o,`0x${hex(o)} · ${S.nodes.get(o).ref_count} références`]);txt=`Formes les plus réutilisées (${arr.length} affichées).`}
+ else if(mode==="duplicates"){arr=S.dups.slice(0,80).map(g=>[g[0],`${g.length} copies : ${g.slice(0,4).map(hex).join(" ")}${g.length>4?" …":""}`]);txt=`${S.dups.length} groupes de géométrie identique.`}
+ $("reuseInfo").textContent=txt;$("reuseList").innerHTML="";arr.forEach(([off,label])=>{const d=document.createElement("div");d.className="item";d.textContent=label;d.onclick=()=>selectShape(off);$("reuseList").appendChild(d)});
+}
+const COND_NAMES = ["==", "!=", ">", ">=", "<", "<=", "?", "?"];
+
+function bcByte(pc) {
+    return pc >= 0 && pc < S.code.length ? S.code[pc] : 0;
+}
+
+function bcWord(pc) {
+    return (bcByte(pc) << 8) | bcByte(pc + 1);
+}
+
+function bcVar(n) {
+    return "v" + n.toString(16).toUpperCase().padStart(2, "0");
+}
+
+function bcSigned(n, bits) {
+    const sign = 1 << (bits - 1);
+    return (n & (sign - 1)) - (n & sign);
+}
+
+function bcStringPreview(num) {
+    let s = "";
+
+    if (typeof strings_fr !== "undefined" && num in strings_fr) {
+        s = strings_fr[num];
+    } else if (typeof strings_en !== "undefined" && num in strings_en) {
+        s = strings_en[num];
+    }
+
+    s = String(s).replace(/\n/g, " ");
+
+    if (s.length > 28) s = s.substring(0, 28) + "...";
+
+    return s;
+}
+
+function disasmBytecode(pc) {
+    const op = bcByte(pc);
+    let o = pc + 1;
+    let text = "";
+
+    let off, x, y, xs, ys, zs, which;
+    let a, b, c, d, n;
+
+    // Dessin direct : adresse compacte sur 16 bits
+    if (op & 0x80) {
+        off = (((op << 8) | bcByte(o)) << 1) & 0xfffe;
+        o++;
+
+        x = bcByte(o++);
+        y = bcByte(o++);
+
+        text = "draw_shape poly1:0x" + hex(off) +
+            " x=" + x + " y=" + y;
+    }
+
+    // Dessin avec paramètres étendus
+    else if (op & 0x40) {
+        off = (bcWord(o) << 1) & 0xfffe;
+        o += 2;
+
+        x = bcByte(o++);
+
+        if ((op & 0x20) === 0) {
+            if ((op & 0x10) === 0) {
+                x = (x << 8) | bcByte(o++);
+                xs = String(x);
+            } else {
+                xs = bcVar(x);
+            }
+        } else {
+            if (op & 0x10) x += 256;
+            xs = String(x);
+        }
+
+        y = bcByte(o++);
+
+        if ((op & 8) === 0) {
+            if ((op & 4) === 0) {
+                y = (y << 8) | bcByte(o++);
+                ys = String(y);
+            } else {
+                ys = bcVar(y);
+            }
+        } else {
+            ys = String(y);
+        }
+
+        which = "poly1";
+        zs = "64";
+
+        if ((op & 2) === 0) {
+            if (op & 1) zs = bcVar(bcByte(o++));
+        } else {
+            if (op & 1) {
+                which = "poly2";
+            } else {
+                zs = String(bcByte(o++));
+            }
+        }
+
+        text = "draw_shape " + which +
+            ":0x" + hex(off) +
+            " x=" + xs +
+            " y=" + ys +
+            " zoom=" + zs;
+    }
+
+    // Instructions classiques
+    else {
+        switch (op) {
+
+        case 0x00:
+            text = "set " + bcVar(bcByte(o)) +
+                ", " + bcSigned(bcWord(o + 1), 16);
+            o += 3;
+            break;
+
+        case 0x01:
+            text = "mov " + bcVar(bcByte(o)) +
+                ", " + bcVar(bcByte(o + 1));
+            o += 2;
+            break;
+
+        case 0x02:
+            text = "add " + bcVar(bcByte(o)) +
+                ", " + bcVar(bcByte(o + 1));
+            o += 2;
+            break;
+
+        case 0x03:
+            text = "add " + bcVar(bcByte(o)) +
+                ", " + bcSigned(bcWord(o + 1), 16);
+            o += 3;
+            break;
+
+        case 0x04:
+            text = "call 0x" + hex(bcWord(o));
+            o += 2;
+            break;
+
+        case 0x05:
+            text = "ret";
+            break;
+
+        case 0x06:
+            text = "yield";
+            break;
+
+        case 0x07:
+            text = "jmp 0x" + hex(bcWord(o));
+            o += 2;
+            break;
+
+        case 0x08:
+            text = "install_task " + bcByte(o) +
+                ", 0x" + hex(bcWord(o + 1));
+            o += 3;
+            break;
+
+        case 0x09:
+            text = "jmp_nz " + bcVar(bcByte(o)) +
+                ", 0x" + hex(bcWord(o + 1)) +
+                " (vN -= 1)";
+            o += 3;
+            break;
+
+        case 0x0a:
+            a = bcByte(o);
+            b = bcByte(o + 1);
+            o += 2;
+
+            if (a & 0x80) {
+                c = bcVar(bcByte(o++));
+            } else if (a & 0x40) {
+                c = String(bcSigned(bcWord(o), 16));
+                o += 2;
+            } else {
+                c = String(bcByte(o++));
+            }
+
+            d = bcWord(o);
+            o += 2;
+
+            text = "jmp_cond " + bcVar(b) +
+                " " + COND_NAMES[a & 7] +
+                " " + c + ", 0x" + hex(d);
+            break;
+
+        case 0x0b:
+            text = "set_palette " + (bcWord(o) >> 8);
+            o += 2;
+            break;
+
+        case 0x0c:
+            a = bcByte(o + 2);
+
+            c = "etat=" + a;
+            if (a === 2) c = "supprimer";
+            else if (a === 1) c = "geler";
+            else if (a === 0) c = "activer";
+
+            text = "change_tasks_state " +
+                bcByte(o) + ".." + bcByte(o + 1) +
+                ", " + c;
+
+            o += 3;
+            break;
+
+        case 0x0d:
+            text = "select_page " + bcByte(o++);
+            break;
+
+        case 0x0e:
+            text = "fill_page " + bcByte(o) +
+                ", color=" + bcByte(o + 1);
+            o += 2;
+            break;
+
+        case 0x0f:
+            text = "copy_page src=" + bcByte(o) +
+                ", dst=" + bcByte(o + 1);
+            o += 2;
+            break;
+
+        case 0x10:
+            text = "update_display page=" + bcByte(o++);
+            break;
+
+        case 0x11:
+            text = "remove_task";
+            break;
+
+        case 0x12:
+            n = bcWord(o);
+
+            text = "draw_string #" + n +
+                " x=" + bcByte(o + 2) +
+                " y=" + bcByte(o + 3) +
+                " color=" + bcByte(o + 4) +
+                ' "' + bcStringPreview(n) + '"';
+
+            o += 5;
+            break;
+
+        case 0x13:
+            text = "sub " + bcVar(bcByte(o)) +
+                ", " + bcVar(bcByte(o + 1));
+            o += 2;
+            break;
+
+        case 0x14:
+            text = "and " + bcVar(bcByte(o)) +
+                ", 0x" + hex(bcWord(o + 1));
+            o += 3;
+            break;
+
+        case 0x15:
+            text = "or " + bcVar(bcByte(o)) +
+                ", 0x" + hex(bcWord(o + 1));
+            o += 3;
+            break;
+
+        case 0x16:
+            text = "shl " + bcVar(bcByte(o)) +
+                ", " + (bcWord(o + 1) & 15);
+            o += 3;
+            break;
+
+        case 0x17:
+            text = "shr " + bcVar(bcByte(o)) +
+                ", " + (bcWord(o + 1) & 15);
+            o += 3;
+            break;
+
+        case 0x18:
+            text = "play_sound #" + bcWord(o) +
+                " freq=" + bcByte(o + 2) +
+                " vol=" + bcByte(o + 3) +
+                " chan=" + bcByte(o + 4);
+            o += 5;
+            break;
+
+        case 0x19:
+            n = bcWord(o);
+
+            text = "load_resource " + n;
+
+            if (n > 16000) {
+                text += " (partie " + (n - 16000) + ")";
+            } else if (typeof bitmaps !== "undefined" && n in bitmaps) {
+                text += " (bitmap)";
+            }
+
+            o += 2;
+            break;
+
+        case 0x1a:
+            text = "play_music #" + bcWord(o) +
+                " period=" + bcWord(o + 2) +
+                " pos=" + bcByte(o + 4);
+            o += 5;
+            break;
+
+        default:
+            text = ".byte 0x" + op.toString(16).toUpperCase();
+        }
+    }
+
+    return {
+        text: text,
+        len: o - pc
+    };
+}
+
+const debuggerBreakpoints = new Set();
+
+window.addEventListener("message", function(event) {
+    const msg = event.data;
+
+    if (!msg || msg.source !== "AW_DEBUGGER") return;
+
+    if (msg.action === "breakpoints") {
+        debuggerBreakpoints.clear();
+
+        msg.breakpoints.forEach(pc => {
+            debuggerBreakpoints.add(Number(pc));
+        });
+
+        refreshBytecode();
+    }
+});
+
+function debuggerHasBreakpoint(pc) {
+    return debuggerBreakpoints.has(pc);
+}
+
+function toggleDebuggerBreakpoint(pc) {
+    window.parent.postMessage({
+        source: "AW_EXPLORER",
+        action: "toggleBreakpoint",
+        pc: pc
+    }, "*");
+}
+
+function refreshBytecode() {
+    const n = S.nodes.get(S.off);
+    if (!n) return;
+
+    $("bcInfo").textContent =
+        `Forme 0x${hex(S.off)} : ${n.uses.length} usage(s) ` +
+        `dans le bytecode de la partie ${S.part}, banque ${S.bank}. ` +
+        (n.pal >= 0 ? "Palette initiale : " + n.pal + ". " : "") +
+        (n.uses_var ? "Position variable détectée." : "") +
+        " Clique sur une instruction pour poser ou retirer un point d'arrêt.";
+
+    const list = $("bcList");
+    list.innerHTML = "";
+
+    n.uses.slice(0, 300).forEach(pc => {
+        const d = disasmBytecode(pc);
+
+        const raw = Array.from(
+            S.code.slice(pc, pc + d.len)
+        ).map(v =>
+            v.toString(16).toUpperCase().padStart(2, "0")
+        ).join(" ");
+
+        const row = document.createElement("div");
+
+        row.className =
+            "item" +
+            (debuggerHasBreakpoint(pc) ? " breakpoint" : "");
+
+        row.textContent =
+            hex(pc) + "   " +
+            d.text + "   [" + raw + "]";
+
+        row.title =
+            "Adresse bytecode : 0x" + hex(pc) +
+            "\nCliquer pour activer/désactiver le point d'arrêt.";
+
+        row.onclick = () => toggleDebuggerBreakpoint(pc);
+
+        list.appendChild(row);
+    });
+
+    if (n.uses.length > 300) {
+        const more = document.createElement("div");
+        more.className = "muted";
+        more.textContent =
+            `${n.uses.length - 300} autres usages non affichés.`;
+
+        list.appendChild(more);
+    }
+}
+async function loadPart(){
+ try{
+  S.part=+$("part").value;S.bank=+$("bank").value;
+  const p=await json("data/parts.json"),desc=p[String(S.part)];if(!desc)throw Error("Partie inconnue");
+  const [palette,code,bank1,bank2]=await Promise.all([bytes(desc.palette),bytes(desc.bytecode),bytes(desc.polygons1),bytes(desc.polygons2)]);
+  S.assets={palette,code};S.code=code;$("paletteNum").value=0;const blob=S.bank===1?bank1:bank2;
+  scanBank(blob,code,S.bank);paletteRGB();S.off=-1;S.prims=[];S.hidden.clear();S.selectedKey="";
+  refreshCatalogue();render();$("info").textContent="Choisis une forme dans le catalogue.";
+  $("tree").innerHTML="";$("reuseInfo").textContent="";$("reuseList").innerHTML="";$("bcInfo").textContent="";$("bcList").innerHTML="";
+  setStatus(`Partie ${S.part}, banque ${S.bank} : ${blob.length} octets · ${S.order.length} formes · balayage ${S.scanOk?"valide":"avec anomalies"}`);
+ }catch(e){setStatus("Erreur : "+e.message);console.error(e)}
+}
+function drawStep(){const max=S.prims.length;S.step=Math.max(0,Math.min(max,+$("step").value));$("stepText").textContent=`${S.step} / ${max}`;
+ const all=S.prims;const shown=all.slice(0,S.step);S.prims=shown;render();S.prims=all}
+function exportPNG(){const a=document.createElement("a");a.download=`another_world_${S.part}_${S.bank}_${hex(S.off)}.png`;a.href=canvas.toDataURL("image/png");a.click()}
+function fit(){S.scale=3;$("zoomLabel").textContent="×"+S.scale}
+function setup() {
+
+    // Réception des messages du debugger du jeu
+    window.addEventListener("message", function(event) {
+        const msg = event.data;
+
+        if (!msg || msg.source !== "AW_DEBUGGER") return;
+
+        if (msg.action === "breakpoints") {
+            debuggerBreakpoints.clear();
+
+            msg.breakpoints.forEach(pc => {
+                debuggerBreakpoints.add(Number(pc));
+            });
+
+            refreshBytecode();
+        }
+    });
+
+    // Demande des points d'arrêt déjà présents dans le jeu
+    // Dans la fonction setup() de explorateur_aw.html :
+    if (window.parent && window.parent !== window) {
+        // Premier essai immédiat
+        window.parent.postMessage({
+            source: "AW_EXPLORER",
+            action: "getBreakpoints"
+        }, "*");
+
+        // Second essai de sécurité après 300ms au cas où le parent chargeait
+        setTimeout(() => {
+            window.parent.postMessage({
+                source: "AW_EXPLORER",
+                action: "getBreakpoints"
+            }, "*");
+        }, 300);
+    }
+
+    // Remplissage de la liste des parties
+    PARTS.forEach(([id, name]) => {
+        const o = document.createElement("option");
+        o.value = id;
+        o.textContent = `${id} · ${name}`;
+        $("part").appendChild(o);
+    });
+
+    $("part").value = S.part;
+
+    // Import de aw_data.js
+    $("awFile").addEventListener("change", async e => {
+        try {
+            await importAwDataFile(e.target.files && e.target.files[0]);
+        }
+        catch(err) {
+            setStatus("Erreur d’import : " + err.message);
+            console.error(err);
+        }
+    });
+
+    ["part", "bank", "palette"].forEach(id => {
+        $(id).onchange = () => {
+            if (EMB) loadPart();
+        };
+    });
+
+    $("reload").onclick = () => {
+        if (EMB) loadPart();
+        else setStatus("Sélectionne d’abord aw_data.js.");
+    };
+
+    ["search", "filter", "type", "sort"].forEach(id => {
+        $(id).addEventListener(
+            id === "search" ? "input" : "change",
+            refreshCatalogue
+        );
+    });
+
+    ["boxes", "vertices", "contours", "explode", "level"].forEach(id => {
+        $(id).addEventListener("input", () => {
+            S.level = +$("level").value;
+            render();
+        });
+    });
+
+    $("palette").onchange = () => {
+        paletteRGB();
+        render();
+    };
+
+    $("paletteNum").onchange = () => {
+        paletteRGB();
+        render();
+    };
+
+    $("zoomIn").onclick = () => {
+        S.scale = Math.min(12, S.scale + 1);
+        $("zoomLabel").textContent = "×" + S.scale;
+        canvas.style.width = (320 * S.scale) + "px";
+    };
+
+    $("zoomOut").onclick = () => {
+        S.scale = Math.max(1, S.scale - 1);
+        $("zoomLabel").textContent = "×" + S.scale;
+        canvas.style.width = (320 * S.scale) + "px";
+    };
+
+    $("fit").onclick = () => {
+        canvas.style.width = "min(100%,960px)";
+        fit();
+    };
+
+    $("expand").onclick = () => {
+        document.body.classList.toggle("expanded");
+        S.expanded = !S.expanded;
+        $("expand").textContent = S.expanded ? "Restaurer" : "Agrandir";
+    };
+
+    $("png").onclick = exportPNG;
+
+    $("step").oninput = drawStep;
+
+    $("first").onclick = () => {
+        $("step").value = 0;
+        drawStep();
+    };
+
+    $("prev").onclick = () => {
+        $("step").value = Math.max(0, S.step - 1);
+        drawStep();
+    };
+
+    $("next").onclick = () => {
+        $("step").value = Math.min(S.prims.length, S.step + 1);
+        drawStep();
+    };
+
+    $("last").onclick = () => {
+        $("step").value = S.prims.length;
+        drawStep();
+    };
+
+    $("checkAll").onclick = () => {
+        S.hidden.clear();
+        buildTree();
+        render();
+    };
+
+    $("uncheckAll").onclick = () => {
+        S.prims.forEach(p => S.hidden.add(makeKey(p.chain)));
+        buildTree();
+        render();
+    };
+
+    $("isolate").onclick = () => {
+        S.hidden.clear();
+        const key = S.selectedKey || "";
+
+        S.prims.forEach(p => {
+            if (makeKey(p.chain) !== key) {
+                S.hidden.add(makeKey(p.chain));
+            }
+        });
+
+        buildTree();
+        render();
+    };
+
+    $("reuseMode").onchange = refreshReuse;
+
+    // Gestion des onglets
+    document.querySelectorAll(".tab").forEach(b => {
+        b.onclick = () => {
+            document.querySelectorAll(".tab").forEach(x => {
+                x.classList.toggle("active", x === b);
+            });
+
+            document.querySelectorAll(".tabpage").forEach(x => {
+                x.classList.add("hidden");
+            });
+
+            $("tab-" + b.dataset.tab).classList.remove("hidden");
+        };
+    });
+
+    S.level = 99;
+
+    setStatus(
+        "Sélectionne le fichier aw_data.js pour charger les ressources du jeu."
+    );
+}
+setup();
+})();
+</script>
+</body></html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+    <title>Another World</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body.ingame {
+            height: auto;
+            min-height: 100%;
+            align-items: flex-start;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* MENU */
+
+        #menu {
+            width: 640px;
+            max-width: 100%;
+            text-align: center;
+        }
+
+        #menu h1 {
+            font-size: 42px;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .level {
+            display: block;
+            width: 320px;
+            max-width: 90%;
+            margin: 7px auto;
+            padding: 12px;
+            background: #111;
+            color: white;
+            border: 1px solid #555;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .level:hover {
+            background: #333;
+        }
+
+        .level.tool {
+            margin-top: 22px;
+            border-color: #2b6f6b;
+            color: #8fe3dc;
+        }
+
+        .level.tool:hover {
+            background: #123c3a;
+        }
+
+        .keys {
+            margin: 26px auto 0;
+            width: 560px;
+            max-width: 95%;
+            color: #7f9b9d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* JEU */
+
+        #gameScreen {
+            display: none;
+            gap: 16px;
+            padding: 14px;
+            align-items: flex-start;
+        }
+
+        #gameLeft {
+            text-align: center;
+        }
+
+        #canvas {
+            display: block;
+            width: 640px;
+            height: 400px;
+            background: #000;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        #back {
+            margin-top: 10px;
+            padding: 8px 25px;
+            background: #111;
+            color: white;
+            border: 1px solid #555;
+            cursor: pointer;
+        }
+
+        #videoBuffers {
+            margin: 18px auto 0;
+            width: 660px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .videoBuffer {
+            background: #111;
+            border: 1px solid #444;
+            padding: 5px;
+        }
+
+        .videoBuffer h3 {
+            margin: 0 0 5px;
+            font-size: 13px;
+            font-weight: normal;
+            color: #aaa;
+        }
+
+        .videoBuffer canvas {
+            display: block;
+            width: 320px;
+            height: 200px;
+            margin: auto;
+            background: #000;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* DEBUGGER */
+
+        .dbg {
+            width: 520px;
+            flex: none;
+            background: #151f27;
+            border: 1px solid #2b444b;
+            border-radius: 7px;
+            padding: 10px;
+            color: #d8e5e5;
+            font: 13px system-ui, sans-serif;
+            text-align: left;
+        }
+
+        .dbg h2 {
+            margin: 0 0 4px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #67c4bd;
+        }
+
+        .dbg .hint {
+            margin: 0 0 8px;
+            color: #7f9b9d;
+            font-size: 12px;
+        }
+
+        .dbg .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin: 5px 0;
+        }
+
+        .dbg label {
+            color: #a9c1c1;
+            font-size: 12px;
+        }
+
+        .dbg input[type="text"] {
+            background: #17262e;
+            color: #dce9e8;
+            border: 1px solid #34535a;
+            border-radius: 4px;
+            padding: 5px;
+            min-width: 0;
+            font: 12px ui-monospace, monospace;
+        }
+
+        .dbg button {
+            background: #17262e;
+            color: #dce9e8;
+            border: 1px solid #34535a;
+            border-radius: 4px;
+            padding: 5px 9px;
+            cursor: pointer;
+        }
+
+        .dbg button:hover,
+        .dbg .dbgtab.active {
+            border-color: #5cc2bd;
+            background: #1b3c42;
+        }
+
+        .dbg .list {
+            margin: 3px 0;
+            color: #8ba5a7;
+            font-size: 12px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .dbg pre {
+            margin: 6px 0 0;
+            padding: 8px;
+            background: #0d151b;
+            border: 1px solid #263c43;
+            border-radius: 4px;
+            color: #b9cece;
+            font: 12px/1.45 ui-monospace, monospace;
+            overflow: auto;
+            white-space: pre;
+        }
+
+        #dbgState {
+            height: 205px;
+        }
+
+        .dbg .box {
+            height: 250px;
+        }
+
+        .dbgtabs {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .dbgtabs .dbgtab {
+            flex: 1;
+        }
+
+        /* EXPLORATEUR */
+
+        #explorerOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #101820;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #explorerOverlay .ovbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            background: #0b1118;
+            border-bottom: 1px solid #29444b;
+            color: #e8f4f2;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        #explorerOverlay .ovbar button {
+            background: #17262e;
+            color: #dce9e8;
+            border: 1px solid #34535a;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        #explorerFrame {
+            flex: 1;
+            border: 0;
+            width: 100%;
+            background: #101820;
+        }
+
+        /* PETITS ÉCRANS */
+
+        @media (max-width: 1250px) {
+            #gameScreen {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .dbg {
+                width: min(520px, calc(100vw - 48px));
+            }
+        }
+
+        @media (max-width: 680px) {
+            #canvas {
+                width: 100%;
+                height: auto;
+            }
+
+            #gameLeft {
+                width: 100%;
+            }
+
+            #videoBuffers {
+                width: 100%;
+                grid-template-columns: 1fr;
+            }
+
+            .videoBuffer canvas {
+                width: 100%;
+                height: auto;
+            }
+
+            #menu h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<div id="menu">
+
+    <h1>ANOTHER WORLD</h1>
+
+    <button class="level" onclick="startGame(0)">INTRODUCTION</button>
+    <button class="level" onclick="startGame(1)">WATER</button>
+    <button class="level" onclick="startGame(2)">JAIL</button>
+    <button class="level" onclick="startGame(3)">CITÉ</button>
+    <button class="level" onclick="startGame(4)">ARÈNE</button>
+    <button class="level" onclick="startGame(5)">LUXE</button>
+    <button class="level" onclick="startGame(6)">FINAL</button>
+    <button class="level" onclick="startGame(7)">MOT DE PASSE</button>
+
+    <button class="level tool" onclick="openExplorer()">
+        EXPLORATEUR DE FORMES (E)
+    </button>
+
+    <div class="keys">
+        En jeu : flèches + Espace = héros ·
+        <b>D</b> panneau debugger ·
+        <b>P</b> pause ·
+        <b>N</b> une instruction ·
+        <b>O</b> par-dessus un call ·
+        <b>M</b> jusqu'à update_display ·
+        <b>E</b> explorateur
+    </div>
+
+</div>
+
+
+<!-- JEU -->
+
+<div id="gameScreen">
+
+    <div id="gameLeft">
+
+        <canvas id="canvas" width="640" height="400"></canvas>
+
+        <button id="back" onclick="backToMenu()">
+            RETOUR AU MENU
+        </button>
+
+        <div id="videoBuffers">
+
+            <div class="videoBuffer">
+                <h3>VIDEO BUFFER 0 — dessin</h3>
+                <canvas id="buffer0" width="640" height="400"></canvas>
+            </div>
+
+            <div class="videoBuffer">
+                <h3>VIDEO BUFFER 1</h3>
+                <canvas id="buffer1" width="640" height="400"></canvas>
+            </div>
+
+            <div class="videoBuffer">
+                <h3>VIDEO BUFFER 2 — avant</h3>
+                <canvas id="buffer2" width="640" height="400"></canvas>
+            </div>
+
+            <div class="videoBuffer">
+                <h3>VIDEO BUFFER 3 — libre</h3>
+                <canvas id="buffer3" width="640" height="400"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DEBUGGER -->
+
+    <aside id="dbgPanel" class="dbg">
+
+        <h2>DEBUGGER D'OPCODES</h2>
+
+        <p class="hint">
+            D masquer · P pause · N pas · O dessus · M jusqu'à update_display
+        </p>
+
+        <div class="row">
+            <button id="dbgPause">Pause (P)</button>
+            <button id="dbgStep">Pas (N)</button>
+            <button id="dbgOver">Dessus (O)</button>
+            <button id="dbgDisplay">→ display (M)</button>
+        </div>
+
+        <div class="row">
+            <label><input type="checkbox" id="dbgChkTrace"> Trace</label>
+            <label><input type="checkbox" id="dbgChkDisplay"> Pause à chaque update_display</label>
+            <label><input type="checkbox" id="dbgChkStart"> Pause au démarrage</label>
+        </div>
+
+        <div class="row">
+            <label>BP 0x</label>
+            <input type="text" id="dbgBpAddr" size="6" placeholder="adresse">
+            <input type="text" id="dbgBpCond" size="26"
+                   placeholder="si : v70 > 100 && task == 3">
+            <button id="dbgBpAdd">+</button>
+            <button id="dbgBpDel">−</button>
+            <button id="dbgBpHere">ici</button>
+        </div>
+
+        <div class="row">
+            <label>Watch</label>
+            <input type="text" id="dbgWatchExpr" size="20"
+                   placeholder="v70 ou v70 > 180">
+            <button id="dbgWatchAdd">+</button>
+            <button id="dbgWatchDel">−</button>
+            <button id="dbgClearAll">Tout effacer</button>
+            <button id="dbgClearTrace">Vider trace</button>
+        </div>
+
+        <div id="dbgBpList" class="list"></div>
+        <div id="dbgWatchList" class="list"></div>
+
+        <pre id="dbgState"></pre>
+
+        <div class="dbgtabs">
+            <button class="dbgtab active" data-tab="trace">Trace</button>
+            <button class="dbgtab" data-tab="vars">Variables</button>
+            <button class="dbgtab" data-tab="tasks">Tâches</button>
+        </div>
+
+        <div id="dbgTab-trace">
+            <pre id="dbgTraceBox" class="box"></pre>
+        </div>
+
+        <div id="dbgTab-vars" class="hidden">
+            <pre id="dbgVarsBox" class="box"></pre>
+        </div>
+
+        <div id="dbgTab-tasks" class="hidden">
+            <pre id="dbgTasksBox" class="box"></pre>
+        </div>
+
+    </aside>
+
+</div>
+
+
+<!-- EXPLORATEUR -->
+
+<div id="explorerOverlay" class="hidden">
+
+    <div class="ovbar">
+        <span>EXPLORATEUR DE FORMES</span>
+        <button onclick="closeExplorer()">Fermer (E)</button>
+    </div>
+
+    <iframe id="explorerFrame" title="Explorateur de formes"></iframe>
+
+</div>
+
+
+<!-- SCRIPTS -->
+
+<script src="pako_inflate.min.js"></script>
+<script src="aw_data.js"></script>
+<script src="another_4buffers.js"></script>
+<script src="aw_debugger.js"></script>
+
+
+<script>
+
+"use strict";
+
+var gameRunning = false;
+var explorerFrameLoaded = false;
+var explorerPausedGame = false;
+
+
+/* ---------------------------------------------------------
+   DÉMARRAGE DU JEU
+--------------------------------------------------------- */
+
+function startGame(level) {
+
+    console.log("==========");
+    console.log("START GAME");
+    console.log("LEVEL =", level);
+
+    var menu = document.getElementById("menu");
+    var gameScreen = document.getElementById("gameScreen");
+
+    menu.style.display = "none";
+    gameScreen.style.display = "flex";
+
+    document.body.classList.add("ingame");
+
+    try {
+
+        /*
+         * Initialisation du moteur.
+         */
+        init("canvas");
+
+        console.log("init terminé");
+
+        /*
+         * Sélection du niveau.
+         */
+        change_part(level);
+
+        console.log("change_part terminé");
+        console.log("next_part =", next_part);
+
+        gameRunning = true;
+
+        /*
+         * Appliquer les options du debugger.
+         */
+        if (window.AWDBG && typeof AWDBG.onGameStart === "function") {
+            AWDBG.onGameStart();
+        }
+
+    } catch (error) {
+
+        console.error("Erreur au démarrage du jeu :", error);
+
+        gameRunning = false;
+
+        alert(
+            "Impossible de démarrer le jeu.\n\n" +
+            error.message
+        );
+    }
+}
+
+
+/* ---------------------------------------------------------
+   RETOUR AU MENU
+--------------------------------------------------------- */
+
+function backToMenu() {
+
+    /*
+     * Arrêter proprement le moteur.
+     */
+    if (window.AWDBG && typeof AWDBG.onGameStop === "function") {
+        AWDBG.onGameStop();
+    }
+
+    if (gameRunning) {
+        try {
+            pause();
+        } catch (e) {
+            console.warn("Pause moteur :", e);
+        }
+    }
+
+    gameRunning = false;
+
+    document.getElementById("gameScreen").style.display = "none";
+
+    document.body.classList.remove("ingame");
+
+    document.getElementById("menu").style.display = "block";
+}
+
+
+/* ---------------------------------------------------------
+   EXPLORATEUR DE FORMES
+--------------------------------------------------------- */
+
+function openExplorer() {
+
+    var overlay = document.getElementById("explorerOverlay");
+
+    /*
+     * Charger la page une seule fois.
+     */
+    if (!explorerFrameLoaded) {
+
+        document.getElementById("explorerFrame").src =
+            "explorateur_aw.html";
+
+        explorerFrameLoaded = true;
+    }
+
+    overlay.classList.remove("hidden");
+
+    /*
+     * Mettre le jeu en pause uniquement s'il tourne.
+     */
+    var gameScreen = document.getElementById("gameScreen");
+
+    if (
+        gameScreen.style.display === "flex" &&
+        window.AWDBG &&
+        AWDBG.state &&
+        !AWDBG.state.paused
+    ) {
+
+        AWDBG.pause("explorateur");
+        explorerPausedGame = true;
+    }
+}
+
+
+function closeExplorer() {
+
+    document.getElementById("explorerOverlay")
+        .classList.add("hidden");
+
+    /*
+     * Reprendre uniquement si c'est l'explorateur
+     * qui avait provoqué la pause.
+     */
+    if (
+        explorerPausedGame &&
+        window.AWDBG &&
+        typeof AWDBG.resume === "function"
+    ) {
+
+        AWDBG.resume();
+
+        explorerPausedGame = false;
+
+        if (typeof AWDBG.refresh === "function") {
+            AWDBG.refresh();
+        }
+    }
+}
+
+
+function toggleExplorer() {
+
+    var overlay = document.getElementById("explorerOverlay");
+
+    if (overlay.classList.contains("hidden")) {
+        openExplorer();
+    } else {
+        closeExplorer();
+    }
+}
+
+
+/* ---------------------------------------------------------
+   GESTION DU CLAVIER
+--------------------------------------------------------- */
+
+document.addEventListener("keydown", function (event) {
+
+    /*
+     * Ne pas intercepter les touches lorsqu'on écrit
+     * dans un champ du debugger.
+     */
+    var tag = event.target.tagName;
+
+    if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT"
+    ) {
+        return;
+    }
+
+    /*
+     * E : explorateur.
+     */
+    if (event.code === "KeyE") {
+
+        event.preventDefault();
+        toggleExplorer();
+        return;
+    }
+
+});
+
+
+/* ---------------------------------------------------------
+   ÉVITER QUE LES BOUTONS PRENNENT LE FOCUS CLAVIER
+--------------------------------------------------------- */
+
+document.querySelectorAll("button").forEach(function (button) {
+
+    button.addEventListener("mousedown", function (event) {
+        event.preventDefault();
+    });
+
+});
+
+
+/* ---------------------------------------------------------
+   SÉCURITÉ : FERMETURE AVEC ÉCHAPPEMENT
+--------------------------------------------------------- */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.code === "Escape") {
+
+        var overlay = document.getElementById("explorerOverlay");
+
+        if (!overlay.classList.contains("hidden")) {
+            closeExplorer();
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
