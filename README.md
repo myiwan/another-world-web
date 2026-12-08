@@ -10,7 +10,7 @@ Cette version enrichit le projet original avec plusieurs fonctionnalités dédi�
 
 - **Débogueur** : permet d'analyser l'exécution des scripts du jeu et d'utiliser des points d'arrêt (*breakpoints*).
 - **Explorateur de formes** : permet de parcourir et d'examiner les différentes formes graphiques utilisées dans le jeu.
-    Cet outil peut être utilisé de manière indépendante, en utiisant le fichier **explorateur_aw.html** 
+    Cet outil peut également être utilisé de manière autonome, indépendamment de l'interpréteur principal, en ouvrant directement le fichier **explorateur_aw.html.** 
 - **Visualisation des buffers** : affichage des quatre buffers graphiques du jeu.
 
 ### Scripts des niveaux
