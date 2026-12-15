@@ -289,6 +289,43 @@
             background: #101820;
         }
 
+        #scriptExplorerOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 101;
+        background: #101820;
+        display: flex;
+        flex-direction: column;
+        }
+
+        #scriptExplorerOverlay .ovbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            background: #0b1118;
+            border-bottom: 1px solid #29444b;
+            color: #e8f4f2;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        #scriptExplorerOverlay .ovbar button {
+            background: #17262e;
+            color: #dce9e8;
+            border: 1px solid #34535a;
+            border-radius: 4px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        #scriptExplorerFrame {
+            flex: 1;
+            border: 0;
+            width: 100%;
+            background: #101820;
+        }
+
         /* PETITS ÉCRANS */
 
         @media (max-width: 1250px) {
@@ -350,6 +387,10 @@
         EXPLORATEUR DE FORMES (E)
     </button>
 
+    <button class="level tool" onclick="openExploreScript()">
+        EXPLORATEUR DE SCRIPTS (S)
+    </button>
+
     <div class="keys">
         En jeu : flèches + Espace = héros ·
         <b>D</b> panneau debugger ·
@@ -357,7 +398,8 @@
         <b>N</b> une instruction ·
         <b>O</b> par-dessus un call ·
         <b>M</b> jusqu'à update_display ·
-        <b>E</b> explorateur
+        <b>E</b> explorateur de formes .
+        <b>S</b> explorateur de scripts
     </div>
 
 </div>
@@ -485,6 +527,20 @@
 
 </div>
 
+<!-- EXPLORATEUR DE SCRIPTS -->
+
+<div id="scriptExplorerOverlay" class="hidden">
+
+    <div class="ovbar">
+        <span>EXPLORATEUR DE SCRIPTS</span>
+        <button onclick="closeExploreScript()">Fermer (S)</button>
+    </div>
+
+    <iframe id="scriptExplorerFrame"
+            title="Explorateur de scripts"></iframe>
+
+</div>
+
 
 <!-- SCRIPTS -->
 
@@ -501,6 +557,7 @@
 var gameRunning = false;
 var explorerFrameLoaded = false;
 var explorerPausedGame = false;
+var scriptExplorerFrameLoaded = false;
 
 
 /* ---------------------------------------------------------
@@ -595,27 +652,12 @@ function backToMenu() {
 /* ---------------------------------------------------------
    EXPLORATEUR DE FORMES
 --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   GESTION COMMUNE DES EXPLORATEURS
+--------------------------------------------------------- */
 
-function openExplorer() {
+function pauseGameForExplorer() {
 
-    var overlay = document.getElementById("explorerOverlay");
-
-    /*
-     * Charger la page une seule fois.
-     */
-    if (!explorerFrameLoaded) {
-
-        document.getElementById("explorerFrame").src =
-            "explorateur_aw.html";
-
-        explorerFrameLoaded = true;
-    }
-
-    overlay.classList.remove("hidden");
-
-    /*
-     * Mettre le jeu en pause uniquement s'il tourne.
-     */
     var gameScreen = document.getElementById("gameScreen");
 
     if (
@@ -624,10 +666,51 @@ function openExplorer() {
         AWDBG.state &&
         !AWDBG.state.paused
     ) {
-
         AWDBG.pause("explorateur");
         explorerPausedGame = true;
     }
+}
+
+
+function resumeGameAfterExplorer() {
+
+    if (
+        explorerPausedGame &&
+        window.AWDBG &&
+        typeof AWDBG.resume === "function"
+    ) {
+        AWDBG.resume();
+        explorerPausedGame = false;
+
+        if (typeof AWDBG.refresh === "function") {
+            AWDBG.refresh();
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------
+   EXPLORATEUR DE FORMES
+--------------------------------------------------------- */
+
+function openExplorer() {
+
+    // Fermer l'autre explorateur sans reprendre le jeu.
+    document.getElementById("scriptExplorerOverlay")
+        .classList.add("hidden");
+
+    if (!explorerFrameLoaded) {
+
+        document.getElementById("explorerFrame").src =
+            "explorateur_aw.html";
+
+        explorerFrameLoaded = true;
+    }
+
+    pauseGameForExplorer();
+
+    document.getElementById("explorerOverlay")
+        .classList.remove("hidden");
 }
 
 
@@ -636,24 +719,7 @@ function closeExplorer() {
     document.getElementById("explorerOverlay")
         .classList.add("hidden");
 
-    /*
-     * Reprendre uniquement si c'est l'explorateur
-     * qui avait provoqué la pause.
-     */
-    if (
-        explorerPausedGame &&
-        window.AWDBG &&
-        typeof AWDBG.resume === "function"
-    ) {
-
-        AWDBG.resume();
-
-        explorerPausedGame = false;
-
-        if (typeof AWDBG.refresh === "function") {
-            AWDBG.refresh();
-        }
-    }
+    resumeGameAfterExplorer();
 }
 
 
@@ -665,6 +731,52 @@ function toggleExplorer() {
         openExplorer();
     } else {
         closeExplorer();
+    }
+}
+
+
+/* ---------------------------------------------------------
+   EXPLORATEUR DE SCRIPTS
+--------------------------------------------------------- */
+
+function openExploreScript() {
+
+    // Fermer l'explorateur de formes sans reprendre le jeu.
+    document.getElementById("explorerOverlay")
+        .classList.add("hidden");
+
+    if (!scriptExplorerFrameLoaded) {
+
+        document.getElementById("scriptExplorerFrame").src =
+            "explorateur_scripts.html";
+
+        scriptExplorerFrameLoaded = true;
+    }
+
+    pauseGameForExplorer();
+
+    document.getElementById("scriptExplorerOverlay")
+        .classList.remove("hidden");
+}
+
+
+function closeExploreScript() {
+
+    document.getElementById("scriptExplorerOverlay")
+        .classList.add("hidden");
+
+    resumeGameAfterExplorer();
+}
+
+
+function toggleScriptExplorer() {
+
+    var overlay = document.getElementById("scriptExplorerOverlay");
+
+    if (overlay.classList.contains("hidden")) {
+        openExploreScript();
+    } else {
+        closeExploreScript();
     }
 }
 
@@ -699,6 +811,16 @@ document.addEventListener("keydown", function (event) {
         return;
     }
 
+    /*
+    * S : explorateur de scripts.
+    */
+    if (event.code === "KeyS") {
+
+        event.preventDefault();
+        toggleScriptExplorer();
+        return;
+    }
+
 });
 
 
@@ -723,10 +845,15 @@ document.addEventListener("keydown", function (event) {
 
     if (event.code === "Escape") {
 
-        var overlay = document.getElementById("explorerOverlay");
+        if (!document.getElementById("explorerOverlay")
+            .classList.contains("hidden")) {
 
-        if (!overlay.classList.contains("hidden")) {
             closeExplorer();
+
+        } else if (!document.getElementById("scriptExplorerOverlay")
+            .classList.contains("hidden")) {
+
+            closeExploreScript();
         }
     }
 

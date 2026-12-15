@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Another World VM - Explorateur de Flux</title>
+  <style>
+    :root {
+      --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#f8fafc;
+      --muted:#94a3b8; --accent:#38bdf8; --call:#a855f7; --task:#10b981;
+      --jmp:#f59e0b; --var:#f43f5e;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+    header{background:var(--panel);padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{font-size:1.1rem;font-weight:600;color:var(--accent)}
+    .controls,.graph-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    input[type=file]{display:none}
+    .btn{background:var(--accent);color:#0f172a;padding:6px 14px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.85rem;border:none;display:inline-block}
+    .btn.secondary{background:#334155;color:var(--text)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn:hover{filter:brightness(1.1)}
+    .workspace{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;flex:1;min-height:0;overflow:hidden}
+    .panel{border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+    .panel:last-child{border-right:none}
+    .panel-header{padding:10px 14px;background:rgba(0,0,0,.2);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .search-box{padding:8px;border-bottom:1px solid var(--border)}
+    .search-box input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:4px;font-size:.85rem}
+    .scroll-list{flex:1;overflow-y:auto;padding:6px}
+    .item{padding:8px 10px;border-radius:5px;cursor:pointer;font-family:monospace;font-size:.85rem;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+    .item:hover{background:rgba(255,255,255,.05)}
+    .item.active{background:rgba(56,189,248,.2);border-left:3px solid var(--accent)}
+    .badge{font-size:.7rem;padding:2px 6px;border-radius:10px;background:var(--bg);color:var(--muted);white-space:nowrap}
+    .badge.task{color:var(--task);border:1px solid rgba(16,185,129,.3)}
+    .badge.func{color:var(--call);border:1px solid rgba(168,85,247,.3)}
+    .center-view{display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#0b1120}
+    .view-tabs{display:flex;gap:6px;align-items:center}
+    .tab{border:1px solid var(--border);background:var(--bg);color:var(--muted);padding:5px 10px;border-radius:5px;cursor:pointer;font-size:.78rem}
+    .tab.active{background:rgba(56,189,248,.16);color:var(--accent);border-color:var(--accent)}
+    .flow-container{flex:1;min-height:0;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px}
+    .card-title{font-family:monospace;font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:#e2e8f0}
+    .links-grid{display:flex;flex-wrap:wrap;gap:8px}
+    .link-chip{font-family:monospace;font-size:.8rem;padding:4px 10px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}
+    .link-chip.task{background:rgba(16,185,129,.15);color:var(--task);border-color:rgba(16,185,129,.3)}
+    .link-chip.call{background:rgba(168,85,247,.15);color:var(--call);border-color:rgba(168,85,247,.3)}
+    .link-chip.jmp{background:rgba(245,158,11,.15);color:var(--jmp);border-color:rgba(245,158,11,.3)}
+    .link-chip.var{background:rgba(244,63,94,.15);color:var(--var);border-color:rgba(244,63,94,.3)}
+    .link-chip:hover{filter:brightness(1.25)}
+    .code-line{font-family:monospace;font-size:.82rem;padding:3px 6px;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .code-line.highlight{background:rgba(244,63,94,.25)}
+    .addr{color:var(--muted)}
+    .empty{color:var(--muted);font-size:.9rem;padding:12px}
+    #dropzone{position:fixed;inset:0;background:rgba(15,23,42,.95);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+    #dropzone.hidden{display:none}
+    .drop-box{border:2px dashed var(--accent);padding:40px 60px;border-radius:12px;text-align:center}
+    #graphPanel{display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden}
+    #graphToolbar{padding:9px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    #graphViewport{flex:1;min-height:0;overflow:hidden;position:relative;cursor:grab}
+    #graphViewport.dragging{cursor:grabbing}
+    #graphSvg{width:100%;height:100%;display:block;touch-action:none}
+    .graph-node{cursor:pointer}
+    .graph-node rect{stroke-width:1.6}
+    .graph-node text{font-family:ui-monospace,monospace;fill:#f8fafc;font-size:12px;pointer-events:none}
+    .graph-node .sub{fill:#cbd5e1;font-size:10px}
+    .graph-node.selected rect{stroke:#fff;stroke-width:3}
+    .graph-edge{fill:none;stroke-width:1.5;opacity:.72}
+    .graph-edge.task{stroke:var(--task)}
+    .graph-edge.call{stroke:var(--call)}
+    .graph-edge.jmp{stroke:var(--jmp);stroke-dasharray:5 4}
+    .graph-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--muted)}
+    .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+    .graph-hint{position:absolute;bottom:10px;left:12px;background:rgba(15,23,42,.88);padding:6px 9px;border:1px solid var(--border);border-radius:5px;color:var(--muted);font-size:.72rem;pointer-events:none}
+    @media(max-width:900px){body{height:auto;min-height:100vh;overflow:auto}.workspace{grid-template-columns:1fr;overflow:visible}.panel,.center-view{min-height:240px;border-bottom:1px solid var(--border)}.center-view{min-height:600px}#graphPanel{min-height:500px}#graphViewport{min-height:420px}.flow-container{min-height:300px}header{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div id="dropzone">
+    <div class="drop-box">
+      <h2 style="margin-bottom:10px;color:var(--accent)">Glisse ton script Another World ici</h2>
+      <p style="color:var(--muted);margin-bottom:20px;font-size:.9rem">Analyse des tâches, fonctions, sauts et variables</p>
+      <label class="btn" for="fileInput">Ou choisir un fichier</label>
+    </div>
+  </div>
+  <header>
+    <h1>Another World VM — Explorateur de Flux</h1>
+    <div class="controls">
+      <span id="stats" style="font-size:.8rem;color:var(--muted);margin-right:10px"></span>
+      <button class="btn secondary" id="openSource" disabled>Ouvrir le fichier source</button>
+      <label class="btn" for="fileInput">Charger un script</label>
+      <input type="file" id="fileInput" accept=".asm,.txt,.s">
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="panel-header"><span>Blocs / Routines</span><span id="blockCount">0</span></div>
+      <div class="search-box"><input type="text" id="searchBlock" placeholder="Filtrer @adresse ou canal..."></div>
+      <div class="scroll-list" id="blockList"></div>
+    </div>
+
+    <div class="center-view">
+      <div class="panel-header">
+        <span id="currentTitle">Sélectionne un bloc à gauche</span>
+        <div class="view-tabs">
+          <button class="tab active" id="detailsTab">Détails</button>
+          <button class="tab" id="graphTab">Graphe</button>
+        </div>
+      </div>
+      <div class="flow-container" id="flowContainer"><div class="empty">Charge un fichier de script pour commencer.</div></div>
+      <section id="graphPanel">
+        <div id="graphToolbar">
+          <div class="graph-controls">
+            <button class="btn secondary" id="fitGraph">Recentrer</button>
+            <button class="btn secondary" id="resetGraph">Tout afficher</button>
+            <label style="font-size:.8rem;color:var(--muted)"><input type="checkbox" id="showJumps" checked> Sauts</label>
+            <label style="font-size:.8rem;color:var(--muted)"><input type="checkbox" id="showCalls" checked> Appels</label>
+            <label style="font-size:.8rem;color:var(--muted)"><input type="checkbox" id="showTasks" checked> Tâches</label>
+          </div>
+          <div class="graph-legend">
+            <span><i class="legend-dot" style="background:var(--task)"></i>Tâche</span>
+            <span><i class="legend-dot" style="background:var(--call)"></i>Fonction</span>
+            <span><i class="legend-dot" style="background:var(--jmp)"></i>Saut</span>
+          </div>
+        </div>
+        <div id="graphViewport">
+          <svg id="graphSvg" role="img" aria-label="Graphe des relations entre blocs">
+            <defs><marker id="arrowTask" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#10b981"/></marker>
+              <marker id="arrowCall" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#a855f7"/></marker>
+              <marker id="arrowJmp" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/></marker>
+            </defs>
+            <g id="graphWorld"><g id="edgeLayer"></g><g id="nodeLayer"></g></g>
+          </svg>
+          <div class="graph-hint">Glisser pour déplacer • Molette pour zoomer • Cliquer sur un bloc pour afficher ses détails</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><span>Variables (VAR)</span><span id="varCount">0</span></div>
+      <div class="search-box"><input type="text" id="searchVar" placeholder="Filtrer VAR(0x...) ou nom..."></div>
+      <div class="scroll-list" id="varList"></div>
+    </div>
+  </div>
+
+<script>
+'use strict';
+
+const KNOWN_VARS = {
+  '0x01':'Lester_X','0x02':'Lester_Y','0x04':'Lester_Etat','0x06':'Munitions',
+  '0x07':'Entite_X','0x08':'Entite_Y','0x0A':'Pistolet_Equipe','0x10':'Entite_Salle',
+  '0x15':'Oxygene','0x31':'Compteur_Frames','0x40':'Sol_Y_Bas','0x44':'Sol_Y_Haut',
+  '0x63':'Action_En_Cours','0x67':'Salle_Actuelle','0x68':'Bete_X','0xFA':'Bouton_Action',
+  '0xFB':'Input_Haut_Bas','0xFC':'Input_Gauche_Droite','0xFE':'Input_Masque','0xFF':'Palette'
+};
+
+let parsedBlocks=Object.create(null), varMap=Object.create(null), activeBlock=null, activeVar=null;
+let sourceText='', sourceFileName='';
+let graphTransform={x:0,y:0,scale:1}, graphNodes=[], graphEdges=[];
+const $=id=>document.getElementById(id);
+const dropzone=$('dropzone'), fileInput=$('fileInput');
+
+window.addEventListener('dragover',e=>{e.preventDefault();dropzone.classList.remove('hidden')});
+window.addEventListener('dragleave',e=>{
+  if(e.clientX<=0||e.clientY<=0||e.clientX>=innerWidth||e.clientY>=innerHeight)
+    if(Object.keys(parsedBlocks).length)dropzone.classList.add('hidden');
+});
+dropzone.addEventListener('dragover',e=>e.preventDefault());
+dropzone.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length)readFile(e.dataTransfer.files[0])});
+fileInput.addEventListener('change',e=>{if(e.target.files.length)readFile(e.target.files[0])});
+
+function readFile(file){
+  const reader=new FileReader();
+  reader.onload=e=>{sourceText=String(e.target.result||'');sourceFileName=file.name||'source.asm';$('openSource').disabled=false;dropzone.classList.add('hidden');parseScript(sourceText);fileInput.value=''};
+  reader.onerror=()=>alert('Impossible de lire ce fichier.');
+  reader.readAsText(file);
+}
+function openSourceFile(){
+  if(!sourceText)return;
+  const selected=activeBlock||'';
+  const escapeHtml=value=>String(value).replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+  const rows=sourceText.split(/\r?\n/).map((line,index)=>{
+    const hit=selected && new RegExp('^\\s*'+selected+'\\s*:','i').test(line);
+    return `<div id=\"line-${index+1}\" class=\"src-line${hit?' selected':''}\"><span class=\"ln\">${index+1}</span>${escapeHtml(line)||' '}</div>`;
+  }).join('');
+  const page=`<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${escapeHtml(sourceFileName)}</title><style>body{margin:0;background:#0f172a;color:#e2e8f0;font:13px ui-monospace,monospace}.top{position:sticky;top:0;background:#1e293b;padding:12px 16px;border-bottom:1px solid #334155;color:#38bdf8}.src-line{white-space:pre;min-height:1.45em;padding:1px 12px}.ln{display:inline-block;width:55px;color:#64748b;user-select:none}.selected{background:#713f12;color:#fff7ed;outline:1px solid #f59e0b}</style></head><body><div class=\"top\">${escapeHtml(sourceFileName)}${selected?' — bloc sélectionné : @'+selected:''}</div><main>${rows}</main><script>const el=document.querySelector('.selected');if(el)el.scrollIntoView({block:'center'});<\/script></body></html>`;
+  const blob=new Blob([page],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob);
+  const win=window.open(url,'_blank');
+  if(!win){URL.revokeObjectURL(url);alert('Le navigateur a bloqué la fenêtre. Autorise les fenêtres pop-up pour ouvrir le fichier source.');return;}
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$('openSource').addEventListener('click',openSourceFile);
+
+function ensureBlock(addr,type='UNKNOWN',declared=false){
+  if(!parsedBlocks[addr]){
+    parsedBlocks[addr]={addr,type,declaredType:declared?type:null,channels:new Set(),lines:[],calls:[],tasks:[],jmps:[],callers:[],vars:new Set()};
+  } else if(declared){
+    // Une déclaration explicite du listing est prioritaire sur les références.
+    parsedBlocks[addr].type=type;
+    parsedBlocks[addr].declaredType=type;
+  } else if(!parsedBlocks[addr].declaredType && parsedBlocks[addr].type==='UNKNOWN' && type!=='UNKNOWN'){
+    parsedBlocks[addr].type=type;
+  }
+  return parsedBlocks[addr];
+}
+function parseScript(text){
+  parsedBlocks=Object.create(null);varMap=Object.create(null);activeBlock=null;activeVar=null;
+  let currentAddress='0000', pendingAfterRet=false;ensureBlock(currentAddress,'TASK',true).channels.add(0);
+  text.split(/\r?\n/).forEach(rawLine=>{
+    const line=rawLine.trim();if(!line)return;
+    const header=line.match(/^([0-9A-F]{4}):\s*\/\/\s*(START OF SCRIPT TASK|func_([0-9A-F]{4}))/i);
+    if(header){currentAddress=header[1].toUpperCase();pendingAfterRet=false;ensureBlock(currentAddress,/^START OF SCRIPT TASK$/i.test(header[2])?'TASK':'FUNC',true);return}
+    const inst=line.match(/^([0-9A-F]{4}):\s*\(([0-9A-F]{2})\)\s*(.+)$/i);if(!inst)return;
+    const address=inst[1].toUpperCase(),code=inst[3].trim();
+    // Une instruction ret termine le bloc fonction. La prochaine instruction
+    // ouvre un nouveau bloc, même si le désassembleur ne fournit pas d'en-tête.
+    if(pendingAfterRet){currentAddress=address;ensureBlock(currentAddress,'TASK');pendingAfterRet=false;}
+    const block=ensureBlock(currentAddress);
+    block.lines.push({addr:address,code});
+    const task=code.match(/installTask\(\s*(\d+)\s*,\s*@([0-9A-F]{4})\s*\)/i);
+    if(task){const ch=Number(task[1]),target=task[2].toUpperCase();block.tasks.push({ch,target});ensureBlock(target,'TASK').channels.add(ch);ensureBlock(target,'TASK').callers.push({from:currentAddress,kind:`Tâche #${ch}`})}
+    const call=code.match(/\bcall\(\s*@([0-9A-F]{4})\s*\)/i);
+    if(call){const target=call[1].toUpperCase();block.calls.push({target});ensureBlock(target,'FUNC').callers.push({from:currentAddress,kind:'Appel'})}
+    // Le .*? accepte les parenthèses imbriquées, par exemple VAR(0x01).
+    const jump=code.match(/\bjmp(?:If(?:Var)?)?\(.*?@([0-9A-F]{4})/i);
+    if(jump)block.jmps.push({target:jump[1].toUpperCase()});
+    if(/^ret\b/i.test(code))pendingAfterRet=true;
+    const matches=[...code.matchAll(/\bVAR\((0x[0-9A-F]{2})\)/gi)];
+    matches.forEach(m=>{
+      const v=m[1].toUpperCase().replace('0X','0x');block.vars.add(v);
+      if(!varMap[v])varMap[v]={name:v,label:KNOWN_VARS[v]||'',blocks:new Set(),writes:0,reads:0};
+      varMap[v].blocks.add(currentAddress);
+      const escaped=v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const assignment=new RegExp(`VAR\\(${escaped}\\)\\s*(?:\\+\\s*|\\-\\s*|\\|\\s*|&\\s*)?=`,'i');
+      if(assignment.test(code))varMap[v].writes++;else varMap[v].reads++;
+    });
+  });
+  $('stats').textContent=`${Object.keys(parsedBlocks).length} blocs • ${Object.keys(varMap).length} variables`;
+  renderLists();renderGraph();
+  const first=Object.keys(parsedBlocks).sort()[0];
+  if(first)selectBlock(first);
+  else{$('currentTitle').textContent='Aucun bloc trouvé';$('flowContainer').textContent='Aucune instruction reconnue.'}
+}
+function addEmptyMessage(container,message){const el=document.createElement('div');el.className='empty';el.textContent=message;container.appendChild(el)}
+function renderLists(){
+  const bf=$('searchBlock').value.toLowerCase(),list=$('blockList');list.replaceChildren();let count=0;
+  Object.values(parsedBlocks).sort((a,b)=>a.addr.localeCompare(b.addr)).forEach(b=>{
+    const channels=[...b.channels].map(c=>`ch:${c}`).join(' ');
+    if(bf&&!b.addr.toLowerCase().includes(bf)&&!channels.toLowerCase().includes(bf))return;
+    count++;const item=document.createElement('div');item.className=`item${activeBlock===b.addr?' active':''}`;
+    const label=document.createElement('span');label.textContent=`@${b.addr} `;
+    const small=document.createElement('small');small.style.color='var(--muted)';small.textContent=channels;label.appendChild(small);
+    const badge=document.createElement('span');badge.className=`badge ${b.type==='TASK'?'task':'func'}`;badge.textContent=b.type;
+    item.append(label,badge);item.addEventListener('click',()=>selectBlock(b.addr));list.appendChild(item);
+  });
+  $('blockCount').textContent=count;
+  const vf=$('searchVar').value.toLowerCase(),vl=$('varList');vl.replaceChildren();let vc=0;
+  Object.values(varMap).sort((a,b)=>a.name.localeCompare(b.name)).forEach(v=>{
+    if(vf&&!v.name.toLowerCase().includes(vf)&&!v.label.toLowerCase().includes(vf))return;
+    vc++;const item=document.createElement('div');item.className=`item${activeVar===v.name?' active':''}`;
+    const info=document.createElement('div'),name=document.createElement('div'),label=document.createElement('small');
+    name.style.color='var(--var)';name.textContent=v.name;label.style.color='var(--muted)';label.textContent=v.label;info.append(name,label);
+    const badge=document.createElement('span');badge.className='badge';badge.textContent=`${v.blocks.size} blocs`;
+    item.append(info,badge);item.addEventListener('click',()=>selectVar(v.name));vl.appendChild(item);
+  });
+  $('varCount').textContent=vc;
+}
+function createCard(title,items){
+  const card=document.createElement('div');card.className='card';const h=document.createElement('div');h.className='card-title';h.textContent=title;card.appendChild(h);
+  const grid=document.createElement('div');grid.className='links-grid';
+  items.forEach(it=>{const chip=document.createElement('span');chip.className=`link-chip ${it.cls}`;chip.textContent=it.label;if(it.onClick)chip.addEventListener('click',it.onClick);grid.appendChild(chip)});
+  if(!items.length)addEmptyMessage(card,'Aucun élément.');else card.appendChild(grid);return card;
+}
+function selectBlock(address){
+  activeBlock=address;activeVar=null;renderLists();const b=parsedBlocks[address];if(!b)return;
+  $('currentTitle').textContent=`Bloc @${b.addr} (${b.type})`;const c=$('flowContainer');c.replaceChildren();
+  if(b.callers.length)c.appendChild(createCard('Appelé / lancé par',b.callers.map(x=>({label:`@${x.from} (${x.kind})`,cls:'jmp',onClick:()=>selectBlock(x.from)}))));
+  if(b.tasks.length)c.appendChild(createCard('Lance les tâches (installTask)',b.tasks.map(x=>({label:`Canal ${x.ch} → @${x.target}`,cls:'task',onClick:()=>selectBlock(x.target)}))));
+  if(b.calls.length)c.appendChild(createCard('Appelle les fonctions (call)',[...new Set(b.calls.map(x=>x.target))].map(t=>({label:`func_${t}`,cls:'call',onClick:()=>selectBlock(t)}))));
+  if(b.jmps.length)c.appendChild(createCard('Sauts', [...new Set(b.jmps.map(x=>x.target))].map(t=>({label:`→ @${t}`,cls:'jmp',onClick:()=>selectBlock(t)}))));
+  if(b.vars.size)c.appendChild(createCard('Variables lues / modifiées',[...b.vars].sort().map(v=>({label:`${v}${KNOWN_VARS[v]?' • '+KNOWN_VARS[v]:''}`,cls:'var',onClick:()=>selectVar(v)}))));
+  const card=document.createElement('div');card.className='card';const title=document.createElement('div');title.className='card-title';title.textContent=`Instructions (${b.lines.length} lignes)`;card.appendChild(title);
+  b.lines.forEach(line=>{const row=document.createElement('div');row.className='code-line';const a=document.createElement('span');a.className='addr';a.textContent=`${line.addr}: `;const code=document.createElement('span');code.textContent=line.code;row.append(a,code);card.appendChild(row)});
+  if(!b.lines.length)addEmptyMessage(card,'Aucune instruction reconnue dans ce bloc.');c.appendChild(card);
+  highlightGraphNode(address);
+}
+function selectVar(name){
+  const v=varMap[name];if(!v)return;activeVar=name;activeBlock=null;renderLists();
+  $('currentTitle').textContent=`Variable ${v.name}${v.label?' — '+v.label:''}`;const c=$('flowContainer');c.replaceChildren();
+  const blocks=[...v.blocks].sort().map(a=>({label:`@${a} (${parsedBlocks[a].type})`,cls:parsedBlocks[a].type==='TASK'?'task':'call',onClick:()=>selectBlock(a)}));
+  c.appendChild(createCard(`Utilisée dans ${v.blocks.size} blocs (${v.writes} écritures détectées, ${v.reads} lectures détectées)`,blocks));
+  const card=document.createElement('div');card.className='card';const h=document.createElement('div');h.className='card-title';h.textContent=`Références à ${v.name}`;card.appendChild(h);
+  v.blocks.forEach(a=>parsedBlocks[a].lines.filter(line=>line.code.includes(v.name)).forEach(line=>{const row=document.createElement('div');row.className='code-line highlight';row.textContent=`${a} / ${line.addr}: ${line.code}`;card.appendChild(row)}));
+  c.appendChild(card);
+}
+function setView(view){
+  const graph=view==='graph';$('flowContainer').style.display=graph?'none':'flex';$('graphPanel').style.display=graph?'flex':'none';
+  $('detailsTab').classList.toggle('active',!graph);$('graphTab').classList.toggle('active',graph);
+  if(graph)requestAnimationFrame(fitGraph);
+}
+$('detailsTab').addEventListener('click',()=>setView('details'));
+$('graphTab').addEventListener('click',()=>setView('graph'));
+
+function renderGraph(){
+  const edgeLayer=$('edgeLayer'),nodeLayer=$('nodeLayer');edgeLayer.replaceChildren();nodeLayer.replaceChildren();
+  const blocks=Object.values(parsedBlocks).sort((a,b)=>a.addr.localeCompare(b.addr));
+  graphNodes=[];graphEdges=[];
+  if(!blocks.length)return;
+  // Disposition en colonnes par type, puis en lignes par adresse.
+  const tasks=blocks.filter(b=>b.type==='TASK'),funcs=blocks.filter(b=>b.type==='FUNC');
+  const columns=[tasks,funcs.filter(b=>b.callers.length),funcs.filter(b=>!b.callers.length)];
+  const seen=new Set();let positions={};
+  columns.forEach((col,ci)=>col.forEach((b,i)=>{
+    if(seen.has(b.addr))return;seen.add(b.addr);
+    positions[b.addr]={x:100+ci*330,y:70+i*100};
+  }));
+  blocks.forEach(b=>{if(!positions[b.addr])positions[b.addr]={x:100,y:70+Object.keys(positions).length*100}});
+  blocks.forEach(b=>{
+    b.tasks.forEach(x=>graphEdges.push({from:b.addr,to:x.target,type:'task'}));
+    b.calls.forEach(x=>graphEdges.push({from:b.addr,to:x.target,type:'call'}));
+    b.jmps.forEach(x=>graphEdges.push({from:b.addr,to:x.target,type:'jmp'}));
+  });
+  graphEdges=graphEdges.filter(e=>positions[e.from]&&positions[e.to]);
+  const unique=new Map();graphEdges.forEach(e=>unique.set(`${e.from}|${e.to}|${e.type}`,e));graphEdges=[...unique.values()];
+  graphEdges.forEach(e=>{
+    const a=positions[e.from],b=positions[e.to],x1=a.x+190,y1=a.y+27,x2=b.x,y2=b.y+27;
+    const dx=Math.max(35,Math.abs(x2-x1)*.45),path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M ${x1} ${y1} C ${x1+(x2>x1?dx:-dx)} ${y1}, ${x2-(x2>x1?dx:-dx)} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('class',`graph-edge ${e.type}`);path.setAttribute('marker-end',`url(#arrow${e.type==='task'?'Task':e.type==='call'?'Call':'Jmp'})`);
+    path.dataset.type=e.type;edgeLayer.appendChild(path);
+  });
+  blocks.forEach(b=>{
+    const p=positions[b.addr],g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class',`graph-node${activeBlock===b.addr?' selected':''}`);g.dataset.addr=b.addr;g.setAttribute('transform',`translate(${p.x},${p.y})`);
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('width','190');rect.setAttribute('height','54');rect.setAttribute('rx','7');
+    rect.setAttribute('fill',b.type==='TASK'?'#064e3b':'#581c87');rect.setAttribute('stroke',b.type==='TASK'?'#10b981':'#a855f7');g.appendChild(rect);
+    const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','12');t.setAttribute('y','21');t.textContent=`@${b.addr}  ${b.type}`;g.appendChild(t);
+    const sub=document.createElementNS('http://www.w3.org/2000/svg','text');sub.setAttribute('class','sub');sub.setAttribute('x','12');sub.setAttribute('y','40');
+    sub.textContent=b.type==='TASK'?`Canaux : ${[...b.channels].join(', ')||'—'} • ${b.lines.length} instr.`:`${b.callers.length} appel(s) • ${b.lines.length} instr.`;g.appendChild(sub);
+    g.addEventListener('click',()=>{selectBlock(b.addr);setView('details')});nodeLayer.appendChild(g);
+    graphNodes.push({addr:b.addr,x:p.x,y:p.y});
+  });
+  applyGraphTransform();applyEdgeFilters();
+}
+function applyEdgeFilters(){
+  document.querySelectorAll('.graph-edge').forEach(edge=>{
+    const visible=edge.dataset.type==='task'?$('showTasks').checked:edge.dataset.type==='call'?$('showCalls').checked:$('showJumps').checked;
+    edge.style.display=visible?'':'none';
+  });
+}
+['showTasks','showCalls','showJumps'].forEach(id=>$(id).addEventListener('change',applyEdgeFilters));
+function applyGraphTransform(){
+  $('graphWorld').setAttribute('transform',`translate(${graphTransform.x} ${graphTransform.y}) scale(${graphTransform.scale})`);
+}
+function fitGraph(){
+  const viewport=$('graphViewport');if(!graphNodes.length)return;
+  const maxX=Math.max(...graphNodes.map(n=>n.x))+210,maxY=Math.max(...graphNodes.map(n=>n.y))+80;
+  const w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;
+  const scale=Math.min(w/(maxX+50),h/(maxY+50),1);
+  graphTransform={x:25,y:25,scale:Math.max(.25,scale)};applyGraphTransform();
+}
+function highlightGraphNode(addr){
+  document.querySelectorAll('.graph-node').forEach(n=>n.classList.toggle('selected',n.dataset.addr===addr));
+}
+$('fitGraph').addEventListener('click',fitGraph);
+$('resetGraph').addEventListener('click',()=>{graphTransform={x:20,y:20,scale:1};applyGraphTransform()});
+const viewport=$('graphViewport');
+let pan=null;
+viewport.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.graph-node'))return;
+  pan={x:e.clientX,y:e.clientY,tx:graphTransform.x,ty:graphTransform.y};viewport.classList.add('dragging');viewport.setPointerCapture(e.pointerId);
+});
+viewport.addEventListener('pointermove',e=>{
+  if(!pan)return;graphTransform.x=pan.tx+(e.clientX-pan.x);graphTransform.y=pan.ty+(e.clientY-pan.y);applyGraphTransform();
+});
+function endPan(){pan=null;viewport.classList.remove('dragging')}
+viewport.addEventListener('pointerup',endPan);viewport.addEventListener('pointercancel',endPan);
+viewport.addEventListener('wheel',e=>{
+  e.preventDefault();const factor=e.deltaY<0?1.12:.89;
+  const next=Math.max(.2,Math.min(3,graphTransform.scale*factor));
+  const rect=viewport.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top;
+  graphTransform.x=px-(px-graphTransform.x)*(next/graphTransform.scale);
+  graphTransform.y=py-(py-graphTransform.y)*(next/graphTransform.scale);
+  graphTransform.scale=next;applyGraphTransform();
+},{passive:false});
+
+$('searchBlock').addEventListener('input',renderLists);
+$('searchVar').addEventListener('input',renderLists);
+</script>
+</body>
+</html>
