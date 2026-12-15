@@ -55,7 +55,7 @@ Il est donc recommandé d'utiliser une version récente de votre navigateur afin
 
 ### Menu principal
 
-<img width="1873" height="945" alt="Menu principal" src="https://github.com/user-attachments/assets/94865f8c-13d2-48da-be5b-aa11e7b0a867" />
+<img width="1556" height="816" alt="image" src="https://github.com/user-attachments/assets/cc027aa1-eda6-409e-8f6c-de53498715ef" />
 
 ### Jeu avec le débogueur et les quatre buffers
 
@@ -68,6 +68,16 @@ Il est donc recommandé d'utiliser une version récente de votre navigateur afin
 ### Explorateur de formes avec point d'arrêt (adresse 0x2267)
 
 <img width="1879" height="959" alt="Explorateur de formes avec point d'arrêt" src="https://github.com/user-attachments/assets/ea5269a6-7b42-4f45-b086-d499731ebe76" />
+
+### Explorateur de scripts
+
+<img width="1556" height="816" alt="image" src="https://github.com/user-attachments/assets/e8281574-b904-4ee4-a429-1a76706fc54d" />
+
+<img width="1556" height="816" alt="image" src="https://github.com/user-attachments/assets/b2f4279b-c146-43e9-85e5-f5ab0095eb70" />
+
+<img width="1556" height="816" alt="image" src="https://github.com/user-attachments/assets/fc5763a1-fd36-4a2e-bdda-f949ce631454" />
+
+<img width="1556" height="816" alt="image" src="https://github.com/user-attachments/assets/a567fd39-b7a8-45bd-8625-de4a6729e9e7" />
 
 ### Débogueur avec le point d'arrêt (adresse 0x2267)
 
