@@ -25,15 +25,15 @@
 004C: (11) removeTask // STOP SCRIPT TASK
 004D: (0F) copyPage(src=0, dst=3)
 0050: (11) removeTask // STOP SCRIPT TASK
-0051: (80) drawShape(code=0x80, x=160, y=100); // offset=0x000C (bank1.mat)
+0051: (80) drawShape(code=0x80, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x000C (bank1.mat)
 0055: (01) VAR(0x00) = VAR(0x18)
 0058: (01) VAR(0xF8) = VAR(0x00)
 005B: (17) VAR(0xF8) >>= 8
-005F: (58) drawShape(code=0x58, x=248, y=0); // offset=0x0020 (bank1.mat)
+005F: (58) drawShape(code=0x58, x=VAR(0xF8), y=0, zoom=64, polygons=polygons1); // offset=0x0020 (bank1.mat)
 0064: (01) VAR(0xF8) = VAR(0x00)
 0067: (14) VAR(0xF8) &= 255
-006B: (58) drawShape(code=0x58, x=248, y=1); // offset=0x0020 (bank1.mat)
-0070: (58) drawShape(code=0x58, x=1, y=2, name=); // offset=0x0050 (bank1.mat)
+006B: (58) drawShape(code=0x58, x=VAR(0xF8), y=1, zoom=64, polygons=polygons1); // offset=0x0020 (bank1.mat)
+0070: (58) drawShape(code=0x58, x=VAR(0x01), y=2, zoom=64, polygons=polygons1, name=); // offset=0x0050 (bank1.mat)
 0075: (11) removeTask // STOP SCRIPT TASK
 
 0076: // func_0076
@@ -160,8 +160,8 @@
 01AF: (04) call(@8967)
 01B2: (06) yieldTask // PAUSE SCRIPT TASK
 01B3: (03) VAR(0x07) += 24
-01B7: (54) drawShape(code=0x54, x=7, y=8); // offset=0xD6E0 (bank1.mat)
-01BC: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF57C (bank1.mat)
+01B7: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xD6E0 (bank1.mat)
+01BC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF57C (bank1.mat)
 01C1: (04) call(@0165)
 01C4: (0A) jmpIf(VAR(0x21) != 0, @02C1)
 01CA: (08) installTask(35, @01D3)
@@ -172,7 +172,7 @@
 01D3: (03) VAR(0x07) += 2
 01D7: (07) jmp(@01E8)
 01DA: (03) VAR(0x08) += 4
-01DE: (54) drawShape(code=0x54, x=7, y=8); // offset=0xB92E (bank1.mat)
+01DE: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xB92E (bank1.mat)
 01E3: (03) VAR(0x08) -= 4
 01E7: (06) yieldTask // PAUSE SCRIPT TASK
 01E8: loc_01E8:
@@ -187,50 +187,50 @@
 0203: (00) VAR(0x29) = 16
 0207: loc_0207:
 0207: (0A) jmpIf(VAR(0x10) != VAR(0x67), @0222)
-020D: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA62 (bank1.mat)
-0212: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
-0217: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+020D: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA62 (bank1.mat)
+0212: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
+0217: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 021C: (18) playSound(res=94, freq=28, vol=64, channel=2)
 0222: loc_0222:
 0222: (06) yieldTask // PAUSE SCRIPT TASK
 0223: (0A) jmpIf(VAR(0x10) != VAR(0x67), @0238)
-0229: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA82 (bank1.mat)
-022E: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
-0233: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+0229: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA82 (bank1.mat)
+022E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
+0233: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 0238: loc_0238:
 0238: (06) yieldTask // PAUSE SCRIPT TASK
 0239: (0A) jmpIf(VAR(0x10) != VAR(0x67), @0254)
-023F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAA6 (bank1.mat)
-0244: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
-0249: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAD0A (bank1.mat)
+023F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAA6 (bank1.mat)
+0244: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
+0249: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAD0A (bank1.mat)
 024E: (18) playSound(res=94, freq=20, vol=64, channel=2)
 0254: loc_0254:
 0254: (06) yieldTask // PAUSE SCRIPT TASK
 0255: (0A) jmpIf(VAR(0x10) != VAR(0x67), @026A)
-025B: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBACA (bank1.mat)
-0260: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
-0265: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAD0A (bank1.mat)
+025B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBACA (bank1.mat)
+0260: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
+0265: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAD0A (bank1.mat)
 026A: loc_026A:
 026A: (06) yieldTask // PAUSE SCRIPT TASK
 026B: (0A) jmpIf(VAR(0x10) != VAR(0x67), @0280)
-0271: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA82 (bank1.mat)
-0276: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
-027B: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+0271: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA82 (bank1.mat)
+0276: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
+027B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 0280: loc_0280:
 0280: (06) yieldTask // PAUSE SCRIPT TASK
 0281: (0A) jmpIf(VAR(0x7B) >= 16384, @028C)
 0288: (09) jmpIfVar(VAR(0x29), @0207)
 028C: loc_028C:
 028C: (0A) jmpIf(VAR(0x10) != VAR(0x67), @02C1)
-0292: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA62 (bank1.mat)
-0297: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
-029C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+0292: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA62 (bank1.mat)
+0297: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
+029C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 02A1: (18) playSound(res=94, freq=28, vol=64, channel=2)
 02A7: (0D) selectPage(page=0)
-02A9: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0B18 (bank1.mat)
+02A9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0B18 (bank1.mat)
 02AE: (03) VAR(0x08) += 4
 02B2: (03) VAR(0x07) -= 4
-02B6: (54) drawShape(code=0x54, x=7, y=8); // offset=0xFC2A (bank1.mat)
+02B6: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xFC2A (bank1.mat)
 02BB: (03) VAR(0x08) -= 4
 02BF: (0D) selectPage(page=255)
 02C1: loc_02C1:
@@ -325,23 +325,23 @@
 037D: (00) VAR(0x07) = 123
 0381: (00) VAR(0x08) = 172
 0385: loc_0385:
-0385: (A5) drawShape(code=0xA5, x=123, y=172); // offset=0x4AE2 (bank1.mat)
-0389: (FB) drawShape(code=0xFB, x=114, y=160); // offset=0xF728 (bank1.mat)
+0385: (A5) drawShape(code=0xA5, x=123, y=172, zoom=0, polygons=polygons1); // offset=0x4AE2 (bank1.mat)
+0389: (FB) drawShape(code=0xFB, x=114, y=160, zoom=0, polygons=polygons1); // offset=0xF728 (bank1.mat)
 038D: (06) yieldTask // PAUSE SCRIPT TASK
 038E: (09) jmpIfVar(VAR(0xE6), @0385)
-0392: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF6C4 (bank1.mat)
+0392: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF6C4 (bank1.mat)
 0397: (06) yieldTask // PAUSE SCRIPT TASK
-0398: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF758 (bank1.mat)
+0398: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF758 (bank1.mat)
 039D: (06) yieldTask // PAUSE SCRIPT TASK
-039E: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF7C6 (bank1.mat)
+039E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF7C6 (bank1.mat)
 03A3: (06) yieldTask // PAUSE SCRIPT TASK
-03A4: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF7FA (bank1.mat)
+03A4: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF7FA (bank1.mat)
 03A9: (06) yieldTask // PAUSE SCRIPT TASK
-03AA: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF7FA (bank1.mat)
+03AA: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF7FA (bank1.mat)
 03AF: (06) yieldTask // PAUSE SCRIPT TASK
-03B0: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF82A (bank1.mat)
+03B0: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF82A (bank1.mat)
 03B5: (06) yieldTask // PAUSE SCRIPT TASK
-03B6: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF856 (bank1.mat)
+03B6: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF856 (bank1.mat)
 03BB: (00) VAR(0x01) = 92
 03BF: (01) VAR(0x02) = VAR(0x40)
 03C2: (00) VAR(0x63) = 2
@@ -354,7 +354,7 @@
 03DE: (00) VAR(0x29) = 4
 03E2: loc_03E2:
 03E2: (06) yieldTask // PAUSE SCRIPT TASK
-03E3: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF882 (bank1.mat)
+03E3: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF882 (bank1.mat)
 03E8: (09) jmpIfVar(VAR(0x29), @03E2)
 03EC: (06) yieldTask // PAUSE SCRIPT TASK
 03ED: (07) jmp(@03F1)
@@ -383,33 +383,33 @@
 0428: (11) removeTask // STOP SCRIPT TASK
 
 0429: // START OF SCRIPT TASK
-0429: (F8) drawShape(code=0xF8, x=111, y=133); // offset=0xF1A8 (bank1.mat)
+0429: (F8) drawShape(code=0xF8, x=111, y=133, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 042D: (18) playSound(res=82, freq=30, vol=64, channel=0)
 0433: (06) yieldTask // PAUSE SCRIPT TASK
-0434: (F8) drawShape(code=0xF8, x=111, y=30); // offset=0xF1A8 (bank1.mat)
+0434: (F8) drawShape(code=0xF8, x=111, y=30, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 0438: (06) yieldTask // PAUSE SCRIPT TASK
-0439: (60) drawShape(code=0x60, x=111, y=255); // offset=0xCB5C (bank1.mat)
+0439: (60) drawShape(code=0x60, x=111, y=65508, zoom=64, polygons=polygons1); // offset=0xCB5C (bank1.mat)
 043F: (06) yieldTask // PAUSE SCRIPT TASK
-0440: (E5) drawShape(code=0xE5, x=111, y=3); // offset=0xCB80 (bank1.mat)
+0440: (E5) drawShape(code=0xE5, x=111, y=3, zoom=0, polygons=polygons1); // offset=0xCB80 (bank1.mat)
 0444: (06) yieldTask // PAUSE SCRIPT TASK
 0445: (06) yieldTask // PAUSE SCRIPT TASK
-0446: (F8) drawShape(code=0xF8, x=107, y=92); // offset=0xF1A8 (bank1.mat)
+0446: (F8) drawShape(code=0xF8, x=107, y=92, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 044A: (18) playSound(res=82, freq=32, vol=64, channel=0)
 0450: (06) yieldTask // PAUSE SCRIPT TASK
-0451: (F8) drawShape(code=0xF8, x=107, y=34); // offset=0xF1A8 (bank1.mat)
+0451: (F8) drawShape(code=0xF8, x=107, y=34, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 0455: (06) yieldTask // PAUSE SCRIPT TASK
-0456: (E5) drawShape(code=0xE5, x=107, y=7); // offset=0xCB80 (bank1.mat)
-045A: (F8) drawShape(code=0xF8, x=109, y=157); // offset=0xF1A8 (bank1.mat)
+0456: (E5) drawShape(code=0xE5, x=107, y=7, zoom=0, polygons=polygons1); // offset=0xCB80 (bank1.mat)
+045A: (F8) drawShape(code=0xF8, x=109, y=157, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 045E: (06) yieldTask // PAUSE SCRIPT TASK
 045F: (18) playSound(res=82, freq=30, vol=64, channel=0)
-0465: (F8) drawShape(code=0xF8, x=109, y=77); // offset=0xF1A8 (bank1.mat)
-0469: (E5) drawShape(code=0xE5, x=107, y=7); // offset=0xCB80 (bank1.mat)
+0465: (F8) drawShape(code=0xF8, x=109, y=77, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
+0469: (E5) drawShape(code=0xE5, x=107, y=7, zoom=0, polygons=polygons1); // offset=0xCB80 (bank1.mat)
 046D: (06) yieldTask // PAUSE SCRIPT TASK
-046E: (F8) drawShape(code=0xF8, x=109, y=32); // offset=0xF1A8 (bank1.mat)
+046E: (F8) drawShape(code=0xF8, x=109, y=32, zoom=0, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 0472: (06) yieldTask // PAUSE SCRIPT TASK
-0473: (60) drawShape(code=0x60, x=109, y=255); // offset=0xCB5C (bank1.mat)
+0473: (60) drawShape(code=0x60, x=109, y=65511, zoom=64, polygons=polygons1); // offset=0xCB5C (bank1.mat)
 0479: (0D) selectPage(page=0)
-047B: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFD8A (bank1.mat)
+047B: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFD8A (bank1.mat)
 047F: (0D) selectPage(page=255)
 0481: (06) yieldTask // PAUSE SCRIPT TASK
 0482: (18) playSound(res=90, freq=5, vol=64, channel=2)
@@ -418,16 +418,16 @@
 0490: (00) VAR(0xEA) = 30
 0494: (00) VAR(0xE7) = 8
 0498: loc_0498:
-0498: (64) drawShape(code=0x64, x=110, y=232); // offset=0xFD68 (bank1.mat)
-049D: (64) drawShape(code=0x64, x=114, y=233); // offset=0xFD68 (bank1.mat)
-04A2: (64) drawShape(code=0x64, x=106, y=234); // offset=0xFD48 (bank1.mat)
+0498: (64) drawShape(code=0x64, x=110, y=VAR(0xE8), zoom=64, polygons=polygons1); // offset=0xFD68 (bank1.mat)
+049D: (64) drawShape(code=0x64, x=114, y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xFD68 (bank1.mat)
+04A2: (64) drawShape(code=0x64, x=106, y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0xFD48 (bank1.mat)
 04A7: (03) VAR(0xE8) += 40
 04AB: (03) VAR(0xE9) += 20
 04AF: (03) VAR(0xEA) += 28
 04B3: (06) yieldTask // PAUSE SCRIPT TASK
 04B4: (09) jmpIfVar(VAR(0xE7), @0498)
 04B8: (03) VAR(0xE9) -= 20
-04BC: (64) drawShape(code=0x64, x=112, y=233); // offset=0xFD68 (bank1.mat)
+04BC: (64) drawShape(code=0x64, x=112, y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xFD68 (bank1.mat)
 04C1: (18) playSound(res=117, freq=12, vol=24, channel=2)
 04C7: (18) playSound(res=117, freq=7, vol=24, channel=3)
 04CD: (18) playSound(res=94, freq=10, vol=32, channel=1)
@@ -437,37 +437,37 @@
 04D8: // START OF SCRIPT TASK
 04D8: (00) VAR(0xE6) = 20
 04DC: (00) VAR(0xE7) = 40
-04E0: (64) drawShape(code=0x64, x=160, y=230); // offset=0xF11E (bank1.mat)
+04E0: (64) drawShape(code=0x64, x=160, y=VAR(0xE6), zoom=64, polygons=polygons1); // offset=0xF11E (bank1.mat)
 04E5: (0D) selectPage(page=0)
-04E7: (64) drawShape(code=0x64, x=160, y=230); // offset=0xF11E (bank1.mat)
+04E7: (64) drawShape(code=0x64, x=160, y=VAR(0xE6), zoom=64, polygons=polygons1); // offset=0xF11E (bank1.mat)
 04EC: loc_04EC:
 04EC: (0D) selectPage(page=0)
 04EE: (03) VAR(0xE6) += 2
-04F2: (64) drawShape(code=0x64, x=160, y=230); // offset=0xF560 (bank1.mat)
+04F2: (64) drawShape(code=0x64, x=160, y=VAR(0xE6), zoom=64, polygons=polygons1); // offset=0xF560 (bank1.mat)
 04F7: (0D) selectPage(page=255)
 04F9: (06) yieldTask // PAUSE SCRIPT TASK
 04FA: (09) jmpIfVar(VAR(0xE7), @04EC)
 04FE: (18) playSound(res=103, freq=20, vol=64, channel=2)
 0504: (0D) selectPage(page=0)
-0506: (F8) drawShape(code=0xF8, x=160, y=100); // offset=0xF11E (bank1.mat)
+0506: (F8) drawShape(code=0xF8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF11E (bank1.mat)
 050A: (0D) selectPage(page=255)
 050C: (11) removeTask // STOP SCRIPT TASK
 
 050D: // START OF SCRIPT TASK
 050D: loc_050D:
-050D: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE56 (bank1.mat)
+050D: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE56 (bank1.mat)
 0511: (0A) jmpIf(VAR(0x01) > 150, @0525)
 0517: (18) playSound(res=95, freq=10, vol=64, channel=2)
 051D: (0D) selectPage(page=0)
-051F: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE56 (bank1.mat)
+051F: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE56 (bank1.mat)
 0523: (0D) selectPage(page=255)
 0525: loc_0525:
 0525: (06) yieldTask // PAUSE SCRIPT TASK
 0526: (0A) jmpIf(VAR(0x01) > 313, @050D)
-052D: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE46 (bank1.mat)
+052D: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE46 (bank1.mat)
 0531: (06) yieldTask // PAUSE SCRIPT TASK
 0532: loc_0532:
-0532: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE62 (bank1.mat)
+0532: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE62 (bank1.mat)
 0536: (06) yieldTask // PAUSE SCRIPT TASK
 0537: (07) jmp(@0532)
 053A: (11) removeTask // STOP SCRIPT TASK
@@ -478,7 +478,7 @@
 053C: (0A) jmpIf(VAR(0x01) > 300, @053B)
 0543: (18) playSound(res=87, freq=20, vol=64, channel=2)
 0549: (00) VAR(0xE6) = 1
-054D: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE72 (bank1.mat)
+054D: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
 0551: (01) VAR(0xF8) = VAR(0xB9)
 0554: (14) VAR(0xF8) &= 2048
 0558: (0A) jmpIf(VAR(0xF8) != 0, @0569)
@@ -488,21 +488,21 @@
 0569: loc_0569:
 0569: (06) yieldTask // PAUSE SCRIPT TASK
 056A: (18) playSound(res=103, freq=20, vol=64, channel=2)
-0570: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE72 (bank1.mat)
-0574: (EF) drawShape(code=0xEF, x=120, y=100); // offset=0xDE72 (bank1.mat)
+0570: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
+0574: (EF) drawShape(code=0xEF, x=120, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
 0578: (06) yieldTask // PAUSE SCRIPT TASK
 0579: loc_0579:
-0579: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE72 (bank1.mat)
-057D: (EF) drawShape(code=0xEF, x=120, y=100); // offset=0xDE72 (bank1.mat)
-0581: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE92 (bank1.mat)
+0579: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
+057D: (EF) drawShape(code=0xEF, x=120, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
+0581: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE92 (bank1.mat)
 0585: (06) yieldTask // PAUSE SCRIPT TASK
 0586: (0A) jmpIf(VAR(0x01) > 150, @0579)
 058C: (0A) jmpIf(VAR(0x68) < 285, @0579)
 0593: (00) VAR(0xE6) = 0
-0597: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE72 (bank1.mat)
-059B: (EF) drawShape(code=0xEF, x=120, y=100); // offset=0xDE72 (bank1.mat)
+0597: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
+059B: (EF) drawShape(code=0xEF, x=120, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
 059F: (06) yieldTask // PAUSE SCRIPT TASK
-05A0: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE72 (bank1.mat)
+05A0: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE72 (bank1.mat)
 05A4: (07) jmp(@053B)
 
 05A7: // START OF SCRIPT TASK
@@ -519,66 +519,66 @@
 05BF: (00) VAR(0x02) = 185
 05C3: (00) VAR(0x03) = 4
 05C7: loc_05C7:
-05C7: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE2DE (bank1.mat)
+05C7: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE2DE (bank1.mat)
 05CC: (06) yieldTask // PAUSE SCRIPT TASK
 05CD: (09) jmpIfVar(VAR(0x03), @05C7)
 05D1: (00) VAR(0x03) = 6
 05D5: loc_05D5:
-05D5: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE30A (bank1.mat)
+05D5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE30A (bank1.mat)
 05DA: (06) yieldTask // PAUSE SCRIPT TASK
 05DB: (09) jmpIfVar(VAR(0x03), @05D5)
 05DF: (00) VAR(0x03) = 4
 05E3: loc_05E3:
-05E3: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE2DE (bank1.mat)
+05E3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE2DE (bank1.mat)
 05E8: (06) yieldTask // PAUSE SCRIPT TASK
 05E9: (09) jmpIfVar(VAR(0x03), @05E3)
 05ED: (18) playSound(res=96, freq=20, vol=20, channel=2)
-05F3: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE33A (bank1.mat)
+05F3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE33A (bank1.mat)
 05F8: (06) yieldTask // PAUSE SCRIPT TASK
 05F9: (00) VAR(0x03) = 4
 05FD: loc_05FD:
-05FD: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE36E (bank1.mat)
+05FD: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE36E (bank1.mat)
 0602: (06) yieldTask // PAUSE SCRIPT TASK
 0603: (09) jmpIfVar(VAR(0x03), @05FD)
 0607: (00) VAR(0x03) = 6
 060B: loc_060B:
-060B: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE3AA (bank1.mat)
+060B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE3AA (bank1.mat)
 0610: (06) yieldTask // PAUSE SCRIPT TASK
 0611: (09) jmpIfVar(VAR(0x03), @060B)
 0615: (00) VAR(0x03) = 4
 0619: loc_0619:
-0619: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE36E (bank1.mat)
+0619: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE36E (bank1.mat)
 061E: (06) yieldTask // PAUSE SCRIPT TASK
 061F: (09) jmpIfVar(VAR(0x03), @0619)
 0623: (00) VAR(0x03) = 6
 0627: (18) playSound(res=96, freq=20, vol=20, channel=2)
 062D: loc_062D:
-062D: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE3AA (bank1.mat)
+062D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE3AA (bank1.mat)
 0632: (06) yieldTask // PAUSE SCRIPT TASK
 0633: (09) jmpIfVar(VAR(0x03), @062D)
 0637: (18) playSound(res=103, freq=20, vol=64, channel=2)
 063D: (15) VAR(0xB9) |= 128
 0641: (00) VAR(0x03) = 10
 0645: loc_0645:
-0645: (54) drawShape(code=0x54, x=1, y=2); // offset=0xE3CE (bank1.mat)
+0645: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xE3CE (bank1.mat)
 064A: (06) yieldTask // PAUSE SCRIPT TASK
 064B: (09) jmpIfVar(VAR(0x03), @0645)
 064F: (08) installTask(4, @091F)
 0653: (08) installTask(5, @096E)
 0657: (00) VAR(0x03) = 10
 065B: loc_065B:
-065B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x61B0 (bank2.mat)
+065B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x61B0 (bank2.mat)
 0660: (09) jmpIfVar(VAR(0x03), @065B)
 0664: (06) yieldTask // PAUSE SCRIPT TASK
 0665: (00) VAR(0x63) = 2
 0669: (04) call(@B642)
-066C: (54) drawShape(code=0x54, x=1, y=2); // offset=0x04E8 (bank1.mat)
+066C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x04E8 (bank1.mat)
 0671: (06) yieldTask // PAUSE SCRIPT TASK
-0672: (54) drawShape(code=0x54, x=1, y=2); // offset=0x054C (bank1.mat)
+0672: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x054C (bank1.mat)
 0677: (07) jmp(@BE71)
 067A: (11) removeTask // STOP SCRIPT TASK
 067B: loc_067B:
-067B: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE428 (bank1.mat)
+067B: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE428 (bank1.mat)
 067F: (06) yieldTask // PAUSE SCRIPT TASK
 0680: (07) jmp(@067B)
 
@@ -587,7 +587,7 @@
 0683: (01) VAR(0xF8) = VAR(0xB9)
 0686: (14) VAR(0xF8) &= 128
 068A: (0A) jmpIf(VAR(0xF8) != 0, @067B)
-0690: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE41A (bank1.mat)
+0690: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE41A (bank1.mat)
 0694: (06) yieldTask // PAUSE SCRIPT TASK
 0695: (07) jmp(@0683)
 
@@ -598,23 +598,23 @@
 06A0: (06) yieldTask // PAUSE SCRIPT TASK
 06A1: (09) jmpIfVar(VAR(0xE8), @06A0)
 06A5: (18) playSound(res=48, freq=25, vol=32, channel=2)
-06AB: (54) drawShape(code=0x54, x=231, y=64); // offset=0xEC08 (bank1.mat)
+06AB: (54) drawShape(code=0x54, x=VAR(0xE7), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEC08 (bank1.mat)
 06B0: (06) yieldTask // PAUSE SCRIPT TASK
 06B1: (03) VAR(0xE7) += 20
-06B5: (54) drawShape(code=0x54, x=231, y=64); // offset=0xEBC0 (bank1.mat)
+06B5: (54) drawShape(code=0x54, x=VAR(0xE7), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEBC0 (bank1.mat)
 06BA: (06) yieldTask // PAUSE SCRIPT TASK
 06BB: (03) VAR(0xE7) += 15
 06BF: (18) playSound(res=117, freq=10, vol=64, channel=2)
-06C5: (54) drawShape(code=0x54, x=231, y=64); // offset=0xEC54 (bank1.mat)
+06C5: (54) drawShape(code=0x54, x=VAR(0xE7), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEC54 (bank1.mat)
 06CA: (03) VAR(0xE7) += 2
 06CE: (00) VAR(0xE8) = 5
 06D2: loc_06D2:
 06D2: (06) yieldTask // PAUSE SCRIPT TASK
 06D3: (03) VAR(0xE7) += 1
-06D7: (54) drawShape(code=0x54, x=231, y=64); // offset=0xECA4 (bank1.mat)
+06D7: (54) drawShape(code=0x54, x=VAR(0xE7), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xECA4 (bank1.mat)
 06DC: (09) jmpIfVar(VAR(0xE8), @06D2)
 06E0: (0D) selectPage(page=0)
-06E2: (54) drawShape(code=0x54, x=231, y=64); // offset=0xECA4 (bank1.mat)
+06E2: (54) drawShape(code=0x54, x=VAR(0xE7), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xECA4 (bank1.mat)
 06E7: (0D) selectPage(page=255)
 06E9: (11) removeTask // STOP SCRIPT TASK
 
@@ -625,44 +625,44 @@
 06F2: (06) yieldTask // PAUSE SCRIPT TASK
 06F3: (09) jmpIfVar(VAR(0xEA), @06F2)
 06F7: (18) playSound(res=48, freq=10, vol=64, channel=3)
-06FD: (54) drawShape(code=0x54, x=233, y=64); // offset=0xED64 (bank1.mat)
+06FD: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xED64 (bank1.mat)
 0702: (06) yieldTask // PAUSE SCRIPT TASK
 0703: (03) VAR(0xE9) -= 15
-0707: (54) drawShape(code=0x54, x=233, y=64); // offset=0xED1C (bank1.mat)
+0707: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xED1C (bank1.mat)
 070C: (06) yieldTask // PAUSE SCRIPT TASK
 070D: (03) VAR(0xE9) -= 15
-0711: (54) drawShape(code=0x54, x=233, y=64); // offset=0xEDB0 (bank1.mat)
+0711: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEDB0 (bank1.mat)
 0716: (03) VAR(0xE9) -= 5
 071A: (06) yieldTask // PAUSE SCRIPT TASK
 071B: (00) VAR(0xEA) = 5
 071F: loc_071F:
 071F: (03) VAR(0xE9) -= 1
-0723: (54) drawShape(code=0x54, x=233, y=64); // offset=0xEE00 (bank1.mat)
+0723: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEE00 (bank1.mat)
 0728: (06) yieldTask // PAUSE SCRIPT TASK
 0729: (09) jmpIfVar(VAR(0xEA), @071F)
 072D: (18) playSound(res=90, freq=20, vol=64, channel=2)
 0733: (18) playSound(res=93, freq=20, vol=64, channel=1)
-0739: (54) drawShape(code=0x54, x=233, y=64); // offset=0xEEB8 (bank1.mat)
+0739: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEEB8 (bank1.mat)
 073E: (0D) selectPage(page=0)
-0740: (58) drawShape(code=0x58, x=233, y=98); // offset=0xEEF4 (bank1.mat)
+0740: (58) drawShape(code=0x58, x=VAR(0xE9), y=98, zoom=64, polygons=polygons1); // offset=0xEEF4 (bank1.mat)
 0745: (0D) selectPage(page=255)
 0747: (06) yieldTask // PAUSE SCRIPT TASK
 0748: (03) VAR(0xE9) -= 12
-074C: (54) drawShape(code=0x54, x=233, y=64); // offset=0x302E (bank1.mat)
+074C: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x302E (bank1.mat)
 0751: (06) yieldTask // PAUSE SCRIPT TASK
-0752: (54) drawShape(code=0x54, x=233, y=64); // offset=0x30EE (bank1.mat)
+0752: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x30EE (bank1.mat)
 0757: (06) yieldTask // PAUSE SCRIPT TASK
-0758: (54) drawShape(code=0x54, x=233, y=64); // offset=0x317E (bank1.mat)
+0758: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x317E (bank1.mat)
 075D: (06) yieldTask // PAUSE SCRIPT TASK
-075E: (54) drawShape(code=0x54, x=233, y=64); // offset=0x320E (bank1.mat)
+075E: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x320E (bank1.mat)
 0763: (06) yieldTask // PAUSE SCRIPT TASK
-0764: (54) drawShape(code=0x54, x=233, y=64); // offset=0x329A (bank1.mat)
+0764: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x329A (bank1.mat)
 0769: (06) yieldTask // PAUSE SCRIPT TASK
-076A: (54) drawShape(code=0x54, x=233, y=64); // offset=0x331A (bank1.mat)
+076A: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x331A (bank1.mat)
 076F: (06) yieldTask // PAUSE SCRIPT TASK
-0770: (54) drawShape(code=0x54, x=233, y=64); // offset=0x3382 (bank1.mat)
+0770: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x3382 (bank1.mat)
 0775: (06) yieldTask // PAUSE SCRIPT TASK
-0776: (54) drawShape(code=0x54, x=233, y=64); // offset=0x33E2 (bank1.mat)
+0776: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x33E2 (bank1.mat)
 077B: (11) removeTask // STOP SCRIPT TASK
 
 077C: // START OF SCRIPT TASK
@@ -861,38 +861,38 @@
 09BC: // START OF SCRIPT TASK
 09BC: loc_09BC:
 09BC: (00) VAR(0xEB) = 160
-09C0: (54) drawShape(code=0x54, x=235, y=64); // offset=0xAA2E (bank1.mat)
-09C5: (54) drawShape(code=0x54, x=235, y=64); // offset=0xEB64 (bank1.mat)
+09C0: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xAA2E (bank1.mat)
+09C5: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEB64 (bank1.mat)
 09CA: (06) yieldTask // PAUSE SCRIPT TASK
-09CB: (54) drawShape(code=0x54, x=235, y=64); // offset=0xAACE (bank1.mat)
-09D0: (54) drawShape(code=0x54, x=235, y=64); // offset=0xEB64 (bank1.mat)
+09CB: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xAACE (bank1.mat)
+09D0: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xEB64 (bank1.mat)
 09D5: (06) yieldTask // PAUSE SCRIPT TASK
-09D6: (54) drawShape(code=0x54, x=235, y=64); // offset=0xAB86 (bank1.mat)
-09DB: (54) drawShape(code=0x54, x=235, y=64); // offset=0xED08 (bank1.mat)
+09D6: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xAB86 (bank1.mat)
+09DB: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xED08 (bank1.mat)
 09E0: (06) yieldTask // PAUSE SCRIPT TASK
-09E1: (54) drawShape(code=0x54, x=235, y=64); // offset=0xAC42 (bank1.mat)
-09E6: (54) drawShape(code=0x54, x=235, y=64); // offset=0xED08 (bank1.mat)
+09E1: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xAC42 (bank1.mat)
+09E6: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xED08 (bank1.mat)
 09EB: (06) yieldTask // PAUSE SCRIPT TASK
-09EC: (54) drawShape(code=0x54, x=235, y=64); // offset=0xAACE (bank1.mat)
-09F1: (54) drawShape(code=0x54, x=235, y=64); // offset=0xED08 (bank1.mat)
+09EC: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xAACE (bank1.mat)
+09F1: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0xED08 (bank1.mat)
 09F6: (06) yieldTask // PAUSE SCRIPT TASK
 09F7: (07) jmp(@09BC)
 09FA: (11) removeTask // STOP SCRIPT TASK
 
 09FB: // START OF SCRIPT TASK
 09FB: loc_09FB:
-09FB: (60) drawShape(code=0x60, x=125, y=255); // offset=0xCB8E (bank1.mat)
+09FB: (60) drawShape(code=0x60, x=125, y=65508, zoom=64, polygons=polygons1); // offset=0xCB8E (bank1.mat)
 0A01: (18) playSound(res=82, freq=30, vol=64, channel=0)
 0A07: (06) yieldTask // PAUSE SCRIPT TASK
-0A08: (60) drawShape(code=0x60, x=125, y=255); // offset=0xCBAC (bank1.mat)
+0A08: (60) drawShape(code=0x60, x=125, y=65508, zoom=64, polygons=polygons1); // offset=0xCBAC (bank1.mat)
 0A0E: (06) yieldTask // PAUSE SCRIPT TASK
 0A0F: (06) yieldTask // PAUSE SCRIPT TASK
 0A10: (06) yieldTask // PAUSE SCRIPT TASK
-0A11: (E1) drawShape(code=0xE1, x=176, y=90); // offset=0xC282 (bank1.mat)
+0A11: (E1) drawShape(code=0xE1, x=176, y=90, zoom=0, polygons=polygons1); // offset=0xC282 (bank1.mat)
 0A15: (06) yieldTask // PAUSE SCRIPT TASK
-0A16: (E2) drawShape(code=0xE2, x=211, y=125); // offset=0xC552 (bank1.mat)
+0A16: (E2) drawShape(code=0xE2, x=211, y=125, zoom=0, polygons=polygons1); // offset=0xC552 (bank1.mat)
 0A1A: (06) yieldTask // PAUSE SCRIPT TASK
-0A1B: (E1) drawShape(code=0xE1, x=114, y=28); // offset=0xC282 (bank1.mat)
+0A1B: (E1) drawShape(code=0xE1, x=114, y=28, zoom=0, polygons=polygons1); // offset=0xC282 (bank1.mat)
 0A1F: (06) yieldTask // PAUSE SCRIPT TASK
 0A20: (06) yieldTask // PAUSE SCRIPT TASK
 0A21: (07) jmp(@09FB)
@@ -903,62 +903,62 @@
 0A25: (00) VAR(0xE6) = 232
 0A29: (00) VAR(0xE7) = 65
 0A2D: loc_0A2D:
-0A2D: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC1A (bank1.mat)
+0A2D: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC1A (bank1.mat)
 0A32: (06) yieldTask // PAUSE SCRIPT TASK
 0A33: (0A) jmpIf(VAR(0x01) < 180, @0A2D)
-0A39: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC3E (bank1.mat)
+0A39: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC3E (bank1.mat)
 0A3E: (06) yieldTask // PAUSE SCRIPT TASK
-0A3F: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC5E (bank1.mat)
+0A3F: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC5E (bank1.mat)
 0A44: (06) yieldTask // PAUSE SCRIPT TASK
-0A45: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC7E (bank1.mat)
+0A45: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC7E (bank1.mat)
 0A4A: (06) yieldTask // PAUSE SCRIPT TASK
 0A4B: (18) playSound(res=48, freq=10, vol=64, channel=3)
-0A51: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC9E (bank1.mat)
+0A51: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC9E (bank1.mat)
 0A56: (06) yieldTask // PAUSE SCRIPT TASK
-0A57: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC9E (bank1.mat)
+0A57: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC9E (bank1.mat)
 0A5C: (06) yieldTask // PAUSE SCRIPT TASK
-0A5D: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC7E (bank1.mat)
+0A5D: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC7E (bank1.mat)
 0A62: (06) yieldTask // PAUSE SCRIPT TASK
-0A63: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC9E (bank1.mat)
+0A63: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC9E (bank1.mat)
 0A68: (18) playSound(res=48, freq=32, vol=32, channel=3)
 0A6E: (06) yieldTask // PAUSE SCRIPT TASK
-0A6F: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC7E (bank1.mat)
+0A6F: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC7E (bank1.mat)
 0A74: (06) yieldTask // PAUSE SCRIPT TASK
-0A75: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC5E (bank1.mat)
+0A75: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC5E (bank1.mat)
 0A7A: (06) yieldTask // PAUSE SCRIPT TASK
-0A7B: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC3E (bank1.mat)
+0A7B: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC3E (bank1.mat)
 0A80: (04) call(@30C3)
 0A83: (00) VAR(0xE8) = 1
 0A87: (02) VAR(0xE8) += VAR(0x3A)
 0A8A: loc_0A8A:
 0A8A: (06) yieldTask // PAUSE SCRIPT TASK
-0A8B: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCC1A (bank1.mat)
+0A8B: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCC1A (bank1.mat)
 0A90: (09) jmpIfVar(VAR(0xE8), @0A8A)
 0A94: (07) jmp(@0A25)
 
 0A97: // START OF SCRIPT TASK
 0A97: loc_0A97:
-0A97: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCCBE (bank1.mat)
+0A97: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCCBE (bank1.mat)
 0A9C: (06) yieldTask // PAUSE SCRIPT TASK
 0A9D: (0A) jmpIf(VAR(0x01) < 180, @0A97)
-0AA3: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCCC6 (bank1.mat)
+0AA3: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCCC6 (bank1.mat)
 0AA8: (06) yieldTask // PAUSE SCRIPT TASK
-0AA9: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCCDE (bank1.mat)
+0AA9: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCCDE (bank1.mat)
 0AAE: (06) yieldTask // PAUSE SCRIPT TASK
 0AAF: (00) VAR(0xE9) = 10
 0AB3: loc_0AB3:
-0AB3: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCD02 (bank1.mat)
+0AB3: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCD02 (bank1.mat)
 0AB8: (06) yieldTask // PAUSE SCRIPT TASK
 0AB9: (09) jmpIfVar(VAR(0xE9), @0AB3)
-0ABD: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCCDE (bank1.mat)
+0ABD: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCCDE (bank1.mat)
 0AC2: (06) yieldTask // PAUSE SCRIPT TASK
-0AC3: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCCC6 (bank1.mat)
+0AC3: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCCC6 (bank1.mat)
 0AC8: (06) yieldTask // PAUSE SCRIPT TASK
 0AC9: (04) call(@30C3)
 0ACC: (01) VAR(0xE9) = VAR(0x39)
 0ACF: (03) VAR(0xE9) += 2
 0AD3: loc_0AD3:
-0AD3: (54) drawShape(code=0x54, x=230, y=231); // offset=0xCCBE (bank1.mat)
+0AD3: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xCCBE (bank1.mat)
 0AD8: (06) yieldTask // PAUSE SCRIPT TASK
 0AD9: (09) jmpIfVar(VAR(0xE9), @0AD3)
 0ADD: (07) jmp(@0A97)
@@ -993,10 +993,10 @@
 0B3E: (01) VAR(0xE6) = VAR(0x01)
 0B41: (18) playSound(res=82, freq=20, vol=64, channel=3)
 0B47: (03) VAR(0xB8) += 8
-0B4B: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB5C (bank1.mat)
+0B4B: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB5C (bank1.mat)
 0B50: (06) yieldTask // PAUSE SCRIPT TASK
-0B51: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB74 (bank1.mat)
-0B56: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB5C (bank1.mat)
+0B51: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB74 (bank1.mat)
+0B56: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB5C (bank1.mat)
 0B5B: (01) VAR(0xF8) = VAR(0xE6)
 0B5E: (03) VAR(0xF8) += 3
 0B62: (0A) jmpIf(VAR(0x01) > VAR(0xF8), @0B6B)
@@ -1007,28 +1007,28 @@
 0B70: (01) VAR(0x96) = VAR(0xE6)
 0B73: (00) VAR(0x97) = 127
 0B77: (15) VAR(0x97) |= 16384
-0B7B: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB74 (bank1.mat)
+0B7B: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB74 (bank1.mat)
 0B80: (06) yieldTask // PAUSE SCRIPT TASK
-0B81: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB80 (bank1.mat)
+0B81: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB80 (bank1.mat)
 0B86: (07) jmp(@0B08)
 0B89: loc_0B89:
-0B89: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB8E (bank1.mat)
+0B89: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB8E (bank1.mat)
 0B8E: (06) yieldTask // PAUSE SCRIPT TASK
 0B8F: (00) VAR(0x8B) = -32767
 0B93: (01) VAR(0x96) = VAR(0xE6)
 0B96: (00) VAR(0x97) = 127
-0B9A: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCBAC (bank1.mat)
-0B9F: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB8E (bank1.mat)
+0B9A: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCBAC (bank1.mat)
+0B9F: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB8E (bank1.mat)
 0BA4: (01) VAR(0xF8) = VAR(0xE6)
 0BA7: (03) VAR(0xF8) += 3
 0BAB: (0A) jmpIf(VAR(0x01) < VAR(0xF8), @0BB4)
 0BB1: (04) call(@0BCA)
 0BB4: loc_0BB4:
 0BB4: (06) yieldTask // PAUSE SCRIPT TASK
-0BB5: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB80 (bank1.mat)
-0BBA: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCBAC (bank1.mat)
+0BB5: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB80 (bank1.mat)
+0BBA: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCBAC (bank1.mat)
 0BBF: (06) yieldTask // PAUSE SCRIPT TASK
-0BC0: (58) drawShape(code=0x58, x=230, y=100); // offset=0xCB80 (bank1.mat)
+0BC0: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xCB80 (bank1.mat)
 0BC5: (06) yieldTask // PAUSE SCRIPT TASK
 0BC6: (06) yieldTask // PAUSE SCRIPT TASK
 0BC7: (07) jmp(@0B08)
@@ -1045,13 +1045,13 @@
 0BD7: (00) VAR(0xE7) = 114
 0BDB: (02) VAR(0xE7) += VAR(0xE6)
 0BDE: (00) VAR(0xE8) = 4
-0BE2: (64) drawShape(code=0x64, x=73, y=231); // offset=0xC936 (bank1.mat)
-0BE7: (74) drawShape(code=0x74, x=7, y=231); // offset=0xC936 (bank1.mat)
+0BE2: (64) drawShape(code=0x64, x=73, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xC936 (bank1.mat)
+0BE7: (74) drawShape(code=0x74, x=263, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xC936 (bank1.mat)
 0BEC: (03) VAR(0xE7) += 3
-0BF0: (64) drawShape(code=0x64, x=175, y=231); // offset=0xC936 (bank1.mat)
-0BF5: (E4) drawShape(code=0xE4, x=73, y=124); // offset=0xC94A (bank1.mat)
-0BF9: (E4) drawShape(code=0xE4, x=175, y=127); // offset=0xC94A (bank1.mat)
-0BFD: (78) drawShape(code=0x78, x=7, y=124); // offset=0xC94A (bank1.mat)
+0BF0: (64) drawShape(code=0x64, x=175, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xC936 (bank1.mat)
+0BF5: (E4) drawShape(code=0xE4, x=73, y=124, zoom=64, polygons=polygons1); // offset=0xC94A (bank1.mat)
+0BF9: (E4) drawShape(code=0xE4, x=175, y=127, zoom=64, polygons=polygons1); // offset=0xC94A (bank1.mat)
+0BFD: (78) drawShape(code=0x78, x=263, y=124, zoom=64, polygons=polygons1); // offset=0xC94A (bank1.mat)
 0C02: (03) VAR(0xE7) -= 40
 0C06: (06) yieldTask // PAUSE SCRIPT TASK
 0C07: (09) jmpIfVar(VAR(0xE6), @0BD7)
@@ -1066,12 +1066,12 @@
 0C1C: (00) VAR(0xE7) = 340
 0C20: loc_0C20:
 0C20: (13) VAR(0xE7) -= VAR(0xE6)
-0C23: (58) drawShape(code=0x58, x=231, y=158); // offset=0xC936 (bank1.mat)
+0C23: (58) drawShape(code=0x58, x=VAR(0xE7), y=158, zoom=64, polygons=polygons1); // offset=0xC936 (bank1.mat)
 0C28: (03) VAR(0xE7) -= 40
-0C2C: (58) drawShape(code=0x58, x=231, y=158); // offset=0xC936 (bank1.mat)
-0C31: (E4) drawShape(code=0xE4, x=60, y=158); // offset=0xC94A (bank1.mat)
+0C2C: (58) drawShape(code=0x58, x=VAR(0xE7), y=158, zoom=64, polygons=polygons1); // offset=0xC936 (bank1.mat)
+0C31: (E4) drawShape(code=0xE4, x=60, y=158, zoom=64, polygons=polygons1); // offset=0xC94A (bank1.mat)
 0C35: (0A) jmpIf(VAR(0x67) != 200, @0C40)
-0C3B: (78) drawShape(code=0x78, x=24, y=158); // offset=0xC94A (bank1.mat)
+0C3B: (78) drawShape(code=0x78, x=280, y=158, zoom=64, polygons=polygons1); // offset=0xC94A (bank1.mat)
 0C40: loc_0C40:
 0C40: (06) yieldTask // PAUSE SCRIPT TASK
 0C41: (09) jmpIfVar(VAR(0xE6), @0C12)
@@ -1081,13 +1081,13 @@
 0C4C: loc_0C4C:
 0C4C: (00) VAR(0xE7) = 90
 0C50: (13) VAR(0xE7) -= VAR(0xE6)
-0C53: (74) drawShape(code=0x74, x=63, y=231); // offset=0xDFC4 (bank1.mat)
+0C53: (74) drawShape(code=0x74, x=319, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xDFC4 (bank1.mat)
 0C58: (03) VAR(0xE7) += 40
-0C5C: (74) drawShape(code=0x74, x=63, y=231); // offset=0xDFC4 (bank1.mat)
+0C5C: (74) drawShape(code=0x74, x=319, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xDFC4 (bank1.mat)
 0C61: (03) VAR(0xE7) += 40
-0C65: (74) drawShape(code=0x74, x=63, y=231); // offset=0xDFC4 (bank1.mat)
+0C65: (74) drawShape(code=0x74, x=319, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xDFC4 (bank1.mat)
 0C6A: (03) VAR(0xE7) += 40
-0C6E: (74) drawShape(code=0x74, x=63, y=231); // offset=0xDFC4 (bank1.mat)
+0C6E: (74) drawShape(code=0x74, x=319, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0xDFC4 (bank1.mat)
 0C73: (06) yieldTask // PAUSE SCRIPT TASK
 0C74: (09) jmpIfVar(VAR(0xE6), @0C4C)
 0C78: (07) jmp(@0C48)
@@ -1097,9 +1097,9 @@
 0C7B: (00) VAR(0xE6) = 129
 0C7F: (04) call(@30C6)
 0C82: (02) VAR(0xE6) += VAR(0x3C)
-0C85: (58) drawShape(code=0x58, x=230, y=150); // offset=0xF1A8 (bank1.mat)
+0C85: (58) drawShape(code=0x58, x=VAR(0xE6), y=150, zoom=64, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 0C8A: (06) yieldTask // PAUSE SCRIPT TASK
-0C8B: (58) drawShape(code=0x58, x=230, y=100); // offset=0xF1A8 (bank1.mat)
+0C8B: (58) drawShape(code=0x58, x=VAR(0xE6), y=100, zoom=64, polygons=polygons1); // offset=0xF1A8 (bank1.mat)
 0C90: (01) VAR(0xF8) = VAR(0xE6)
 0C93: (03) VAR(0xF8) += 4
 0C97: (0A) jmpIf(VAR(0x01) < VAR(0xE6), @0CA6)
@@ -1111,9 +1111,9 @@
 0CAB: (01) VAR(0x96) = VAR(0xE6)
 0CAE: (00) VAR(0x97) = 100
 0CB2: (15) VAR(0x97) |= 16384
-0CB6: (58) drawShape(code=0x58, x=230, y=73); // offset=0xCB74 (bank1.mat)
+0CB6: (58) drawShape(code=0x58, x=VAR(0xE6), y=73, zoom=64, polygons=polygons1); // offset=0xCB74 (bank1.mat)
 0CBB: (06) yieldTask // PAUSE SCRIPT TASK
-0CBC: (58) drawShape(code=0x58, x=230, y=73); // offset=0xCB80 (bank1.mat)
+0CBC: (58) drawShape(code=0x58, x=VAR(0xE6), y=73, zoom=64, polygons=polygons1); // offset=0xCB80 (bank1.mat)
 0CC1: (00) VAR(0xE6) = 5
 0CC5: (02) VAR(0xE6) += VAR(0x3A)
 0CC8: loc_0CC8:
@@ -1137,71 +1137,71 @@
 0CF4: (00) VAR(0x03) = 10
 0CF8: (00) VAR(0x01) = 199
 0CFC: loc_0CFC:
-0CFC: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D01: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF04E (bank1.mat)
+0CFC: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D01: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF04E (bank1.mat)
 0D06: (06) yieldTask // PAUSE SCRIPT TASK
 0D07: (09) jmpIfVar(VAR(0x03), @0CFC)
-0D0B: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF05E (bank1.mat)
-0D10: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
+0D0B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF05E (bank1.mat)
+0D10: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
 0D15: (06) yieldTask // PAUSE SCRIPT TASK
-0D16: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF092 (bank1.mat)
-0D1B: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
+0D16: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF092 (bank1.mat)
+0D1B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
 0D20: (06) yieldTask // PAUSE SCRIPT TASK
 0D21: (00) VAR(0x03) = 8
 0D25: loc_0D25:
-0D25: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D2A: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF0B2 (bank1.mat)
+0D25: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D2A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF0B2 (bank1.mat)
 0D2F: (06) yieldTask // PAUSE SCRIPT TASK
 0D30: (09) jmpIfVar(VAR(0x03), @0D25)
 0D34: (00) VAR(0x03) = 2
 0D38: loc_0D38:
-0D38: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D3D: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF0DE (bank1.mat)
+0D38: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D3D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF0DE (bank1.mat)
 0D42: (06) yieldTask // PAUSE SCRIPT TASK
 0D43: (09) jmpIfVar(VAR(0x03), @0D38)
 0D47: (00) VAR(0x03) = 8
 0D4B: loc_0D4B:
-0D4B: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D50: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF0DE (bank1.mat)
+0D4B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D50: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF0DE (bank1.mat)
 0D55: (06) yieldTask // PAUSE SCRIPT TASK
 0D56: (09) jmpIfVar(VAR(0x03), @0D4B)
 0D5A: (00) VAR(0x03) = 10
 0D5E: (00) VAR(0x01) = 199
 0D62: loc_0D62:
-0D62: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D67: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF092 (bank1.mat)
+0D62: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D67: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF092 (bank1.mat)
 0D6C: (06) yieldTask // PAUSE SCRIPT TASK
 0D6D: (09) jmpIfVar(VAR(0x03), @0D62)
-0D71: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF05E (bank1.mat)
-0D76: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
+0D71: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF05E (bank1.mat)
+0D76: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
 0D7B: (06) yieldTask // PAUSE SCRIPT TASK
-0D7C: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF092 (bank1.mat)
-0D81: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
+0D7C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF092 (bank1.mat)
+0D81: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
 0D86: (06) yieldTask // PAUSE SCRIPT TASK
-0D87: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D8C: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF0B2 (bank1.mat)
+0D87: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D8C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF0B2 (bank1.mat)
 0D91: (06) yieldTask // PAUSE SCRIPT TASK
-0D92: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0D97: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF0FE (bank1.mat)
+0D92: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0D97: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF0FE (bank1.mat)
 0D9C: (06) yieldTask // PAUSE SCRIPT TASK
-0D9D: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF032 (bank1.mat)
-0DA2: (54) drawShape(code=0x54, x=1, y=2); // offset=0xF0FE (bank1.mat)
+0D9D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF032 (bank1.mat)
+0DA2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xF0FE (bank1.mat)
 0DA7: (06) yieldTask // PAUSE SCRIPT TASK
-0DA8: (58) drawShape(code=0x58, x=1, y=100); // offset=0x1538 (bank1.mat)
+0DA8: (58) drawShape(code=0x58, x=VAR(0x01), y=100, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 0DAD: (06) yieldTask // PAUSE SCRIPT TASK
-0DAE: (58) drawShape(code=0x58, x=1, y=60); // offset=0x1538 (bank1.mat)
+0DAE: (58) drawShape(code=0x58, x=VAR(0x01), y=60, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 0DB3: (06) yieldTask // PAUSE SCRIPT TASK
-0DB4: (58) drawShape(code=0x58, x=1, y=20); // offset=0x1538 (bank1.mat)
+0DB4: (58) drawShape(code=0x58, x=VAR(0x01), y=20, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 0DB9: (06) yieldTask // PAUSE SCRIPT TASK
-0DBA: (50) drawShape(code=0x50, x=1, y=255); // offset=0x1538 (bank1.mat)
+0DBA: (50) drawShape(code=0x50, x=VAR(0x01), y=65516, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 0DC0: (06) yieldTask // PAUSE SCRIPT TASK
 0DC1: (00) VAR(0x32) = 1
 0DC5: (00) VAR(0x02) = -40
 0DC9: (06) yieldTask // PAUSE SCRIPT TASK
 0DCA: (00) VAR(0x32) = 1
-0DCE: (58) drawShape(code=0x58, x=1, y=150); // offset=0x1538 (bank1.mat)
+0DCE: (58) drawShape(code=0x58, x=VAR(0x01), y=150, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 0DD3: (06) yieldTask // PAUSE SCRIPT TASK
-0DD4: (58) drawShape(code=0x58, x=1, y=100); // offset=0x1538 (bank1.mat)
+0DD4: (58) drawShape(code=0x58, x=VAR(0x01), y=100, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 0DD9: (01) VAR(0x02) = VAR(0x40)
 0DDC: (08) installTask(22, @B666)
 0DE0: (07) jmp(@99FB)
@@ -1319,9 +1319,9 @@
 0F2B: (15) VAR(0xB9) |= 4096
 0F2F: loc_0F2F:
 0F2F: (04) call(@8994)
-0F32: (FA) drawShape(code=0xFA, x=161, y=101); // offset=0xF54C (bank1.mat)
-0F36: (FA) drawShape(code=0xFA, x=160, y=100); // offset=0xF54C (bank1.mat)
-0F3A: (FA) drawShape(code=0xFA, x=159, y=99); // offset=0xF54C (bank1.mat)
+0F32: (FA) drawShape(code=0xFA, x=161, y=101, zoom=0, polygons=polygons1); // offset=0xF54C (bank1.mat)
+0F36: (FA) drawShape(code=0xFA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF54C (bank1.mat)
+0F3A: (FA) drawShape(code=0xFA, x=159, y=99, zoom=0, polygons=polygons1); // offset=0xF54C (bank1.mat)
 0F3E: (0A) jmpIf(VAR(0x01) > 110, @0F51)
 0F44: (0A) jmpIf(VAR(0x01) < 90, @0F51)
 0F4A: (00) VAR(0x01) = 110
@@ -1343,8 +1343,8 @@
 0F74: (11) removeTask // STOP SCRIPT TASK
 0F75: loc_0F75:
 0F75: (03) VAR(0x07) += 18
-0F79: (54) drawShape(code=0x54, x=7, y=8); // offset=0xD6E0 (bank1.mat)
-0F7E: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF57C (bank1.mat)
+0F79: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xD6E0 (bank1.mat)
+0F7E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF57C (bank1.mat)
 0F83: (07) jmp(@4E24)
 0F86: (11) removeTask // STOP SCRIPT TASK
 
@@ -1360,11 +1360,11 @@
 
 0FAA: // START OF SCRIPT TASK
 0FAA: loc_0FAA:
-0FAA: (FA) drawShape(code=0xFA, x=160, y=100); // offset=0xF54C (bank1.mat)
+0FAA: (FA) drawShape(code=0xFA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF54C (bank1.mat)
 0FAE: (06) yieldTask // PAUSE SCRIPT TASK
-0FAF: (FA) drawShape(code=0xFA, x=160, y=100); // offset=0xF54C (bank1.mat)
+0FAF: (FA) drawShape(code=0xFA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF54C (bank1.mat)
 0FB3: (06) yieldTask // PAUSE SCRIPT TASK
-0FB4: (FA) drawShape(code=0xFA, x=160, y=100); // offset=0xF54C (bank1.mat)
+0FB4: (FA) drawShape(code=0xFA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF54C (bank1.mat)
 0FB8: (06) yieldTask // PAUSE SCRIPT TASK
 0FB9: (06) yieldTask // PAUSE SCRIPT TASK
 0FBA: (06) yieldTask // PAUSE SCRIPT TASK
@@ -1392,38 +1392,38 @@
 0FF6: (00) VAR(0x29) = 7
 0FFA: loc_0FFA:
 0FFA: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1005)
-1000: (54) drawShape(code=0x54, x=7, y=8); // offset=0xE15A (bank1.mat)
+1000: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xE15A (bank1.mat)
 1005: loc_1005:
 1005: (06) yieldTask // PAUSE SCRIPT TASK
 1006: (09) jmpIfVar(VAR(0x29), @0FFA)
 100A: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1015)
-1010: (54) drawShape(code=0x54, x=7, y=8); // offset=0xE15A (bank1.mat)
+1010: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xE15A (bank1.mat)
 1015: loc_1015:
 1015: (06) yieldTask // PAUSE SCRIPT TASK
 1016: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1021)
-101C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xE186 (bank1.mat)
+101C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xE186 (bank1.mat)
 1021: loc_1021:
 1021: (06) yieldTask // PAUSE SCRIPT TASK
 1022: (0A) jmpIf(VAR(0x10) != VAR(0x67), @102D)
-1028: (54) drawShape(code=0x54, x=7, y=8); // offset=0xE186 (bank1.mat)
+1028: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xE186 (bank1.mat)
 102D: loc_102D:
 102D: (06) yieldTask // PAUSE SCRIPT TASK
 102E: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1039)
-1034: (54) drawShape(code=0x54, x=7, y=8); // offset=0xE1A2 (bank1.mat)
+1034: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xE1A2 (bank1.mat)
 1039: loc_1039:
 1039: (06) yieldTask // PAUSE SCRIPT TASK
 103A: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1045)
-1040: (54) drawShape(code=0x54, x=7, y=8); // offset=0xE206 (bank1.mat)
+1040: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xE206 (bank1.mat)
 1045: loc_1045:
 1045: (06) yieldTask // PAUSE SCRIPT TASK
 1046: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1051)
-104C: (58) drawShape(code=0x58, x=7, y=94); // offset=0x452E (bank1.mat)
+104C: (58) drawShape(code=0x58, x=VAR(0x07), y=94, zoom=64, polygons=polygons1); // offset=0x452E (bank1.mat)
 1051: loc_1051:
 1051: (06) yieldTask // PAUSE SCRIPT TASK
 1052: (0A) jmpIf(VAR(0x10) != VAR(0x67), @1064)
-1058: (58) drawShape(code=0x58, x=7, y=48); // offset=0x452E (bank1.mat)
+1058: (58) drawShape(code=0x58, x=VAR(0x07), y=48, zoom=64, polygons=polygons1); // offset=0x452E (bank1.mat)
 105D: (06) yieldTask // PAUSE SCRIPT TASK
-105E: (50) drawShape(code=0x50, x=7, y=255); // offset=0x452E (bank1.mat)
+105E: (50) drawShape(code=0x50, x=VAR(0x07), y=65521, zoom=64, polygons=polygons1); // offset=0x452E (bank1.mat)
 1064: loc_1064:
 1064: (08) installTask(55, @0CD0)
 1068: (08) installTask(3, @0C7B)
@@ -1457,24 +1457,24 @@
 
 10B8: // START OF SCRIPT TASK
 10B8: (00) VAR(0x07) = 275
-10BC: (58) drawShape(code=0x58, x=7, y=50); // offset=0xB582 (bank1.mat)
+10BC: (58) drawShape(code=0x58, x=VAR(0x07), y=50, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 10C1: (06) yieldTask // PAUSE SCRIPT TASK
-10C2: (58) drawShape(code=0x58, x=7, y=73); // offset=0xB582 (bank1.mat)
+10C2: (58) drawShape(code=0x58, x=VAR(0x07), y=73, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 10C7: (06) yieldTask // PAUSE SCRIPT TASK
-10C8: (58) drawShape(code=0x58, x=7, y=96); // offset=0xB582 (bank1.mat)
+10C8: (58) drawShape(code=0x58, x=VAR(0x07), y=96, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 10CD: (06) yieldTask // PAUSE SCRIPT TASK
-10CE: (58) drawShape(code=0x58, x=7, y=122); // offset=0xB582 (bank1.mat)
+10CE: (58) drawShape(code=0x58, x=VAR(0x07), y=122, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 10D3: (06) yieldTask // PAUSE SCRIPT TASK
-10D4: (58) drawShape(code=0x58, x=7, y=153); // offset=0xB582 (bank1.mat)
+10D4: (58) drawShape(code=0x58, x=VAR(0x07), y=153, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 10D9: (06) yieldTask // PAUSE SCRIPT TASK
 10DA: (18) playSound(res=85, freq=20, vol=48, channel=1)
-10E0: (58) drawShape(code=0x58, x=7, y=168); // offset=0xB636 (bank1.mat)
+10E0: (58) drawShape(code=0x58, x=VAR(0x07), y=168, zoom=64, polygons=polygons1); // offset=0xB636 (bank1.mat)
 10E5: (06) yieldTask // PAUSE SCRIPT TASK
-10E6: (58) drawShape(code=0x58, x=7, y=168); // offset=0xB636 (bank1.mat)
+10E6: (58) drawShape(code=0x58, x=VAR(0x07), y=168, zoom=64, polygons=polygons1); // offset=0xB636 (bank1.mat)
 10EB: (06) yieldTask // PAUSE SCRIPT TASK
-10EC: (58) drawShape(code=0x58, x=7, y=168); // offset=0xB636 (bank1.mat)
+10EC: (58) drawShape(code=0x58, x=VAR(0x07), y=168, zoom=64, polygons=polygons1); // offset=0xB636 (bank1.mat)
 10F1: (06) yieldTask // PAUSE SCRIPT TASK
-10F2: (58) drawShape(code=0x58, x=7, y=168); // offset=0xB676 (bank1.mat)
+10F2: (58) drawShape(code=0x58, x=VAR(0x07), y=168, zoom=64, polygons=polygons1); // offset=0xB676 (bank1.mat)
 10F7: (00) VAR(0x08) = 168
 10FB: (00) VAR(0x10) = 141
 10FF: (00) VAR(0x11) = 12288
@@ -1495,24 +1495,24 @@
 1120: (06) yieldTask // PAUSE SCRIPT TASK
 1121: (0A) jmpIf(VAR(0x70) < 300, @1120)
 1128: (00) VAR(0x07) = 140
-112C: (58) drawShape(code=0x58, x=7, y=50); // offset=0xB582 (bank1.mat)
+112C: (58) drawShape(code=0x58, x=VAR(0x07), y=50, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 1131: (06) yieldTask // PAUSE SCRIPT TASK
-1132: (58) drawShape(code=0x58, x=7, y=73); // offset=0xB582 (bank1.mat)
+1132: (58) drawShape(code=0x58, x=VAR(0x07), y=73, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 1137: (06) yieldTask // PAUSE SCRIPT TASK
-1138: (58) drawShape(code=0x58, x=7, y=96); // offset=0xB582 (bank1.mat)
+1138: (58) drawShape(code=0x58, x=VAR(0x07), y=96, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 113D: (06) yieldTask // PAUSE SCRIPT TASK
-113E: (58) drawShape(code=0x58, x=7, y=122); // offset=0xB582 (bank1.mat)
+113E: (58) drawShape(code=0x58, x=VAR(0x07), y=122, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 1143: (06) yieldTask // PAUSE SCRIPT TASK
-1144: (58) drawShape(code=0x58, x=7, y=153); // offset=0xB582 (bank1.mat)
+1144: (58) drawShape(code=0x58, x=VAR(0x07), y=153, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 1149: (06) yieldTask // PAUSE SCRIPT TASK
 114A: (18) playSound(res=85, freq=20, vol=48, channel=1)
-1150: (58) drawShape(code=0x58, x=7, y=157); // offset=0xB636 (bank1.mat)
+1150: (58) drawShape(code=0x58, x=VAR(0x07), y=157, zoom=64, polygons=polygons1); // offset=0xB636 (bank1.mat)
 1155: (06) yieldTask // PAUSE SCRIPT TASK
-1156: (58) drawShape(code=0x58, x=7, y=157); // offset=0xB636 (bank1.mat)
+1156: (58) drawShape(code=0x58, x=VAR(0x07), y=157, zoom=64, polygons=polygons1); // offset=0xB636 (bank1.mat)
 115B: (06) yieldTask // PAUSE SCRIPT TASK
-115C: (58) drawShape(code=0x58, x=7, y=157); // offset=0xB636 (bank1.mat)
+115C: (58) drawShape(code=0x58, x=VAR(0x07), y=157, zoom=64, polygons=polygons1); // offset=0xB636 (bank1.mat)
 1161: (06) yieldTask // PAUSE SCRIPT TASK
-1162: (58) drawShape(code=0x58, x=7, y=157); // offset=0xB676 (bank1.mat)
+1162: (58) drawShape(code=0x58, x=VAR(0x07), y=157, zoom=64, polygons=polygons1); // offset=0xB676 (bank1.mat)
 1167: loc_1167:
 1167: (06) yieldTask // PAUSE SCRIPT TASK
 1168: (04) call(@88B0)
@@ -1521,18 +1521,18 @@
 1171: (06) yieldTask // PAUSE SCRIPT TASK
 1172: (0A) jmpIf(VAR(0x70) < 50, @1171)
 1178: (06) yieldTask // PAUSE SCRIPT TASK
-1179: (48) drawShape(code=0x48, x=255, y=110); // offset=0xB7C2 (bank1.mat)
+1179: (48) drawShape(code=0x48, x=65517, y=110, zoom=64, polygons=polygons1); // offset=0xB7C2 (bank1.mat)
 117F: (06) yieldTask // PAUSE SCRIPT TASK
-1180: (DB) drawShape(code=0xDB, x=0, y=105); // offset=0xB7C2 (bank1.mat)
+1180: (DB) drawShape(code=0xDB, x=0, y=105, zoom=0, polygons=polygons1); // offset=0xB7C2 (bank1.mat)
 1184: (06) yieldTask // PAUSE SCRIPT TASK
 1185: (08) installTask(37, @1470)
-1189: (DB) drawShape(code=0xDB, x=25, y=112); // offset=0xB7C2 (bank1.mat)
+1189: (DB) drawShape(code=0xDB, x=25, y=112, zoom=0, polygons=polygons1); // offset=0xB7C2 (bank1.mat)
 118D: (06) yieldTask // PAUSE SCRIPT TASK
 118E: (00) VAR(0x07) = 65
-1192: (54) drawShape(code=0x54, x=7, y=8); // offset=0xB726 (bank1.mat)
+1192: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xB726 (bank1.mat)
 1197: (06) yieldTask // PAUSE SCRIPT TASK
 1198: (03) VAR(0x07) += 15
-119C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xB92E (bank1.mat)
+119C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xB92E (bank1.mat)
 11A1: (08) installTask(19, @136A)
 11A5: (06) yieldTask // PAUSE SCRIPT TASK
 11A6: (03) VAR(0x07) += 10
@@ -1541,76 +1541,76 @@
 11AE: loc_11AE:
 11AE: (00) VAR(0x29) = 4
 11B2: loc_11B2:
-11B2: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA62 (bank1.mat)
-11B7: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+11B2: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA62 (bank1.mat)
+11B7: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 11BC: (18) playSound(res=94, freq=28, vol=64, channel=1)
 11C2: (06) yieldTask // PAUSE SCRIPT TASK
-11C3: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA82 (bank1.mat)
-11C8: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+11C3: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA82 (bank1.mat)
+11C8: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 11CD: (06) yieldTask // PAUSE SCRIPT TASK
-11CE: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAA6 (bank1.mat)
-11D3: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAD0A (bank1.mat)
+11CE: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAA6 (bank1.mat)
+11D3: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAD0A (bank1.mat)
 11D8: (18) playSound(res=94, freq=20, vol=64, channel=0)
 11DE: (06) yieldTask // PAUSE SCRIPT TASK
-11DF: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBACA (bank1.mat)
-11E4: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAD0A (bank1.mat)
+11DF: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBACA (bank1.mat)
+11E4: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAD0A (bank1.mat)
 11E9: (06) yieldTask // PAUSE SCRIPT TASK
-11EA: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBA82 (bank1.mat)
-11EF: (54) drawShape(code=0x54, x=7, y=8); // offset=0xACFE (bank1.mat)
+11EA: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBA82 (bank1.mat)
+11EF: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xACFE (bank1.mat)
 11F4: (06) yieldTask // PAUSE SCRIPT TASK
 11F5: (09) jmpIfVar(VAR(0x29), @11B2)
 11F9: (03) VAR(0xEF) -= 1
 11FD: (0A) jmpIf(VAR(0xEF) < 0, @127C)
-1203: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAF5A (bank1.mat)
+1203: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAF5A (bank1.mat)
 1208: (06) yieldTask // PAUSE SCRIPT TASK
-1209: (54) drawShape(code=0x54, x=7, y=8); // offset=0xB08E (bank1.mat)
+1209: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xB08E (bank1.mat)
 120E: (06) yieldTask // PAUSE SCRIPT TASK
-120F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xB1A2 (bank1.mat)
+120F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xB1A2 (bank1.mat)
 1214: (06) yieldTask // PAUSE SCRIPT TASK
-1215: (54) drawShape(code=0x54, x=7, y=8); // offset=0xB29A (bank1.mat)
+1215: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xB29A (bank1.mat)
 121A: (06) yieldTask // PAUSE SCRIPT TASK
 121B: (00) VAR(0x29) = 4
 121F: loc_121F:
-121F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAA2E (bank1.mat)
-1224: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAEE (bank1.mat)
+121F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAA2E (bank1.mat)
+1224: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAEE (bank1.mat)
 1229: (06) yieldTask // PAUSE SCRIPT TASK
-122A: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAACE (bank1.mat)
-122F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAEE (bank1.mat)
+122A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAACE (bank1.mat)
+122F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAEE (bank1.mat)
 1234: (06) yieldTask // PAUSE SCRIPT TASK
-1235: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAB86 (bank1.mat)
-123A: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAFA (bank1.mat)
+1235: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAB86 (bank1.mat)
+123A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAFA (bank1.mat)
 123F: (18) playSound(res=94, freq=20, vol=64, channel=0)
 1245: (06) yieldTask // PAUSE SCRIPT TASK
-1246: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAC42 (bank1.mat)
-124B: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAFA (bank1.mat)
+1246: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAC42 (bank1.mat)
+124B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAFA (bank1.mat)
 1250: (06) yieldTask // PAUSE SCRIPT TASK
-1251: (54) drawShape(code=0x54, x=7, y=8); // offset=0xAACE (bank1.mat)
-1256: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAEE (bank1.mat)
+1251: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xAACE (bank1.mat)
+1256: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAEE (bank1.mat)
 125B: (06) yieldTask // PAUSE SCRIPT TASK
 125C: (09) jmpIfVar(VAR(0x29), @121F)
-1260: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBB22 (bank1.mat)
+1260: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBB22 (bank1.mat)
 1265: (06) yieldTask // PAUSE SCRIPT TASK
-1266: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBB5A (bank1.mat)
+1266: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBB5A (bank1.mat)
 126B: (06) yieldTask // PAUSE SCRIPT TASK
-126C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBB8E (bank1.mat)
+126C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBB8E (bank1.mat)
 1271: (06) yieldTask // PAUSE SCRIPT TASK
-1272: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBBC6 (bank1.mat)
+1272: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBBC6 (bank1.mat)
 1277: (06) yieldTask // PAUSE SCRIPT TASK
 1278: (07) jmp(@11AE)
 127B: (11) removeTask // STOP SCRIPT TASK
 127C: loc_127C:
-127C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBBC6 (bank1.mat)
+127C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBBC6 (bank1.mat)
 1281: (06) yieldTask // PAUSE SCRIPT TASK
-1282: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBB8E (bank1.mat)
+1282: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBB8E (bank1.mat)
 1287: (06) yieldTask // PAUSE SCRIPT TASK
 1288: (18) playSound(res=117, freq=10, vol=64, channel=1)
-128E: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBB5A (bank1.mat)
+128E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBB5A (bank1.mat)
 1293: (08) installTask(35, @133E)
 1297: (08) installTask(37, @129C)
 129B: (11) removeTask // STOP SCRIPT TASK
 
 129C: // START OF SCRIPT TASK
-129C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBAEE (bank1.mat)
+129C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBAEE (bank1.mat)
 12A1: (06) yieldTask // PAUSE SCRIPT TASK
 12A2: (00) VAR(0x12) = 56
 12A6: (01) VAR(0x29) = VAR(0x01)
@@ -1621,24 +1621,24 @@
 12B5: loc_12B5:
 12B5: (04) call(@88B0)
 12B8: (06) yieldTask // PAUSE SCRIPT TASK
-12B9: (54) drawShape(code=0x54, x=7, y=8); // offset=0x49FE (bank1.mat)
-12BE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1A84 (bank2.mat)
+12B9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x49FE (bank1.mat)
+12BE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1A84 (bank2.mat)
 12C3: (06) yieldTask // PAUSE SCRIPT TASK
-12C4: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A1E (bank1.mat)
-12C9: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1AB4 (bank2.mat)
+12C4: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A1E (bank1.mat)
+12C9: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1AB4 (bank2.mat)
 12CE: (18) playSound(res=94, freq=17, vol=64, channel=1)
 12D4: (08) installTask(55, @130E)
 12D8: (0C) changeTasksState(start=20,end=22,state=2)
 12DC: (06) yieldTask // PAUSE SCRIPT TASK
 12DD: (03) VAR(0x07) += 2
-12E1: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A5E (bank1.mat)
-12E6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B14 (bank2.mat)
+12E1: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A5E (bank1.mat)
+12E6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B14 (bank2.mat)
 12EB: (06) yieldTask // PAUSE SCRIPT TASK
-12EC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x9EC0 (bank1.mat)
-12F1: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B44 (bank2.mat)
+12EC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x9EC0 (bank1.mat)
+12F1: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B44 (bank2.mat)
 12F6: (06) yieldTask // PAUSE SCRIPT TASK
-12F7: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A3E (bank1.mat)
-12FC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1BA4 (bank2.mat)
+12F7: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A3E (bank1.mat)
+12FC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1BA4 (bank2.mat)
 1301: (06) yieldTask // PAUSE SCRIPT TASK
 1302: (00) VAR(0x29) = 10
 1306: (00) VAR(0x2F) = 24
@@ -1647,29 +1647,29 @@
 
 130E: // START OF SCRIPT TASK
 130E: (00) VAR(0x32) = 1
-1312: (54) drawShape(code=0x54, x=1, y=2); // offset=0xBDA2 (bank1.mat)
+1312: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xBDA2 (bank1.mat)
 1317: (06) yieldTask // PAUSE SCRIPT TASK
 1318: (03) VAR(0x02) += 14
-131C: (54) drawShape(code=0x54, x=1, y=2); // offset=0xBDA2 (bank1.mat)
+131C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xBDA2 (bank1.mat)
 1321: (06) yieldTask // PAUSE SCRIPT TASK
 1322: (03) VAR(0x02) += 18
-1326: (54) drawShape(code=0x54, x=1, y=2); // offset=0xBDA2 (bank1.mat)
+1326: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xBDA2 (bank1.mat)
 132B: (06) yieldTask // PAUSE SCRIPT TASK
 132C: (03) VAR(0x02) += 24
-1330: (54) drawShape(code=0x54, x=1, y=2); // offset=0xBDA2 (bank1.mat)
+1330: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xBDA2 (bank1.mat)
 1335: (0C) changeTasksState(start=0,end=59,state=2)
 1339: (08) installTask(20, @1BF5)
 133D: (11) removeTask // STOP SCRIPT TASK
 
 133E: // START OF SCRIPT TASK
 133E: (15) VAR(0x11) |= 512
-1342: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBC86 (bank1.mat)
+1342: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBC86 (bank1.mat)
 1347: (03) VAR(0x08) += 12
 134B: (06) yieldTask // PAUSE SCRIPT TASK
-134C: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBC86 (bank1.mat)
+134C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBC86 (bank1.mat)
 1351: (03) VAR(0x08) += 16
 1355: (06) yieldTask // PAUSE SCRIPT TASK
-1356: (54) drawShape(code=0x54, x=7, y=8); // offset=0xBC86 (bank1.mat)
+1356: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xBC86 (bank1.mat)
 135B: (03) VAR(0x08) += 18
 135F: (06) yieldTask // PAUSE SCRIPT TASK
 1360: (18) playSound(res=94, freq=20, vol=64, channel=1)
@@ -1768,7 +1768,7 @@
 145F: (05) ret // RETURN FROM CALL
 1460: (00) VAR(0x01) = 1000
 1464: loc_1464:
-1464: (80) drawShape(code=0x80, x=160, y=100); // offset=0x01E8 (bank1.mat)
+1464: (80) drawShape(code=0x80, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x01E8 (bank1.mat)
 1468: (09) jmpIfVar(VAR(0x01), @1464)
 146C: (06) yieldTask // PAUSE SCRIPT TASK
 146D: (0B) setPalette(num=12)
@@ -1784,50 +1784,50 @@
 147B: (07) jmp(@1472)
 147E: (11) removeTask // STOP SCRIPT TASK
 147F: loc_147F:
-147F: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA22C (bank1.mat)
+147F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA22C (bank1.mat)
 1484: (06) yieldTask // PAUSE SCRIPT TASK
 1485: (0A) jmpIf(VAR(0xFA) == 1, @14EC)
 148B: (0A) jmpIf(VAR(0xFC) == -1, @17D4)
 1492: (0A) jmpIf(VAR(0xFC) == 0, @147F)
 1498: (03) VAR(0x01) += 2
-149C: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA2F0 (bank1.mat)
+149C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA2F0 (bank1.mat)
 14A1: (06) yieldTask // PAUSE SCRIPT TASK
 14A2: (03) VAR(0x01) += 2
-14A6: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA31C (bank1.mat)
+14A6: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA31C (bank1.mat)
 14AB: (06) yieldTask // PAUSE SCRIPT TASK
 14AC: (03) VAR(0x01) += 1
-14B0: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA348 (bank1.mat)
+14B0: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA348 (bank1.mat)
 14B5: (06) yieldTask // PAUSE SCRIPT TASK
 14B6: (00) VAR(0xE6) = 6
 14BA: loc_14BA:
-14BA: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA374 (bank1.mat)
+14BA: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA374 (bank1.mat)
 14BF: (06) yieldTask // PAUSE SCRIPT TASK
 14C0: (09) jmpIfVar(VAR(0xE6), @14BA)
 14C4: (03) VAR(0x01) += 0
-14C8: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA3B4 (bank1.mat)
+14C8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA3B4 (bank1.mat)
 14CD: (06) yieldTask // PAUSE SCRIPT TASK
 14CE: (03) VAR(0x01) += 1
-14D2: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA3F8 (bank1.mat)
+14D2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA3F8 (bank1.mat)
 14D7: (06) yieldTask // PAUSE SCRIPT TASK
 14D8: (03) VAR(0x01) += 0
-14DC: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA42C (bank1.mat)
+14DC: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA42C (bank1.mat)
 14E1: (06) yieldTask // PAUSE SCRIPT TASK
-14E2: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA22C (bank1.mat)
+14E2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA22C (bank1.mat)
 14E7: (06) yieldTask // PAUSE SCRIPT TASK
 14E8: (07) jmp(@147F)
 14EB: (11) removeTask // STOP SCRIPT TASK
 14EC: loc_14EC:
-14EC: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAD16 (bank1.mat)
+14EC: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAD16 (bank1.mat)
 14F1: (06) yieldTask // PAUSE SCRIPT TASK
-14F2: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAD42 (bank1.mat)
+14F2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAD42 (bank1.mat)
 14F7: (06) yieldTask // PAUSE SCRIPT TASK
-14F8: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAD6E (bank1.mat)
+14F8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAD6E (bank1.mat)
 14FD: (06) yieldTask // PAUSE SCRIPT TASK
-14FE: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE3A (bank1.mat)
+14FE: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE3A (bank1.mat)
 1503: (06) yieldTask // PAUSE SCRIPT TASK
-1504: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE66 (bank1.mat)
+1504: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE66 (bank1.mat)
 1509: (06) yieldTask // PAUSE SCRIPT TASK
-150A: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE92 (bank1.mat)
+150A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE92 (bank1.mat)
 150F: (06) yieldTask // PAUSE SCRIPT TASK
 1510: (0A) jmpIf(VAR(0x01) < 263, @17B9)
 1517: (0A) jmpIf(VAR(0xB7) > 1, @17B9)
@@ -1835,19 +1835,19 @@
 1523: (00) VAR(0xB7) = 1
 1527: (00) VAR(0x01) = 266
 152B: (0D) selectPage(page=0)
-152D: (DE) drawShape(code=0xDE, x=160, y=100); // offset=0xBC76 (bank1.mat)
+152D: (DE) drawShape(code=0xDE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBC76 (bank1.mat)
 1531: (0D) selectPage(page=255)
-1533: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAEBE (bank1.mat)
+1533: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAEBE (bank1.mat)
 1538: (06) yieldTask // PAUSE SCRIPT TASK
-1539: (DD) drawShape(code=0xDD, x=160, y=100); // offset=0xBBFA (bank1.mat)
-153D: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAEEA (bank1.mat)
+1539: (DD) drawShape(code=0xDD, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBBFA (bank1.mat)
+153D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAEEA (bank1.mat)
 1542: (0D) selectPage(page=0)
-1544: (DE) drawShape(code=0xDE, x=160, y=100); // offset=0xBC12 (bank1.mat)
+1544: (DE) drawShape(code=0xDE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBC12 (bank1.mat)
 1548: (0D) selectPage(page=255)
 154A: (06) yieldTask // PAUSE SCRIPT TASK
-154B: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAF26 (bank1.mat)
+154B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAF26 (bank1.mat)
 1550: (06) yieldTask // PAUSE SCRIPT TASK
-1551: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE3A (bank1.mat)
+1551: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE3A (bank1.mat)
 1556: (08) installTask(1, @1599)
 155A: (06) yieldTask // PAUSE SCRIPT TASK
 155B: (07) jmp(@17D4)
@@ -1855,19 +1855,19 @@
 155E: (00) VAR(0x01) = 268
 1562: (00) VAR(0xB7) = 2
 1566: (0D) selectPage(page=0)
-1568: (DE) drawShape(code=0xDE, x=163, y=100); // offset=0xBC76 (bank1.mat)
+1568: (DE) drawShape(code=0xDE, x=163, y=100, zoom=0, polygons=polygons1); // offset=0xBC76 (bank1.mat)
 156C: (0D) selectPage(page=255)
-156E: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAEBE (bank1.mat)
+156E: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAEBE (bank1.mat)
 1573: (06) yieldTask // PAUSE SCRIPT TASK
-1574: (DE) drawShape(code=0xDE, x=160, y=100); // offset=0xBC52 (bank1.mat)
-1578: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAEEA (bank1.mat)
+1574: (DE) drawShape(code=0xDE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBC52 (bank1.mat)
+1578: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAEEA (bank1.mat)
 157D: (0D) selectPage(page=0)
-157F: (DE) drawShape(code=0xDE, x=160, y=100); // offset=0xBC5E (bank1.mat)
+157F: (DE) drawShape(code=0xDE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBC5E (bank1.mat)
 1583: (0D) selectPage(page=255)
 1585: (06) yieldTask // PAUSE SCRIPT TASK
-1586: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAF26 (bank1.mat)
+1586: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAF26 (bank1.mat)
 158B: (06) yieldTask // PAUSE SCRIPT TASK
-158C: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE3A (bank1.mat)
+158C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE3A (bank1.mat)
 1591: (08) installTask(1, @15E4)
 1595: (06) yieldTask // PAUSE SCRIPT TASK
 1596: (07) jmp(@17D4)
@@ -1884,16 +1884,16 @@
 15C2: (04) call(@5F9F)
 15C5: (07) jmp(@15D4)
 15C8: loc_15C8:
-15C8: (E1) drawShape(code=0xE1, x=160, y=100); // offset=0xC230 (bank1.mat)
+15C8: (E1) drawShape(code=0xE1, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC230 (bank1.mat)
 15CC: (06) yieldTask // PAUSE SCRIPT TASK
-15CD: (E1) drawShape(code=0xE1, x=160, y=100); // offset=0xC230 (bank1.mat)
+15CD: (E1) drawShape(code=0xE1, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC230 (bank1.mat)
 15D1: (06) yieldTask // PAUSE SCRIPT TASK
 15D2: (06) yieldTask // PAUSE SCRIPT TASK
 15D3: (11) removeTask // STOP SCRIPT TASK
 15D4: loc_15D4:
-15D4: (E1) drawShape(code=0xE1, x=160, y=100); // offset=0xC230 (bank1.mat)
+15D4: (E1) drawShape(code=0xE1, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC230 (bank1.mat)
 15D8: (06) yieldTask // PAUSE SCRIPT TASK
-15D9: (E1) drawShape(code=0xE1, x=160, y=100); // offset=0xC230 (bank1.mat)
+15D9: (E1) drawShape(code=0xE1, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC230 (bank1.mat)
 15DD: (06) yieldTask // PAUSE SCRIPT TASK
 15DE: (06) yieldTask // PAUSE SCRIPT TASK
 15DF: (15) VAR(0x73) |= 16384
@@ -1902,31 +1902,31 @@
 15E4: // START OF SCRIPT TASK
 15E4: (0D) selectPage(page=0)
 15E6: (0B) setPalette(num=12)
-15E9: (E3) drawShape(code=0xE3, x=160, y=100); // offset=0xC710 (bank1.mat)
+15E9: (E3) drawShape(code=0xE3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC710 (bank1.mat)
 15ED: (0D) selectPage(page=255)
 15EF: (18) playSound(res=102, freq=7, vol=32, channel=2)
 15F5: (18) playSound(res=102, freq=5, vol=32, channel=3)
-15FB: (E3) drawShape(code=0xE3, x=160, y=100); // offset=0xC6E8 (bank1.mat)
+15FB: (E3) drawShape(code=0xE3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC6E8 (bank1.mat)
 15FF: (06) yieldTask // PAUSE SCRIPT TASK
-1600: (E3) drawShape(code=0xE3, x=160, y=98); // offset=0xC6E8 (bank1.mat)
+1600: (E3) drawShape(code=0xE3, x=160, y=98, zoom=0, polygons=polygons1); // offset=0xC6E8 (bank1.mat)
 1604: (06) yieldTask // PAUSE SCRIPT TASK
-1605: (E3) drawShape(code=0xE3, x=160, y=96); // offset=0xC6E8 (bank1.mat)
+1605: (E3) drawShape(code=0xE3, x=160, y=96, zoom=0, polygons=polygons1); // offset=0xC6E8 (bank1.mat)
 1609: (06) yieldTask // PAUSE SCRIPT TASK
-160A: (E3) drawShape(code=0xE3, x=160, y=94); // offset=0xC6E8 (bank1.mat)
+160A: (E3) drawShape(code=0xE3, x=160, y=94, zoom=0, polygons=polygons1); // offset=0xC6E8 (bank1.mat)
 160E: (06) yieldTask // PAUSE SCRIPT TASK
-160F: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC1FC (bank1.mat)
+160F: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC1FC (bank1.mat)
 1613: (06) yieldTask // PAUSE SCRIPT TASK
-1614: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC1C8 (bank1.mat)
+1614: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC1C8 (bank1.mat)
 1618: (06) yieldTask // PAUSE SCRIPT TASK
-1619: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC194 (bank1.mat)
+1619: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC194 (bank1.mat)
 161D: (06) yieldTask // PAUSE SCRIPT TASK
-161E: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC160 (bank1.mat)
+161E: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC160 (bank1.mat)
 1622: (06) yieldTask // PAUSE SCRIPT TASK
-1623: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC12C (bank1.mat)
+1623: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC12C (bank1.mat)
 1627: (06) yieldTask // PAUSE SCRIPT TASK
-1628: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC0F8 (bank1.mat)
+1628: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC0F8 (bank1.mat)
 162C: (0D) selectPage(page=0)
-162E: (E0) drawShape(code=0xE0, x=160, y=100); // offset=0xC0F8 (bank1.mat)
+162E: (E0) drawShape(code=0xE0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC0F8 (bank1.mat)
 1632: (0D) selectPage(page=255)
 1634: (08) installTask(4, @1639)
 1638: (11) removeTask // STOP SCRIPT TASK
@@ -1949,86 +1949,86 @@
 1668: (06) yieldTask // PAUSE SCRIPT TASK
 1669: (18) playSound(res=87, freq=20, vol=64, channel=0)
 166F: (18) playSound(res=87, freq=20, vol=64, channel=1)
-1675: (E1) drawShape(code=0xE1, x=162, y=100); // offset=0xC2C2 (bank1.mat)
+1675: (E1) drawShape(code=0xE1, x=162, y=100, zoom=0, polygons=polygons1); // offset=0xC2C2 (bank1.mat)
 1679: (06) yieldTask // PAUSE SCRIPT TASK
-167A: (E1) drawShape(code=0xE1, x=162, y=100); // offset=0xC352 (bank1.mat)
+167A: (E1) drawShape(code=0xE1, x=162, y=100, zoom=0, polygons=polygons1); // offset=0xC352 (bank1.mat)
 167E: (06) yieldTask // PAUSE SCRIPT TASK
-167F: (E2) drawShape(code=0xE2, x=162, y=100); // offset=0xC406 (bank1.mat)
+167F: (E2) drawShape(code=0xE2, x=162, y=100, zoom=0, polygons=polygons1); // offset=0xC406 (bank1.mat)
 1683: (06) yieldTask // PAUSE SCRIPT TASK
 1684: (19) updateResources(res=16007)
 1687: (11) removeTask // STOP SCRIPT TASK
 1688: loc_1688:
 1688: (00) VAR(0xE8) = 180
 168C: (00) VAR(0xE9) = 100
-1690: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC56C (bank1.mat)
+1690: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC56C (bank1.mat)
 1695: (06) yieldTask // PAUSE SCRIPT TASK
-1696: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC56C (bank1.mat)
+1696: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC56C (bank1.mat)
 169B: (06) yieldTask // PAUSE SCRIPT TASK
-169C: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC56C (bank1.mat)
+169C: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC56C (bank1.mat)
 16A1: (06) yieldTask // PAUSE SCRIPT TASK
-16A2: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC56C (bank1.mat)
+16A2: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC56C (bank1.mat)
 16A7: (06) yieldTask // PAUSE SCRIPT TASK
-16A8: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC560 (bank1.mat)
+16A8: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC560 (bank1.mat)
 16AD: (06) yieldTask // PAUSE SCRIPT TASK
-16AE: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC560 (bank1.mat)
+16AE: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC560 (bank1.mat)
 16B3: (06) yieldTask // PAUSE SCRIPT TASK
 16B4: (08) installTask(7, @175B)
 16B8: loc_16B8:
-16B8: (54) drawShape(code=0x54, x=232, y=233); // offset=0xBD6E (bank1.mat)
+16B8: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xBD6E (bank1.mat)
 16BD: (06) yieldTask // PAUSE SCRIPT TASK
-16BE: (54) drawShape(code=0x54, x=232, y=233); // offset=0xBD6E (bank1.mat)
+16BE: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xBD6E (bank1.mat)
 16C3: (06) yieldTask // PAUSE SCRIPT TASK
-16C4: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC436 (bank1.mat)
+16C4: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC436 (bank1.mat)
 16C9: (06) yieldTask // PAUSE SCRIPT TASK
-16CA: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC436 (bank1.mat)
+16CA: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC436 (bank1.mat)
 16CF: (06) yieldTask // PAUSE SCRIPT TASK
-16D0: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC46A (bank1.mat)
+16D0: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC46A (bank1.mat)
 16D5: (06) yieldTask // PAUSE SCRIPT TASK
-16D6: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC46A (bank1.mat)
+16D6: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC46A (bank1.mat)
 16DB: (06) yieldTask // PAUSE SCRIPT TASK
-16DC: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC49E (bank1.mat)
+16DC: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC49E (bank1.mat)
 16E1: (06) yieldTask // PAUSE SCRIPT TASK
-16E2: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC49E (bank1.mat)
+16E2: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC49E (bank1.mat)
 16E7: (06) yieldTask // PAUSE SCRIPT TASK
-16E8: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC4D2 (bank1.mat)
+16E8: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC4D2 (bank1.mat)
 16ED: (06) yieldTask // PAUSE SCRIPT TASK
-16EE: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC4D2 (bank1.mat)
+16EE: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC4D2 (bank1.mat)
 16F3: (06) yieldTask // PAUSE SCRIPT TASK
-16F4: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC4DE (bank1.mat)
+16F4: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC4DE (bank1.mat)
 16F9: (06) yieldTask // PAUSE SCRIPT TASK
-16FA: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC4DE (bank1.mat)
+16FA: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC4DE (bank1.mat)
 16FF: (06) yieldTask // PAUSE SCRIPT TASK
-1700: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC512 (bank1.mat)
+1700: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC512 (bank1.mat)
 1705: (06) yieldTask // PAUSE SCRIPT TASK
-1706: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC512 (bank1.mat)
+1706: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC512 (bank1.mat)
 170B: (06) yieldTask // PAUSE SCRIPT TASK
-170C: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC51E (bank1.mat)
+170C: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC51E (bank1.mat)
 1711: (06) yieldTask // PAUSE SCRIPT TASK
-1712: (54) drawShape(code=0x54, x=232, y=233); // offset=0xC51E (bank1.mat)
+1712: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xC51E (bank1.mat)
 1717: (06) yieldTask // PAUSE SCRIPT TASK
 1718: (03) VAR(0xE8) += 13
 171C: (07) jmp(@16B8)
 
 171F: // START OF SCRIPT TASK
-171F: (58) drawShape(code=0x58, x=234, y=157); // offset=0xC552 (bank1.mat)
+171F: (58) drawShape(code=0x58, x=VAR(0xEA), y=157, zoom=64, polygons=polygons1); // offset=0xC552 (bank1.mat)
 1724: (18) playSound(res=82, freq=28, vol=64, channel=1)
 172A: (06) yieldTask // PAUSE SCRIPT TASK
-172B: (58) drawShape(code=0x58, x=234, y=157); // offset=0xC268 (bank1.mat)
+172B: (58) drawShape(code=0x58, x=VAR(0xEA), y=157, zoom=64, polygons=polygons1); // offset=0xC268 (bank1.mat)
 1730: (06) yieldTask // PAUSE SCRIPT TASK
-1731: (58) drawShape(code=0x58, x=234, y=157); // offset=0xC282 (bank1.mat)
+1731: (58) drawShape(code=0x58, x=VAR(0xEA), y=157, zoom=64, polygons=polygons1); // offset=0xC282 (bank1.mat)
 1736: (06) yieldTask // PAUSE SCRIPT TASK
-1737: (58) drawShape(code=0x58, x=234, y=157); // offset=0xC29C (bank1.mat)
+1737: (58) drawShape(code=0x58, x=VAR(0xEA), y=157, zoom=64, polygons=polygons1); // offset=0xC29C (bank1.mat)
 173C: (11) removeTask // STOP SCRIPT TASK
 
 173D: // START OF SCRIPT TASK
-173D: (58) drawShape(code=0x58, x=235, y=157); // offset=0xC552 (bank1.mat)
+173D: (58) drawShape(code=0x58, x=VAR(0xEB), y=157, zoom=64, polygons=polygons1); // offset=0xC552 (bank1.mat)
 1742: (18) playSound(res=82, freq=24, vol=64, channel=0)
 1748: (06) yieldTask // PAUSE SCRIPT TASK
-1749: (58) drawShape(code=0x58, x=235, y=157); // offset=0xC268 (bank1.mat)
+1749: (58) drawShape(code=0x58, x=VAR(0xEB), y=157, zoom=64, polygons=polygons1); // offset=0xC268 (bank1.mat)
 174E: (06) yieldTask // PAUSE SCRIPT TASK
-174F: (58) drawShape(code=0x58, x=235, y=157); // offset=0xC282 (bank1.mat)
+174F: (58) drawShape(code=0x58, x=VAR(0xEB), y=157, zoom=64, polygons=polygons1); // offset=0xC282 (bank1.mat)
 1754: (06) yieldTask // PAUSE SCRIPT TASK
-1755: (58) drawShape(code=0x58, x=235, y=157); // offset=0xC29C (bank1.mat)
+1755: (58) drawShape(code=0x58, x=VAR(0xEB), y=157, zoom=64, polygons=polygons1); // offset=0xC29C (bank1.mat)
 175A: (11) removeTask // STOP SCRIPT TASK
 
 175B: // START OF SCRIPT TASK
@@ -2067,140 +2067,140 @@
 17B5: (04) call(@5F5A)
 17B8: (11) removeTask // STOP SCRIPT TASK
 17B9: loc_17B9:
-17B9: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE66 (bank1.mat)
+17B9: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE66 (bank1.mat)
 17BE: (06) yieldTask // PAUSE SCRIPT TASK
-17BF: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAE3A (bank1.mat)
+17BF: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAE3A (bank1.mat)
 17C4: (06) yieldTask // PAUSE SCRIPT TASK
-17C5: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAD6E (bank1.mat)
+17C5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAD6E (bank1.mat)
 17CA: (06) yieldTask // PAUSE SCRIPT TASK
-17CB: (54) drawShape(code=0x54, x=1, y=2); // offset=0xAD42 (bank1.mat)
+17CB: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xAD42 (bank1.mat)
 17D0: (06) yieldTask // PAUSE SCRIPT TASK
 17D1: (07) jmp(@147F)
 
 17D4: // START OF SCRIPT TASK
 17D4: loc_17D4:
-17D4: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA22C (bank1.mat)
+17D4: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA22C (bank1.mat)
 17D9: (06) yieldTask // PAUSE SCRIPT TASK
 17DA: (0A) jmpIf(VAR(0xFA) == 1, @14EC)
 17E0: (0A) jmpIf(VAR(0xFC) == 1, @147F)
 17E6: (0A) jmpIf(VAR(0xFC) == 0, @17D4)
 17EC: (03) VAR(0x01) -= 1
-17F0: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA42C (bank1.mat)
+17F0: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA42C (bank1.mat)
 17F5: (06) yieldTask // PAUSE SCRIPT TASK
 17F6: (03) VAR(0x01) -= 1
-17FA: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA3F8 (bank1.mat)
+17FA: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA3F8 (bank1.mat)
 17FF: (06) yieldTask // PAUSE SCRIPT TASK
 1800: (03) VAR(0x01) -= 1
-1804: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA3B4 (bank1.mat)
+1804: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA3B4 (bank1.mat)
 1809: (06) yieldTask // PAUSE SCRIPT TASK
 180A: (00) VAR(0xE6) = 6
 180E: loc_180E:
-180E: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA374 (bank1.mat)
+180E: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA374 (bank1.mat)
 1813: (06) yieldTask // PAUSE SCRIPT TASK
 1814: (09) jmpIfVar(VAR(0xE6), @180E)
 1818: (03) VAR(0x01) -= 1
-181C: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA348 (bank1.mat)
+181C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA348 (bank1.mat)
 1821: (06) yieldTask // PAUSE SCRIPT TASK
 1822: (03) VAR(0x01) -= 1
-1826: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA31C (bank1.mat)
+1826: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA31C (bank1.mat)
 182B: (06) yieldTask // PAUSE SCRIPT TASK
 182C: (03) VAR(0x01) -= 1
-1830: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA2F0 (bank1.mat)
+1830: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA2F0 (bank1.mat)
 1835: (06) yieldTask // PAUSE SCRIPT TASK
 1836: (03) VAR(0x01) -= 2
-183A: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA22C (bank1.mat)
+183A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA22C (bank1.mat)
 183F: (06) yieldTask // PAUSE SCRIPT TASK
 1840: (07) jmp(@17D4)
 
 1843: // START OF SCRIPT TASK
 1843: (00) VAR(0x01) = 151
 1847: (00) VAR(0x02) = 200
-184B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+184B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 1850: (06) yieldTask // PAUSE SCRIPT TASK
-1851: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+1851: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 1856: (06) yieldTask // PAUSE SCRIPT TASK
-1857: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+1857: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 185C: (06) yieldTask // PAUSE SCRIPT TASK
-185D: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+185D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 1862: (06) yieldTask // PAUSE SCRIPT TASK
-1863: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+1863: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 1868: (06) yieldTask // PAUSE SCRIPT TASK
-1869: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+1869: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 186E: (06) yieldTask // PAUSE SCRIPT TASK
-186F: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+186F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 1874: (06) yieldTask // PAUSE SCRIPT TASK
-1875: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+1875: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 187A: (06) yieldTask // PAUSE SCRIPT TASK
-187B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+187B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 1880: (06) yieldTask // PAUSE SCRIPT TASK
-1881: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+1881: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 1886: (11) removeTask // STOP SCRIPT TASK
 
 1887: // START OF SCRIPT TASK
 1887: (00) VAR(0x01) = 216
 188B: (00) VAR(0x02) = 163
 188F: (00) VAR(0x32) = 1
-1893: (54) drawShape(code=0x54, x=1, y=2); // offset=0x96B6 (bank1.mat)
+1893: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x96B6 (bank1.mat)
 1898: (06) yieldTask // PAUSE SCRIPT TASK
 1899: (03) VAR(0x01) += 2
 189D: (03) VAR(0x02) += 12
-18A1: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9746 (bank1.mat)
+18A1: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9746 (bank1.mat)
 18A6: (06) yieldTask // PAUSE SCRIPT TASK
 18A7: (03) VAR(0x01) += 1
 18AB: (03) VAR(0x02) += 17
-18AF: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9746 (bank1.mat)
+18AF: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9746 (bank1.mat)
 18B4: (06) yieldTask // PAUSE SCRIPT TASK
 18B5: (03) VAR(0x01) += 1
 18B9: (00) VAR(0x02) = 157
 18BD: (18) playSound(res=94, freq=20, vol=32, channel=0)
-18C3: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9832 (bank1.mat)
+18C3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9832 (bank1.mat)
 18C8: (06) yieldTask // PAUSE SCRIPT TASK
-18C9: (54) drawShape(code=0x54, x=1, y=2); // offset=0x98AE (bank1.mat)
+18C9: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x98AE (bank1.mat)
 18CE: (18) playSound(res=122, freq=20, vol=32, channel=1)
 18D4: (06) yieldTask // PAUSE SCRIPT TASK
-18D5: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9832 (bank1.mat)
+18D5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9832 (bank1.mat)
 18DA: (00) VAR(0xE6) = 10
 18DE: loc_18DE:
 18DE: (06) yieldTask // PAUSE SCRIPT TASK
-18DF: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9902 (bank1.mat)
+18DF: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9902 (bank1.mat)
 18E4: (09) jmpIfVar(VAR(0xE6), @18DE)
 18E8: (00) VAR(0xE8) = 0
-18EC: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9938 (bank1.mat)
+18EC: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9938 (bank1.mat)
 18F1: (06) yieldTask // PAUSE SCRIPT TASK
-18F2: (54) drawShape(code=0x54, x=1, y=2); // offset=0x996A (bank1.mat)
+18F2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x996A (bank1.mat)
 18F7: (06) yieldTask // PAUSE SCRIPT TASK
-18F8: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9998 (bank1.mat)
+18F8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9998 (bank1.mat)
 18FD: (06) yieldTask // PAUSE SCRIPT TASK
-18FE: (54) drawShape(code=0x54, x=1, y=2); // offset=0x99D4 (bank1.mat)
+18FE: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x99D4 (bank1.mat)
 1903: (06) yieldTask // PAUSE SCRIPT TASK
-1904: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9A14 (bank1.mat)
+1904: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9A14 (bank1.mat)
 1909: (00) VAR(0xE7) = 2
 190D: loc_190D:
 190D: (00) VAR(0xE6) = 10
 1911: loc_1911:
 1911: (06) yieldTask // PAUSE SCRIPT TASK
-1912: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9A68 (bank1.mat)
+1912: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9A68 (bank1.mat)
 1917: (0A) jmpIf(VAR(0xE8) == 1, @1939)
 191D: (09) jmpIfVar(VAR(0xE6), @1911)
 1921: (00) VAR(0xE6) = 10
 1925: loc_1925:
 1925: (06) yieldTask // PAUSE SCRIPT TASK
-1926: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9A88 (bank1.mat)
+1926: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9A88 (bank1.mat)
 192B: (0A) jmpIf(VAR(0xE8) == 1, @1939)
 1931: (09) jmpIfVar(VAR(0xE6), @1925)
 1935: (09) jmpIfVar(VAR(0xE7), @190D)
 1939: loc_1939:
 1939: (06) yieldTask // PAUSE SCRIPT TASK
-193A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9AA8 (bank1.mat)
+193A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9AA8 (bank1.mat)
 193F: (06) yieldTask // PAUSE SCRIPT TASK
 1940: (03) VAR(0x15) -= 12
-1944: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9B22 (bank1.mat)
+1944: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9B22 (bank1.mat)
 1949: (06) yieldTask // PAUSE SCRIPT TASK
-194A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9B9C (bank1.mat)
+194A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9B9C (bank1.mat)
 194F: (06) yieldTask // PAUSE SCRIPT TASK
-1950: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9C16 (bank1.mat)
+1950: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9C16 (bank1.mat)
 1955: (06) yieldTask // PAUSE SCRIPT TASK
-1956: (54) drawShape(code=0x54, x=1, y=2); // offset=0x9C90 (bank1.mat)
+1956: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x9C90 (bank1.mat)
 195B: (11) removeTask // STOP SCRIPT TASK
 
 195C: // START OF SCRIPT TASK
@@ -2208,31 +2208,31 @@
 1960: (00) VAR(0x08) = 157
 1964: (00) VAR(0x29) = 10
 1968: loc_1968:
-1968: (54) drawShape(code=0x54, x=7, y=8); // offset=0x8DD6 (bank1.mat)
+1968: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x8DD6 (bank1.mat)
 196D: (06) yieldTask // PAUSE SCRIPT TASK
 196E: (09) jmpIfVar(VAR(0x29), @1968)
-1972: (54) drawShape(code=0x54, x=7, y=8); // offset=0x8EAA (bank1.mat)
+1972: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x8EAA (bank1.mat)
 1977: (06) yieldTask // PAUSE SCRIPT TASK
-1978: (54) drawShape(code=0x54, x=7, y=8); // offset=0x8F82 (bank1.mat)
+1978: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x8F82 (bank1.mat)
 197D: (06) yieldTask // PAUSE SCRIPT TASK
-197E: (54) drawShape(code=0x54, x=7, y=8); // offset=0x8FCA (bank1.mat)
+197E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x8FCA (bank1.mat)
 1983: (06) yieldTask // PAUSE SCRIPT TASK
-1984: (54) drawShape(code=0x54, x=7, y=8); // offset=0x90A2 (bank1.mat)
+1984: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x90A2 (bank1.mat)
 1989: (06) yieldTask // PAUSE SCRIPT TASK
-198A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x90CE (bank1.mat)
+198A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x90CE (bank1.mat)
 198F: (06) yieldTask // PAUSE SCRIPT TASK
-1990: (54) drawShape(code=0x54, x=7, y=8); // offset=0x918A (bank1.mat)
+1990: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x918A (bank1.mat)
 1995: (06) yieldTask // PAUSE SCRIPT TASK
-1996: (54) drawShape(code=0x54, x=7, y=8); // offset=0x9266 (bank1.mat)
+1996: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x9266 (bank1.mat)
 199B: (06) yieldTask // PAUSE SCRIPT TASK
-199C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x968E (bank1.mat)
+199C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x968E (bank1.mat)
 19A1: (18) playSound(res=94, freq=20, vol=64, channel=1)
 19A7: (18) playSound(res=121, freq=25, vol=64, channel=0)
 19AD: (03) VAR(0x07) += 7
 19B1: (08) installTask(20, @1887)
 19B5: (00) VAR(0x29) = 20
 19B9: (06) yieldTask // PAUSE SCRIPT TASK
-19BA: (54) drawShape(code=0x54, x=7, y=8); // offset=0x9CC8 (bank1.mat)
+19BA: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x9CC8 (bank1.mat)
 19BF: (03) VAR(0x07) += 8
 19C3: loc_19C3:
 19C3: (06) yieldTask // PAUSE SCRIPT TASK
@@ -2246,24 +2246,24 @@
 19D8: loc_19D8:
 19D8: (04) call(@88B0)
 19DB: (06) yieldTask // PAUSE SCRIPT TASK
-19DC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x49FE (bank1.mat)
-19E1: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1A84 (bank2.mat)
+19DC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x49FE (bank1.mat)
+19E1: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1A84 (bank2.mat)
 19E6: (00) VAR(0xE8) = 1
 19EA: (06) yieldTask // PAUSE SCRIPT TASK
-19EB: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A1E (bank1.mat)
-19F0: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1AB4 (bank2.mat)
+19EB: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A1E (bank1.mat)
+19F0: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1AB4 (bank2.mat)
 19F5: (06) yieldTask // PAUSE SCRIPT TASK
 19F6: (03) VAR(0x07) += 2
-19FA: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A5E (bank1.mat)
-19FF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B14 (bank2.mat)
+19FA: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A5E (bank1.mat)
+19FF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B14 (bank2.mat)
 1A04: (18) playSound(res=94, freq=20, vol=64, channel=1)
 1A0A: (18) playSound(res=121, freq=25, vol=64, channel=0)
 1A10: (06) yieldTask // PAUSE SCRIPT TASK
-1A11: (54) drawShape(code=0x54, x=7, y=8); // offset=0x9EC0 (bank1.mat)
-1A16: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B44 (bank2.mat)
+1A11: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x9EC0 (bank1.mat)
+1A16: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B44 (bank2.mat)
 1A1B: (06) yieldTask // PAUSE SCRIPT TASK
-1A1C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A3E (bank1.mat)
-1A21: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1BA4 (bank2.mat)
+1A1C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A3E (bank1.mat)
+1A21: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1BA4 (bank2.mat)
 1A26: (00) VAR(0x12) = 48
 1A2A: (00) VAR(0x29) = 10
 1A2E: loc_1A2E:
@@ -2298,7 +2298,7 @@
 1A75: (00) VAR(0xFF) = 4
 1A79: (0B) setPalette(num=3)
 1A7C: (0D) selectPage(page=0)
-1A7E: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x86E0 (bank1.mat)
+1A7E: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x86E0 (bank1.mat)
 1A82: (0D) selectPage(page=255)
 1A84: (0E) fillPage(page=255, color=14)
 1A87: (06) yieldTask // PAUSE SCRIPT TASK
@@ -2307,42 +2307,42 @@
 1A94: (00) VAR(0xE6) = 160
 1A98: (00) VAR(0xE7) = 120
 1A9C: (00) VAR(0xE8) = 250
-1AA0: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8C80 (bank1.mat)
+1AA0: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=145, polygons=polygons1); // offset=0x8C80 (bank1.mat)
 1AA6: (06) yieldTask // PAUSE SCRIPT TASK
-1AA7: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8C80 (bank1.mat)
+1AA7: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=84, polygons=polygons1); // offset=0x8C80 (bank1.mat)
 1AAD: (06) yieldTask // PAUSE SCRIPT TASK
-1AAE: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1AAE: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=250, polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1AB4: (06) yieldTask // PAUSE SCRIPT TASK
-1AB5: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1AB5: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=200, polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1ABB: (06) yieldTask // PAUSE SCRIPT TASK
 1ABC: (00) VAR(0xE8) = 200
 1AC0: (00) VAR(0xE9) = 3
 1AC4: loc_1AC4:
 1AC4: (03) VAR(0xE8) -= 22
-1AC8: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1AC8: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1ACE: (06) yieldTask // PAUSE SCRIPT TASK
 1ACF: (09) jmpIfVar(VAR(0xE9), @1AC4)
 1AD3: (00) VAR(0xE9) = 2
 1AD7: loc_1AD7:
 1AD7: (03) VAR(0xE8) -= 20
-1ADB: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1ADB: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1AE1: (06) yieldTask // PAUSE SCRIPT TASK
 1AE2: (09) jmpIfVar(VAR(0xE9), @1AD7)
 1AE6: (00) VAR(0xE9) = 5
 1AEA: loc_1AEA:
 1AEA: (03) VAR(0xE8) -= 10
-1AEE: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1AEE: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1AF4: (06) yieldTask // PAUSE SCRIPT TASK
 1AF5: (09) jmpIfVar(VAR(0xE9), @1AEA)
 1AF9: (03) VAR(0xE8) -= 10
-1AFD: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
-1B03: (D2) drawShape(code=0xD2, x=160, y=100); // offset=0xA536 (bank1.mat)
+1AFD: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
+1B03: (D2) drawShape(code=0xD2, x=160, y=100, zoom=VAR(0xE8), polygons=polygons1); // offset=0xA536 (bank1.mat)
 1B07: (08) installTask(6, @1BBA)
 1B0B: (06) yieldTask // PAUSE SCRIPT TASK
 1B0C: (00) VAR(0xE8) = 64
 1B10: (03) VAR(0xE7) -= 40
 1B14: (00) VAR(0xE7) = 100
-1B18: (55) drawShape(code=0x55, x=230, y=231); // offset=0xA55A (bank1.mat)
+1B18: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA55A (bank1.mat)
 1B1E: (18) playSound(res=94, freq=28, vol=64, channel=0)
 1B24: (18) playSound(res=94, freq=20, vol=64, channel=1)
 1B2A: (18) playSound(res=121, freq=28, vol=64, channel=2)
@@ -2350,26 +2350,26 @@
 1B31: (03) VAR(0xE8) -= 3
 1B35: (03) VAR(0xE7) += 10
 1B39: (00) VAR(0xE7) = 100
-1B3D: (59) drawShape(code=0x59, x=230, y=100); // offset=0xA5CC (bank1.mat)
-1B43: (55) drawShape(code=0x55, x=230, y=231); // offset=0xA5D4 (bank1.mat)
+1B3D: (59) drawShape(code=0x59, x=VAR(0xE6), y=100, zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5CC (bank1.mat)
+1B43: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5D4 (bank1.mat)
 1B49: (06) yieldTask // PAUSE SCRIPT TASK
 1B4A: (00) VAR(0xE7) = 100
-1B4E: (59) drawShape(code=0x59, x=230, y=100); // offset=0xA5CC (bank1.mat)
-1B54: (55) drawShape(code=0x55, x=230, y=231); // offset=0xA5D4 (bank1.mat)
+1B4E: (59) drawShape(code=0x59, x=VAR(0xE6), y=100, zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5CC (bank1.mat)
+1B54: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5D4 (bank1.mat)
 1B5A: (06) yieldTask // PAUSE SCRIPT TASK
-1B5B: (59) drawShape(code=0x59, x=230, y=100); // offset=0xA5CC (bank1.mat)
-1B61: (55) drawShape(code=0x55, x=230, y=231); // offset=0xA5D4 (bank1.mat)
+1B5B: (59) drawShape(code=0x59, x=VAR(0xE6), y=100, zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5CC (bank1.mat)
+1B61: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5D4 (bank1.mat)
 1B67: (06) yieldTask // PAUSE SCRIPT TASK
-1B68: (59) drawShape(code=0x59, x=230, y=92); // offset=0xA600 (bank1.mat)
-1B6E: (55) drawShape(code=0x55, x=230, y=231); // offset=0xA5D4 (bank1.mat)
+1B68: (59) drawShape(code=0x59, x=VAR(0xE6), y=92, zoom=VAR(0xE8), polygons=polygons1); // offset=0xA600 (bank1.mat)
+1B6E: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5D4 (bank1.mat)
 1B74: (08) installTask(2, @1CBC)
 1B78: (00) VAR(0xEA) = 10
 1B7C: (00) VAR(0xE9) = 90
 1B80: loc_1B80:
 1B80: (06) yieldTask // PAUSE SCRIPT TASK
 1B81: (00) VAR(0xE7) = 100
-1B85: (55) drawShape(code=0x55, x=230, y=233); // offset=0xA600 (bank1.mat)
-1B8B: (55) drawShape(code=0x55, x=230, y=231); // offset=0xA5D4 (bank1.mat)
+1B85: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE9), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA600 (bank1.mat)
+1B8B: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0xA5D4 (bank1.mat)
 1B91: (03) VAR(0xE9) += 1
 1B95: (09) jmpIfVar(VAR(0xEA), @1B80)
 1B99: (0E) fillPage(page=0, color=0)
@@ -2424,49 +2424,49 @@
 1C15: (00) VAR(0xE6) = 131
 1C19: (00) VAR(0xE7) = 120
 1C1D: (00) VAR(0xE8) = 250
-1C21: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8C80 (bank1.mat)
+1C21: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=145, polygons=polygons1); // offset=0x8C80 (bank1.mat)
 1C27: (06) yieldTask // PAUSE SCRIPT TASK
-1C28: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8C80 (bank1.mat)
+1C28: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=84, polygons=polygons1); // offset=0x8C80 (bank1.mat)
 1C2E: (06) yieldTask // PAUSE SCRIPT TASK
-1C2F: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C2F: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=250, polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C35: (06) yieldTask // PAUSE SCRIPT TASK
-1C36: (56) drawShape(code=0x56, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C36: (56) drawShape(code=0x56, x=VAR(0xE6), y=VAR(0xE7), zoom=200, polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C3C: (06) yieldTask // PAUSE SCRIPT TASK
 1C3D: (00) VAR(0xE8) = 200
 1C41: (00) VAR(0xE9) = 3
 1C45: loc_1C45:
 1C45: (03) VAR(0xE8) -= 22
-1C49: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C49: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C4F: (06) yieldTask // PAUSE SCRIPT TASK
 1C50: (09) jmpIfVar(VAR(0xE9), @1C45)
 1C54: (00) VAR(0xE9) = 2
 1C58: loc_1C58:
 1C58: (03) VAR(0xE8) -= 20
-1C5C: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C5C: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C62: (06) yieldTask // PAUSE SCRIPT TASK
 1C63: (09) jmpIfVar(VAR(0xE9), @1C58)
 1C67: (00) VAR(0xE9) = 5
 1C6B: loc_1C6B:
 1C6B: (03) VAR(0xE8) -= 10
-1C6F: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C6F: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C75: (06) yieldTask // PAUSE SCRIPT TASK
 1C76: (09) jmpIfVar(VAR(0xE9), @1C6B)
 1C7A: (00) VAR(0xE9) = 7
 1C7E: loc_1C7E:
 1C7E: (03) VAR(0xE8) -= 5
-1C82: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C82: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C88: (06) yieldTask // PAUSE SCRIPT TASK
 1C89: (09) jmpIfVar(VAR(0xE9), @1C7E)
 1C8D: (00) VAR(0xE9) = 3
 1C91: loc_1C91:
 1C91: (03) VAR(0xE8) -= 3
-1C95: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1C95: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1C9B: (06) yieldTask // PAUSE SCRIPT TASK
 1C9C: (09) jmpIfVar(VAR(0xE9), @1C91)
 1CA0: loc_1CA0:
 1CA0: (03) VAR(0xE8) -= 1
 1CA4: (0A) jmpIf(VAR(0xE8) <= 0, @1CB4)
-1CAA: (55) drawShape(code=0x55, x=230, y=231); // offset=0x8BCC (bank1.mat)
+1CAA: (55) drawShape(code=0x55, x=VAR(0xE6), y=VAR(0xE7), zoom=VAR(0xE8), polygons=polygons1); // offset=0x8BCC (bank1.mat)
 1CB0: (06) yieldTask // PAUSE SCRIPT TASK
 1CB1: (07) jmp(@1CA0)
 1CB4: loc_1CB4:
@@ -2475,16 +2475,16 @@
 1CBB: (11) removeTask // STOP SCRIPT TASK
 
 1CBC: // START OF SCRIPT TASK
-1CBC: (D3) drawShape(code=0xD3, x=242, y=103); // offset=0xA624 (bank1.mat)
+1CBC: (D3) drawShape(code=0xD3, x=242, y=103, zoom=0, polygons=polygons1); // offset=0xA624 (bank1.mat)
 1CC0: (06) yieldTask // PAUSE SCRIPT TASK
-1CC1: (D3) drawShape(code=0xD3, x=216, y=98); // offset=0xA624 (bank1.mat)
+1CC1: (D3) drawShape(code=0xD3, x=216, y=98, zoom=0, polygons=polygons1); // offset=0xA624 (bank1.mat)
 1CC5: (06) yieldTask // PAUSE SCRIPT TASK
-1CC6: (D3) drawShape(code=0xD3, x=183, y=100); // offset=0xA624 (bank1.mat)
+1CC6: (D3) drawShape(code=0xD3, x=183, y=100, zoom=0, polygons=polygons1); // offset=0xA624 (bank1.mat)
 1CCA: (06) yieldTask // PAUSE SCRIPT TASK
-1CCB: (D3) drawShape(code=0xD3, x=160, y=100); // offset=0xA624 (bank1.mat)
+1CCB: (D3) drawShape(code=0xD3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA624 (bank1.mat)
 1CCF: loc_1CCF:
 1CCF: (06) yieldTask // PAUSE SCRIPT TASK
-1CD0: (D3) drawShape(code=0xD3, x=165, y=102); // offset=0xA624 (bank1.mat)
+1CD0: (D3) drawShape(code=0xD3, x=165, y=102, zoom=0, polygons=polygons1); // offset=0xA624 (bank1.mat)
 1CD4: (07) jmp(@1CCF)
 1CD7: (11) removeTask // STOP SCRIPT TASK
 
@@ -2563,95 +2563,95 @@
 1D9A: (11) removeTask // STOP SCRIPT TASK
 
 1D9B: // START OF SCRIPT TASK
-1D9B: (C2) drawShape(code=0xC2, x=216, y=149); // offset=0x85BA (bank1.mat)
+1D9B: (C2) drawShape(code=0xC2, x=216, y=149, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1D9F: (18) playSound(res=87, freq=20, vol=16, channel=0)
 1DA5: (06) yieldTask // PAUSE SCRIPT TASK
-1DA6: (C2) drawShape(code=0xC2, x=218, y=149); // offset=0x85BA (bank1.mat)
+1DA6: (C2) drawShape(code=0xC2, x=218, y=149, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1DAA: (06) yieldTask // PAUSE SCRIPT TASK
-1DAB: (C2) drawShape(code=0xC2, x=220, y=149); // offset=0x8512 (bank1.mat)
+1DAB: (C2) drawShape(code=0xC2, x=220, y=149, zoom=0, polygons=polygons1); // offset=0x8512 (bank1.mat)
 1DAF: (06) yieldTask // PAUSE SCRIPT TASK
-1DB0: (C2) drawShape(code=0xC2, x=222, y=149); // offset=0x8512 (bank1.mat)
-1DB4: (C2) drawShape(code=0xC2, x=223, y=149); // offset=0x85FC (bank1.mat)
+1DB0: (C2) drawShape(code=0xC2, x=222, y=149, zoom=0, polygons=polygons1); // offset=0x8512 (bank1.mat)
+1DB4: (C2) drawShape(code=0xC2, x=223, y=149, zoom=0, polygons=polygons1); // offset=0x85FC (bank1.mat)
 1DB8: (0D) selectPage(page=0)
-1DBA: (C2) drawShape(code=0xC2, x=223, y=148); // offset=0x85FC (bank1.mat)
+1DBA: (C2) drawShape(code=0xC2, x=223, y=148, zoom=0, polygons=polygons1); // offset=0x85FC (bank1.mat)
 1DBE: (0D) selectPage(page=255)
 1DC0: (11) removeTask // STOP SCRIPT TASK
 
 1DC1: // START OF SCRIPT TASK
-1DC1: (C2) drawShape(code=0xC2, x=72, y=143); // offset=0x85BA (bank1.mat)
+1DC1: (C2) drawShape(code=0xC2, x=72, y=143, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1DC5: (18) playSound(res=87, freq=20, vol=16, channel=0)
-1DCB: (C2) drawShape(code=0xC2, x=93, y=90); // offset=0x8466 (bank1.mat)
+1DCB: (C2) drawShape(code=0xC2, x=93, y=90, zoom=0, polygons=polygons1); // offset=0x8466 (bank1.mat)
 1DCF: (06) yieldTask // PAUSE SCRIPT TASK
-1DD0: (C2) drawShape(code=0xC2, x=75, y=143); // offset=0x85BA (bank1.mat)
-1DD4: (C2) drawShape(code=0xC2, x=94, y=90); // offset=0x8466 (bank1.mat)
+1DD0: (C2) drawShape(code=0xC2, x=75, y=143, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
+1DD4: (C2) drawShape(code=0xC2, x=94, y=90, zoom=0, polygons=polygons1); // offset=0x8466 (bank1.mat)
 1DD8: (06) yieldTask // PAUSE SCRIPT TASK
-1DD9: (C2) drawShape(code=0xC2, x=77, y=143); // offset=0x8512 (bank1.mat)
+1DD9: (C2) drawShape(code=0xC2, x=77, y=143, zoom=0, polygons=polygons1); // offset=0x8512 (bank1.mat)
 1DDD: (06) yieldTask // PAUSE SCRIPT TASK
-1DDE: (C2) drawShape(code=0xC2, x=79, y=143); // offset=0x85FC (bank1.mat)
+1DDE: (C2) drawShape(code=0xC2, x=79, y=143, zoom=0, polygons=polygons1); // offset=0x85FC (bank1.mat)
 1DE2: (0D) selectPage(page=0)
-1DE4: (C2) drawShape(code=0xC2, x=80, y=144); // offset=0x85FC (bank1.mat)
+1DE4: (C2) drawShape(code=0xC2, x=80, y=144, zoom=0, polygons=polygons1); // offset=0x85FC (bank1.mat)
 1DE8: (0D) selectPage(page=255)
 1DEA: (11) removeTask // STOP SCRIPT TASK
 
 1DEB: // START OF SCRIPT TASK
-1DEB: (C2) drawShape(code=0xC2, x=213, y=149); // offset=0x85BA (bank1.mat)
+1DEB: (C2) drawShape(code=0xC2, x=213, y=149, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1DEF: (18) playSound(res=117, freq=18, vol=24, channel=3)
 1DF5: (06) yieldTask // PAUSE SCRIPT TASK
-1DF6: (C2) drawShape(code=0xC2, x=231, y=150); // offset=0x85BA (bank1.mat)
+1DF6: (C2) drawShape(code=0xC2, x=231, y=150, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1DFA: (06) yieldTask // PAUSE SCRIPT TASK
-1DFB: (C2) drawShape(code=0xC2, x=233, y=150); // offset=0x85BA (bank1.mat)
+1DFB: (C2) drawShape(code=0xC2, x=233, y=150, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1DFF: (06) yieldTask // PAUSE SCRIPT TASK
-1E00: (C2) drawShape(code=0xC2, x=235, y=150); // offset=0x8512 (bank1.mat)
+1E00: (C2) drawShape(code=0xC2, x=235, y=150, zoom=0, polygons=polygons1); // offset=0x8512 (bank1.mat)
 1E04: (06) yieldTask // PAUSE SCRIPT TASK
-1E05: (C2) drawShape(code=0xC2, x=236, y=150); // offset=0x8512 (bank1.mat)
+1E05: (C2) drawShape(code=0xC2, x=236, y=150, zoom=0, polygons=polygons1); // offset=0x8512 (bank1.mat)
 1E09: (06) yieldTask // PAUSE SCRIPT TASK
-1E0A: (C2) drawShape(code=0xC2, x=238, y=149); // offset=0x85FC (bank1.mat)
+1E0A: (C2) drawShape(code=0xC2, x=238, y=149, zoom=0, polygons=polygons1); // offset=0x85FC (bank1.mat)
 1E0E: (0D) selectPage(page=0)
-1E10: (C2) drawShape(code=0xC2, x=239, y=149); // offset=0x85FC (bank1.mat)
+1E10: (C2) drawShape(code=0xC2, x=239, y=149, zoom=0, polygons=polygons1); // offset=0x85FC (bank1.mat)
 1E14: (0D) selectPage(page=255)
 1E16: (11) removeTask // STOP SCRIPT TASK
-1E17: (C2) drawShape(code=0xC2, x=80, y=148); // offset=0x85BA (bank1.mat)
+1E17: (C2) drawShape(code=0xC2, x=80, y=148, zoom=0, polygons=polygons1); // offset=0x85BA (bank1.mat)
 1E1B: (0D) selectPage(page=0)
-1E1D: (C4) drawShape(code=0xC4, x=89, y=149); // offset=0x8916 (bank1.mat)
+1E1D: (C4) drawShape(code=0xC4, x=89, y=149, zoom=0, polygons=polygons1); // offset=0x8916 (bank1.mat)
 1E21: (0D) selectPage(page=255)
 1E23: (11) removeTask // STOP SCRIPT TASK
 
 1E24: // START OF SCRIPT TASK
-1E24: (6A) drawShape(code=0x6A, x=160, y=100); // offset=0x848E (bank1.mat)
+1E24: (6A) drawShape(code=0x6A, x=160, y=100, zoom=80, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E2A: (18) playSound(res=117, freq=12, vol=16, channel=3)
 1E30: (06) yieldTask // PAUSE SCRIPT TASK
-1E31: (6A) drawShape(code=0x6A, x=160, y=100); // offset=0x848E (bank1.mat)
+1E31: (6A) drawShape(code=0x6A, x=160, y=100, zoom=70, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E37: (06) yieldTask // PAUSE SCRIPT TASK
 1E38: loc_1E38:
-1E38: (C2) drawShape(code=0xC2, x=160, y=100); // offset=0x848E (bank1.mat)
+1E38: (C2) drawShape(code=0xC2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E3C: (06) yieldTask // PAUSE SCRIPT TASK
 1E3D: (07) jmp(@1E38)
 
 1E40: // START OF SCRIPT TASK
-1E40: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x8750 (bank1.mat)
-1E44: (6A) drawShape(code=0x6A, x=160, y=100); // offset=0x848E (bank1.mat)
+1E40: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8750 (bank1.mat)
+1E44: (6A) drawShape(code=0x6A, x=160, y=100, zoom=67, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E4A: (18) playSound(res=82, freq=30, vol=64, channel=3)
 1E50: (08) installTask(6, @1E7E)
 1E54: (06) yieldTask // PAUSE SCRIPT TASK
-1E55: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x87A0 (bank1.mat)
-1E59: (C2) drawShape(code=0xC2, x=160, y=100); // offset=0x848E (bank1.mat)
+1E55: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x87A0 (bank1.mat)
+1E59: (C2) drawShape(code=0xC2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E5D: (07) jmp(@1E38)
 1E60: (11) removeTask // STOP SCRIPT TASK
-1E61: (C3) drawShape(code=0xC3, x=190, y=100); // offset=0x8750 (bank1.mat)
-1E65: (6A) drawShape(code=0x6A, x=160, y=100); // offset=0x848E (bank1.mat)
+1E61: (C3) drawShape(code=0xC3, x=190, y=100, zoom=0, polygons=polygons1); // offset=0x8750 (bank1.mat)
+1E65: (6A) drawShape(code=0x6A, x=160, y=100, zoom=67, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E6B: (18) playSound(res=82, freq=30, vol=64, channel=3)
 1E71: (06) yieldTask // PAUSE SCRIPT TASK
-1E72: (C3) drawShape(code=0xC3, x=210, y=100); // offset=0x87A0 (bank1.mat)
-1E76: (C2) drawShape(code=0xC2, x=160, y=100); // offset=0x848E (bank1.mat)
+1E72: (C3) drawShape(code=0xC3, x=210, y=100, zoom=0, polygons=polygons1); // offset=0x87A0 (bank1.mat)
+1E76: (C2) drawShape(code=0xC2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x848E (bank1.mat)
 1E7A: (07) jmp(@1E38)
 1E7D: (11) removeTask // STOP SCRIPT TASK
 
 1E7E: // START OF SCRIPT TASK
-1E7E: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x87C8 (bank1.mat)
+1E7E: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x87C8 (bank1.mat)
 1E82: (06) yieldTask // PAUSE SCRIPT TASK
-1E83: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x87F6 (bank1.mat)
+1E83: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x87F6 (bank1.mat)
 1E87: (0D) selectPage(page=0)
-1E89: (69) drawShape(code=0x69, x=188, y=100); // offset=0x88C6 (bank1.mat)
+1E89: (69) drawShape(code=0x69, x=188, y=100, zoom=VAR(0xE8), polygons=polygons1); // offset=0x88C6 (bank1.mat)
 1E8F: (03) VAR(0xE8) += 10
 1E93: (0D) selectPage(page=255)
 1E95: (0A) jmpIf(VAR(0xE8) < 160, @1471)
@@ -2659,57 +2659,57 @@
 1E9F: (11) removeTask // STOP SCRIPT TASK
 
 1EA0: // START OF SCRIPT TASK
-1EA0: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x8806 (bank1.mat)
+1EA0: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8806 (bank1.mat)
 1EA4: (06) yieldTask // PAUSE SCRIPT TASK
-1EA5: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x882A (bank1.mat)
+1EA5: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x882A (bank1.mat)
 1EA9: (06) yieldTask // PAUSE SCRIPT TASK
-1EAA: (C3) drawShape(code=0xC3, x=78, y=84); // offset=0x87C8 (bank1.mat)
+1EAA: (C3) drawShape(code=0xC3, x=78, y=84, zoom=0, polygons=polygons1); // offset=0x87C8 (bank1.mat)
 1EAE: (0D) selectPage(page=0)
-1EB0: (C4) drawShape(code=0xC4, x=107, y=84); // offset=0x88C6 (bank1.mat)
+1EB0: (C4) drawShape(code=0xC4, x=107, y=84, zoom=0, polygons=polygons1); // offset=0x88C6 (bank1.mat)
 1EB4: (0D) selectPage(page=255)
 1EB6: (06) yieldTask // PAUSE SCRIPT TASK
-1EB7: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x884E (bank1.mat)
+1EB7: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x884E (bank1.mat)
 1EBB: (06) yieldTask // PAUSE SCRIPT TASK
-1EBC: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x8872 (bank1.mat)
+1EBC: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8872 (bank1.mat)
 1EC0: (06) yieldTask // PAUSE SCRIPT TASK
-1EC1: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x889E (bank1.mat)
+1EC1: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x889E (bank1.mat)
 1EC5: (06) yieldTask // PAUSE SCRIPT TASK
 1EC6: (11) removeTask // STOP SCRIPT TASK
-1EC7: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x894E (bank1.mat)
+1EC7: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x894E (bank1.mat)
 1ECB: (06) yieldTask // PAUSE SCRIPT TASK
-1ECC: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x8972 (bank1.mat)
+1ECC: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8972 (bank1.mat)
 1ED0: (11) removeTask // STOP SCRIPT TASK
-1ED1: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x8996 (bank1.mat)
+1ED1: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8996 (bank1.mat)
 1ED5: (06) yieldTask // PAUSE SCRIPT TASK
-1ED6: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x89AA (bank1.mat)
+1ED6: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x89AA (bank1.mat)
 1EDA: (08) installTask(56, @1EDF)
 1EDE: (11) removeTask // STOP SCRIPT TASK
 
 1EDF: // START OF SCRIPT TASK
-1EDF: (C4) drawShape(code=0xC4, x=160, y=100); // offset=0x89D6 (bank1.mat)
+1EDF: (C4) drawShape(code=0xC4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x89D6 (bank1.mat)
 1EE3: (06) yieldTask // PAUSE SCRIPT TASK
-1EE4: (C5) drawShape(code=0xC5, x=160, y=100); // offset=0x8A0A (bank1.mat)
+1EE4: (C5) drawShape(code=0xC5, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8A0A (bank1.mat)
 1EE8: (11) removeTask // STOP SCRIPT TASK
 
 1EE9: // START OF SCRIPT TASK
 1EE9: loc_1EE9:
-1EE9: (C2) drawShape(code=0xC2, x=160, y=100); // offset=0x847A (bank1.mat)
+1EE9: (C2) drawShape(code=0xC2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x847A (bank1.mat)
 1EED: (06) yieldTask // PAUSE SCRIPT TASK
 1EEE: (07) jmp(@1EE9)
 1EF1: (11) removeTask // STOP SCRIPT TASK
 
 1EF2: // START OF SCRIPT TASK
 1EF2: loc_1EF2:
-1EF2: (CF) drawShape(code=0xCF, x=160, y=100); // offset=0x9FD4 (bank1.mat)
+1EF2: (CF) drawShape(code=0xCF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x9FD4 (bank1.mat)
 1EF6: (06) yieldTask // PAUSE SCRIPT TASK
 1EF7: (07) jmp(@1EF2)
 1EFA: (11) removeTask // STOP SCRIPT TASK
 
 1EFB: // START OF SCRIPT TASK
 1EFB: loc_1EFB:
-1EFB: (F8) drawShape(code=0xF8, x=0, y=137); // offset=0xF12E (bank1.mat)
+1EFB: (F8) drawShape(code=0xF8, x=0, y=137, zoom=0, polygons=polygons1); // offset=0xF12E (bank1.mat)
 1EFF: (0A) jmpIf(VAR(0x01) < 160, @1F09)
-1F05: (F9) drawShape(code=0xF9, x=160, y=100); // offset=0xF250 (bank1.mat)
+1F05: (F9) drawShape(code=0xF9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF250 (bank1.mat)
 1F09: loc_1F09:
 1F09: (06) yieldTask // PAUSE SCRIPT TASK
 1F0A: (07) jmp(@1EFB)
@@ -2719,7 +2719,7 @@
 1F0E: loc_1F0E:
 1F0E: (06) yieldTask // PAUSE SCRIPT TASK
 1F0F: (0A) jmpIf(VAR(0x01) > 40, @1F0E)
-1F15: (FB) drawShape(code=0xFB, x=23, y=62); // offset=0xF74C (bank1.mat)
+1F15: (FB) drawShape(code=0xFB, x=23, y=62, zoom=0, polygons=polygons1); // offset=0xF74C (bank1.mat)
 1F19: (07) jmp(@1F0E)
 1F1C: (11) removeTask // STOP SCRIPT TASK
 
@@ -2727,9 +2727,9 @@
 1F1D: loc_1F1D:
 1F1D: (06) yieldTask // PAUSE SCRIPT TASK
 1F1E: (0A) jmpIf(VAR(0x02) > 166, @1F1D)
-1F24: (B3) drawShape(code=0xB3, x=65, y=131); // offset=0x6688 (bank1.mat)
-1F28: (B3) drawShape(code=0xB3, x=1, y=67); // offset=0x6688 (bank1.mat)
-1F2C: (B3) drawShape(code=0xB3, x=24, y=129); // offset=0x6692 (bank1.mat)
+1F24: (B3) drawShape(code=0xB3, x=65, y=131, zoom=0, polygons=polygons1); // offset=0x6688 (bank1.mat)
+1F28: (B3) drawShape(code=0xB3, x=1, y=67, zoom=0, polygons=polygons1); // offset=0x6688 (bank1.mat)
+1F2C: (B3) drawShape(code=0xB3, x=24, y=129, zoom=0, polygons=polygons1); // offset=0x6692 (bank1.mat)
 1F30: (0A) jmpIf(VAR(0x01) > 60, @1F1D)
 1F36: (0A) jmpIf(VAR(0x01) < 20, @1F1D)
 1F3C: (07) jmp(@1F1D)
@@ -2739,8 +2739,8 @@
 1F40: loc_1F40:
 1F40: (06) yieldTask // PAUSE SCRIPT TASK
 1F41: (0A) jmpIf(VAR(0x02) < 177, @1F40)
-1F47: (78) drawShape(code=0x78, x=14, y=210); // offset=0x6692 (bank1.mat)
-1F4C: (68) drawShape(code=0x68, x=178, y=203); // offset=0x6688 (bank1.mat)
+1F47: (78) drawShape(code=0x78, x=270, y=210, zoom=64, polygons=polygons1); // offset=0x6692 (bank1.mat)
+1F4C: (68) drawShape(code=0x68, x=178, y=203, zoom=64, polygons=polygons1); // offset=0x6688 (bank1.mat)
 1F51: (07) jmp(@1F40)
 1F54: (11) removeTask // STOP SCRIPT TASK
 
@@ -2748,7 +2748,7 @@
 1F55: loc_1F55:
 1F55: (06) yieldTask // PAUSE SCRIPT TASK
 1F56: (0A) jmpIf(VAR(0x01) > 115, @1F55)
-1F5C: (B3) drawShape(code=0xB3, x=42, y=184); // offset=0x6692 (bank1.mat)
+1F5C: (B3) drawShape(code=0xB3, x=42, y=184, zoom=0, polygons=polygons1); // offset=0x6692 (bank1.mat)
 1F60: (07) jmp(@1F55)
 1F63: (11) removeTask // STOP SCRIPT TASK
 
@@ -2756,38 +2756,38 @@
 1F64: loc_1F64:
 1F64: (06) yieldTask // PAUSE SCRIPT TASK
 1F65: (0A) jmpIf(VAR(0x01) > 190, @1F64)
-1F6B: (FB) drawShape(code=0xFB, x=174, y=199); // offset=0xF74C (bank1.mat)
-1F6F: (C2) drawShape(code=0xC2, x=160, y=184); // offset=0x846E (bank1.mat)
+1F6B: (FB) drawShape(code=0xFB, x=174, y=199, zoom=0, polygons=polygons1); // offset=0xF74C (bank1.mat)
+1F6F: (C2) drawShape(code=0xC2, x=160, y=184, zoom=0, polygons=polygons1); // offset=0x846E (bank1.mat)
 1F73: (07) jmp(@1F64)
 1F76: (11) removeTask // STOP SCRIPT TASK
 
 1F77: // START OF SCRIPT TASK
 1F77: loc_1F77:
-1F77: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFD1C (bank1.mat)
+1F77: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFD1C (bank1.mat)
 1F7B: (06) yieldTask // PAUSE SCRIPT TASK
 1F7C: (07) jmp(@1F77)
 1F7F: (11) removeTask // STOP SCRIPT TASK
 
 1F80: // START OF SCRIPT TASK
 1F80: loc_1F80:
-1F80: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFD30 (bank1.mat)
+1F80: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFD30 (bank1.mat)
 1F84: (06) yieldTask // PAUSE SCRIPT TASK
 1F85: (07) jmp(@1F80)
 1F88: (11) removeTask // STOP SCRIPT TASK
 
 1F89: // START OF SCRIPT TASK
 1F89: loc_1F89:
-1F89: (78) drawShape(code=0x78, x=24, y=101); // offset=0xF660 (bank1.mat)
-1F8E: (FE) drawShape(code=0xFE, x=226, y=140); // offset=0xFCF0 (bank1.mat)
+1F89: (78) drawShape(code=0x78, x=280, y=101, zoom=64, polygons=polygons1); // offset=0xF660 (bank1.mat)
+1F8E: (FE) drawShape(code=0xFE, x=226, y=140, zoom=64, polygons=polygons1); // offset=0xFCF0 (bank1.mat)
 1F92: (0A) jmpIf(VAR(0x01) > 130, @1FA8)
 1F98: (0A) jmpIf(VAR(0x02) < 124, @1FA4)
 1F9E: (0A) jmpIf(VAR(0x01) > 75, @1FA8)
 1FA4: loc_1FA4:
-1FA4: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFC52 (bank1.mat)
+1FA4: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFC52 (bank1.mat)
 1FA8: loc_1FA8:
 1FA8: (0A) jmpIf(VAR(0x01) < 200, @1FB9)
 1FAE: (0A) jmpIf(VAR(0x02) > 160, @1FB9)
-1FB4: (78) drawShape(code=0x78, x=44, y=101); // offset=0xFCDC (bank1.mat)
+1FB4: (78) drawShape(code=0x78, x=300, y=101, zoom=64, polygons=polygons1); // offset=0xFCDC (bank1.mat)
 1FB9: loc_1FB9:
 1FB9: (06) yieldTask // PAUSE SCRIPT TASK
 1FBA: (07) jmp(@1F89)
@@ -2795,16 +2795,16 @@
 
 1FBE: // START OF SCRIPT TASK
 1FBE: loc_1FBE:
-1FBE: (FB) drawShape(code=0xFB, x=76, y=177); // offset=0xF660 (bank1.mat)
+1FBE: (FB) drawShape(code=0xFB, x=76, y=177, zoom=0, polygons=polygons1); // offset=0xF660 (bank1.mat)
 1FC2: (06) yieldTask // PAUSE SCRIPT TASK
 1FC3: (07) jmp(@1FBE)
 1FC6: (11) removeTask // STOP SCRIPT TASK
 
 1FC7: // START OF SCRIPT TASK
 1FC7: loc_1FC7:
-1FC7: (48) drawShape(code=0x48, x=255, y=30); // offset=0xF660 (bank1.mat)
+1FC7: (48) drawShape(code=0x48, x=65498, y=30, zoom=64, polygons=polygons1); // offset=0xF660 (bank1.mat)
 1FCD: (0A) jmpIf(VAR(0x02) > 90, @1FD9)
-1FD3: (48) drawShape(code=0x48, x=255, y=31); // offset=0xFCDC (bank1.mat)
+1FD3: (48) drawShape(code=0x48, x=65534, y=31, zoom=64, polygons=polygons1); // offset=0xFCDC (bank1.mat)
 1FD9: loc_1FD9:
 1FD9: (06) yieldTask // PAUSE SCRIPT TASK
 1FDA: (07) jmp(@1FC7)
@@ -2813,57 +2813,57 @@
 1FDE: // START OF SCRIPT TASK
 1FDE: loc_1FDE:
 1FDE: (0A) jmpIf(VAR(0x01) < 200, @1FE8)
-1FE4: (B3) drawShape(code=0xB3, x=231, y=111); // offset=0x669E (bank1.mat)
+1FE4: (B3) drawShape(code=0xB3, x=231, y=111, zoom=0, polygons=polygons1); // offset=0x669E (bank1.mat)
 1FE8: loc_1FE8:
 1FE8: (0A) jmpIf(VAR(0x01) > 100, @1FFC)
-1FEE: (C2) drawShape(code=0xC2, x=64, y=160); // offset=0x846E (bank1.mat)
-1FF2: (B3) drawShape(code=0xB3, x=66, y=105); // offset=0x669E (bank1.mat)
-1FF6: (48) drawShape(code=0x48, x=255, y=83); // offset=0xF660 (bank1.mat)
+1FEE: (C2) drawShape(code=0xC2, x=64, y=160, zoom=0, polygons=polygons1); // offset=0x846E (bank1.mat)
+1FF2: (B3) drawShape(code=0xB3, x=66, y=105, zoom=0, polygons=polygons1); // offset=0x669E (bank1.mat)
+1FF6: (48) drawShape(code=0x48, x=65513, y=83, zoom=64, polygons=polygons1); // offset=0xF660 (bank1.mat)
 1FFC: loc_1FFC:
 1FFC: (06) yieldTask // PAUSE SCRIPT TASK
 1FFD: (07) jmp(@1FDE)
-2000: (FE) drawShape(code=0xFE, x=226, y=140); // offset=0xFCF0 (bank1.mat)
+2000: (FE) drawShape(code=0xFE, x=226, y=140, zoom=0, polygons=polygons1); // offset=0xFCF0 (bank1.mat)
 2004: (11) removeTask // STOP SCRIPT TASK
 
 2005: // START OF SCRIPT TASK
 2005: loc_2005:
 2005: (06) yieldTask // PAUSE SCRIPT TASK
-2006: (B3) drawShape(code=0xB3, x=56, y=60); // offset=0x669E (bank1.mat)
+2006: (B3) drawShape(code=0xB3, x=56, y=60, zoom=0, polygons=polygons1); // offset=0x669E (bank1.mat)
 200A: (07) jmp(@2005)
 
 200D: // START OF SCRIPT TASK
 200D: loc_200D:
 200D: (0A) jmpIf(VAR(0x01) < 20, @201D)
 2013: (0A) jmpIf(VAR(0x01) > 147, @201D)
-2019: (FE) drawShape(code=0xFE, x=61, y=100); // offset=0xFCDC (bank1.mat)
+2019: (FE) drawShape(code=0xFE, x=61, y=100, zoom=0, polygons=polygons1); // offset=0xFCDC (bank1.mat)
 201D: loc_201D:
 201D: (0A) jmpIf(VAR(0x01) < 230, @202F)
 2023: (0A) jmpIf(VAR(0x01) > 312, @202F)
-202A: (78) drawShape(code=0x78, x=14, y=100); // offset=0xFCDC (bank1.mat)
+202A: (78) drawShape(code=0x78, x=270, y=100, zoom=64, polygons=polygons1); // offset=0xFCDC (bank1.mat)
 202F: loc_202F:
 202F: (0A) jmpIf(VAR(0x01) < 42, @203F)
 2035: (0A) jmpIf(VAR(0x01) > 162, @203F)
-203B: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFC60 (bank1.mat)
+203B: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFC60 (bank1.mat)
 203F: loc_203F:
 203F: (0A) jmpIf(VAR(0x01) < 78, @204F)
 2045: (0A) jmpIf(VAR(0x01) > 165, @204F)
-204B: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFC98 (bank1.mat)
+204B: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFC98 (bank1.mat)
 204F: loc_204F:
 204F: (0A) jmpIf(VAR(0x01) < 94, @205F)
 2055: (0A) jmpIf(VAR(0x01) > 178, @205F)
-205B: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFC7C (bank1.mat)
+205B: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFC7C (bank1.mat)
 205F: loc_205F:
 205F: (0A) jmpIf(VAR(0x01) < 143, @206F)
 2065: (0A) jmpIf(VAR(0x01) > 240, @206F)
-206B: (FE) drawShape(code=0xFE, x=251, y=101); // offset=0xFC60 (bank1.mat)
+206B: (FE) drawShape(code=0xFE, x=251, y=101, zoom=0, polygons=polygons1); // offset=0xFC60 (bank1.mat)
 206F: loc_206F:
 206F: (0A) jmpIf(VAR(0x01) < 172, @2080)
 2075: (0A) jmpIf(VAR(0x01) > 276, @2080)
-207C: (FE) drawShape(code=0xFE, x=251, y=101); // offset=0xFC98 (bank1.mat)
+207C: (FE) drawShape(code=0xFE, x=251, y=101, zoom=0, polygons=polygons1); // offset=0xFC98 (bank1.mat)
 2080: loc_2080:
 2080: (0A) jmpIf(VAR(0x01) < 192, @2091)
 2086: (0A) jmpIf(VAR(0x01) > 290, @2091)
-208D: (FE) drawShape(code=0xFE, x=251, y=101); // offset=0xFC7C (bank1.mat)
+208D: (FE) drawShape(code=0xFE, x=251, y=101, zoom=0, polygons=polygons1); // offset=0xFC7C (bank1.mat)
 2091: loc_2091:
 2091: (06) yieldTask // PAUSE SCRIPT TASK
 2092: (07) jmp(@200D)
@@ -2883,16 +2883,16 @@
 20B4: (07) jmp(@2096)
 
 20B7: // START OF SCRIPT TASK
-20B7: (CF) drawShape(code=0xCF, x=160, y=100); // offset=0x9FE8 (bank1.mat)
+20B7: (CF) drawShape(code=0xCF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x9FE8 (bank1.mat)
 20BB: (18) playSound(res=82, freq=34, vol=64, channel=2)
 20C1: (0B) setPalette(num=2)
 20C4: (06) yieldTask // PAUSE SCRIPT TASK
 20C5: (0B) setPalette(num=1)
-20C8: (D0) drawShape(code=0xD0, x=160, y=100); // offset=0xA00C (bank1.mat)
-20CC: (D0) drawShape(code=0xD0, x=72, y=56); // offset=0xA030 (bank1.mat)
+20C8: (D0) drawShape(code=0xD0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA00C (bank1.mat)
+20CC: (D0) drawShape(code=0xD0, x=72, y=56, zoom=0, polygons=polygons1); // offset=0xA030 (bank1.mat)
 20D0: (06) yieldTask // PAUSE SCRIPT TASK
 20D1: (0D) selectPage(page=0)
-20D3: (D0) drawShape(code=0xD0, x=72, y=56); // offset=0xA05C (bank1.mat)
+20D3: (D0) drawShape(code=0xD0, x=72, y=56, zoom=0, polygons=polygons1); // offset=0xA05C (bank1.mat)
 20D7: (0D) selectPage(page=255)
 20D9: (11) removeTask // STOP SCRIPT TASK
 
@@ -2905,18 +2905,18 @@
 20EE: (04) call(@30C6)
 20F1: (02) VAR(0xE9) += VAR(0x3D)
 20F4: (0B) setPalette(num=2)
-20F7: (54) drawShape(code=0x54, x=232, y=233); // offset=0xA692 (bank1.mat)
+20F7: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xA692 (bank1.mat)
 20FC: (06) yieldTask // PAUSE SCRIPT TASK
 20FD: (0B) setPalette(num=1)
-2100: (54) drawShape(code=0x54, x=232, y=233); // offset=0xA0CC (bank1.mat)
+2100: (54) drawShape(code=0x54, x=VAR(0xE8), y=VAR(0xE9), zoom=64, polygons=polygons1); // offset=0xA0CC (bank1.mat)
 2105: (06) yieldTask // PAUSE SCRIPT TASK
 2106: (03) VAR(0xE8) -= 95
 210A: (03) VAR(0xE9) -= 24
 210E: (04) call(@30C6)
 2111: (03) VAR(0x3C) += 32
-2115: (55) drawShape(code=0x55, x=232, y=233); // offset=0xA030 (bank1.mat)
+2115: (55) drawShape(code=0x55, x=VAR(0xE8), y=VAR(0xE9), zoom=VAR(0x3C), polygons=polygons1); // offset=0xA030 (bank1.mat)
 211B: (0D) selectPage(page=0)
-211D: (55) drawShape(code=0x55, x=232, y=233); // offset=0xA05C (bank1.mat)
+211D: (55) drawShape(code=0x55, x=VAR(0xE8), y=VAR(0xE9), zoom=VAR(0x3C), polygons=polygons1); // offset=0xA05C (bank1.mat)
 2123: (0D) selectPage(page=255)
 2125: (11) removeTask // STOP SCRIPT TASK
 
@@ -2929,18 +2929,18 @@
 213A: (04) call(@30C6)
 213D: (02) VAR(0xEB) += VAR(0x3D)
 2140: (0B) setPalette(num=2)
-2143: (54) drawShape(code=0x54, x=234, y=235); // offset=0xA128 (bank1.mat)
+2143: (54) drawShape(code=0x54, x=VAR(0xEA), y=VAR(0xEB), zoom=64, polygons=polygons1); // offset=0xA128 (bank1.mat)
 2148: (06) yieldTask // PAUSE SCRIPT TASK
 2149: (0B) setPalette(num=1)
-214C: (54) drawShape(code=0x54, x=234, y=235); // offset=0xA154 (bank1.mat)
+214C: (54) drawShape(code=0x54, x=VAR(0xEA), y=VAR(0xEB), zoom=64, polygons=polygons1); // offset=0xA154 (bank1.mat)
 2151: (06) yieldTask // PAUSE SCRIPT TASK
 2152: (03) VAR(0xEA) += 20
 2156: (03) VAR(0xEB) -= 24
 215A: (04) call(@30C6)
 215D: (03) VAR(0x3C) += 32
-2161: (55) drawShape(code=0x55, x=234, y=235); // offset=0xA030 (bank1.mat)
+2161: (55) drawShape(code=0x55, x=VAR(0xEA), y=VAR(0xEB), zoom=VAR(0x3C), polygons=polygons1); // offset=0xA030 (bank1.mat)
 2167: (0D) selectPage(page=0)
-2169: (55) drawShape(code=0x55, x=234, y=235); // offset=0xA05C (bank1.mat)
+2169: (55) drawShape(code=0x55, x=VAR(0xEA), y=VAR(0xEB), zoom=VAR(0x3C), polygons=polygons1); // offset=0xA05C (bank1.mat)
 216F: (0D) selectPage(page=255)
 2171: (11) removeTask // STOP SCRIPT TASK
 
@@ -2982,125 +2982,125 @@
 21D9: // START OF SCRIPT TASK
 21D9: (00) VAR(0xEF) = 160
 21DD: loc_21DD:
-21DD: (58) drawShape(code=0x58, x=239, y=120); // offset=0x838A (bank1.mat)
+21DD: (58) drawShape(code=0x58, x=VAR(0xEF), y=120, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 21E2: (03) VAR(0xEF) -= 20
 21E6: (06) yieldTask // PAUSE SCRIPT TASK
-21E7: (58) drawShape(code=0x58, x=239, y=114); // offset=0x838A (bank1.mat)
+21E7: (58) drawShape(code=0x58, x=VAR(0xEF), y=114, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 21EC: (18) playSound(res=96, freq=20, vol=32, channel=0)
 21F2: (03) VAR(0xEF) -= 20
 21F6: (06) yieldTask // PAUSE SCRIPT TASK
-21F7: (58) drawShape(code=0x58, x=239, y=110); // offset=0x838A (bank1.mat)
+21F7: (58) drawShape(code=0x58, x=VAR(0xEF), y=110, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 21FC: (03) VAR(0xEF) -= 20
 2200: (06) yieldTask // PAUSE SCRIPT TASK
 2201: (18) playSound(res=141, freq=34, vol=10, channel=2)
-2207: (58) drawShape(code=0x58, x=239, y=108); // offset=0x838A (bank1.mat)
+2207: (58) drawShape(code=0x58, x=VAR(0xEF), y=108, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 220C: (03) VAR(0xEF) -= 20
 2210: (06) yieldTask // PAUSE SCRIPT TASK
-2211: (58) drawShape(code=0x58, x=239, y=110); // offset=0x838A (bank1.mat)
+2211: (58) drawShape(code=0x58, x=VAR(0xEF), y=110, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 2216: (03) VAR(0xEF) -= 20
 221A: (06) yieldTask // PAUSE SCRIPT TASK
 221B: (18) playSound(res=96, freq=22, vol=20, channel=0)
-2221: (58) drawShape(code=0x58, x=239, y=114); // offset=0x838A (bank1.mat)
+2221: (58) drawShape(code=0x58, x=VAR(0xEF), y=114, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 2226: (03) VAR(0xEF) -= 20
 222A: (06) yieldTask // PAUSE SCRIPT TASK
-222B: (58) drawShape(code=0x58, x=239, y=116); // offset=0x838A (bank1.mat)
+222B: (58) drawShape(code=0x58, x=VAR(0xEF), y=116, zoom=64, polygons=polygons1); // offset=0x838A (bank1.mat)
 2230: (03) VAR(0xEF) -= 20
 2234: (06) yieldTask // PAUSE SCRIPT TASK
 2235: (07) jmp(@21DD)
 
 2238: // START OF SCRIPT TASK
-2238: (54) drawShape(code=0x54, x=233, y=234); // offset=0x836E (bank1.mat)
+2238: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x836E (bank1.mat)
 223D: (18) playSound(res=141, freq=20, vol=64, channel=0)
 2243: (06) yieldTask // PAUSE SCRIPT TASK
-2244: (54) drawShape(code=0x54, x=233, y=234); // offset=0x7F22 (bank1.mat)
+2244: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x7F22 (bank1.mat)
 2249: (06) yieldTask // PAUSE SCRIPT TASK
-224A: (54) drawShape(code=0x54, x=233, y=234); // offset=0x7FE2 (bank1.mat)
+224A: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x7FE2 (bank1.mat)
 224F: (06) yieldTask // PAUSE SCRIPT TASK
-2250: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8076 (bank1.mat)
+2250: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8076 (bank1.mat)
 2255: (18) playSound(res=116, freq=20, vol=64, channel=1)
 225B: (06) yieldTask // PAUSE SCRIPT TASK
-225C: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8106 (bank1.mat)
+225C: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8106 (bank1.mat)
 2261: (06) yieldTask // PAUSE SCRIPT TASK
-2262: (54) drawShape(code=0x54, x=233, y=234); // offset=0x819E (bank1.mat)
+2262: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x819E (bank1.mat)
 2267: (06) yieldTask // PAUSE SCRIPT TASK
-2268: (54) drawShape(code=0x54, x=233, y=234); // offset=0x81BE (bank1.mat)
+2268: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x81BE (bank1.mat)
 226D: (06) yieldTask // PAUSE SCRIPT TASK
-226E: (54) drawShape(code=0x54, x=233, y=234); // offset=0x81DE (bank1.mat)
+226E: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x81DE (bank1.mat)
 2273: (11) removeTask // STOP SCRIPT TASK
 
 2274: // START OF SCRIPT TASK
-2274: (54) drawShape(code=0x54, x=235, y=236); // offset=0x7F22 (bank1.mat)
+2274: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x7F22 (bank1.mat)
 2279: (18) playSound(res=141, freq=20, vol=64, channel=3)
 227F: (06) yieldTask // PAUSE SCRIPT TASK
-2280: (54) drawShape(code=0x54, x=235, y=236); // offset=0x7FE2 (bank1.mat)
+2280: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x7FE2 (bank1.mat)
 2285: (06) yieldTask // PAUSE SCRIPT TASK
-2286: (54) drawShape(code=0x54, x=235, y=236); // offset=0x8076 (bank1.mat)
+2286: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x8076 (bank1.mat)
 228B: (06) yieldTask // PAUSE SCRIPT TASK
-228C: (54) drawShape(code=0x54, x=235, y=236); // offset=0x8106 (bank1.mat)
+228C: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x8106 (bank1.mat)
 2291: (06) yieldTask // PAUSE SCRIPT TASK
-2292: (54) drawShape(code=0x54, x=235, y=236); // offset=0x819E (bank1.mat)
+2292: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x819E (bank1.mat)
 2297: (06) yieldTask // PAUSE SCRIPT TASK
-2298: (54) drawShape(code=0x54, x=235, y=236); // offset=0x81BE (bank1.mat)
+2298: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x81BE (bank1.mat)
 229D: (06) yieldTask // PAUSE SCRIPT TASK
-229E: (54) drawShape(code=0x54, x=235, y=236); // offset=0x81DE (bank1.mat)
+229E: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x81DE (bank1.mat)
 22A3: (11) removeTask // STOP SCRIPT TASK
 
 22A4: // START OF SCRIPT TASK
-22A4: (BF) drawShape(code=0xBF, x=2, y=103); // offset=0x7F22 (bank1.mat)
+22A4: (BF) drawShape(code=0xBF, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x7F22 (bank1.mat)
 22A8: (06) yieldTask // PAUSE SCRIPT TASK
-22A9: (BF) drawShape(code=0xBF, x=2, y=103); // offset=0x7FE2 (bank1.mat)
+22A9: (BF) drawShape(code=0xBF, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x7FE2 (bank1.mat)
 22AD: (06) yieldTask // PAUSE SCRIPT TASK
-22AE: (C0) drawShape(code=0xC0, x=2, y=103); // offset=0x8076 (bank1.mat)
+22AE: (C0) drawShape(code=0xC0, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x8076 (bank1.mat)
 22B2: (06) yieldTask // PAUSE SCRIPT TASK
-22B3: (C0) drawShape(code=0xC0, x=2, y=103); // offset=0x8106 (bank1.mat)
+22B3: (C0) drawShape(code=0xC0, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x8106 (bank1.mat)
 22B7: (06) yieldTask // PAUSE SCRIPT TASK
-22B8: (C0) drawShape(code=0xC0, x=2, y=103); // offset=0x819E (bank1.mat)
+22B8: (C0) drawShape(code=0xC0, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x819E (bank1.mat)
 22BC: (06) yieldTask // PAUSE SCRIPT TASK
-22BD: (C0) drawShape(code=0xC0, x=2, y=103); // offset=0x81BE (bank1.mat)
+22BD: (C0) drawShape(code=0xC0, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x81BE (bank1.mat)
 22C1: (06) yieldTask // PAUSE SCRIPT TASK
-22C2: (C0) drawShape(code=0xC0, x=2, y=103); // offset=0x81DE (bank1.mat)
+22C2: (C0) drawShape(code=0xC0, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x81DE (bank1.mat)
 22C6: (11) removeTask // STOP SCRIPT TASK
 
 22C7: // START OF SCRIPT TASK
-22C7: (BF) drawShape(code=0xBF, x=179, y=100); // offset=0x7E2E (bank1.mat)
+22C7: (BF) drawShape(code=0xBF, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x7E2E (bank1.mat)
 22CB: (06) yieldTask // PAUSE SCRIPT TASK
-22CC: (BF) drawShape(code=0xBF, x=179, y=100); // offset=0x7E2E (bank1.mat)
+22CC: (BF) drawShape(code=0xBF, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x7E2E (bank1.mat)
 22D0: (06) yieldTask // PAUSE SCRIPT TASK
-22D1: (BF) drawShape(code=0xBF, x=179, y=100); // offset=0x7F22 (bank1.mat)
+22D1: (BF) drawShape(code=0xBF, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x7F22 (bank1.mat)
 22D5: (06) yieldTask // PAUSE SCRIPT TASK
-22D6: (BF) drawShape(code=0xBF, x=179, y=100); // offset=0x7FE2 (bank1.mat)
+22D6: (BF) drawShape(code=0xBF, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x7FE2 (bank1.mat)
 22DA: (06) yieldTask // PAUSE SCRIPT TASK
-22DB: (C0) drawShape(code=0xC0, x=179, y=100); // offset=0x8076 (bank1.mat)
+22DB: (C0) drawShape(code=0xC0, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x8076 (bank1.mat)
 22DF: (06) yieldTask // PAUSE SCRIPT TASK
-22E0: (C0) drawShape(code=0xC0, x=179, y=100); // offset=0x8106 (bank1.mat)
+22E0: (C0) drawShape(code=0xC0, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x8106 (bank1.mat)
 22E4: (06) yieldTask // PAUSE SCRIPT TASK
-22E5: (C0) drawShape(code=0xC0, x=179, y=100); // offset=0x819E (bank1.mat)
+22E5: (C0) drawShape(code=0xC0, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x819E (bank1.mat)
 22E9: (06) yieldTask // PAUSE SCRIPT TASK
-22EA: (C0) drawShape(code=0xC0, x=179, y=100); // offset=0x81BE (bank1.mat)
+22EA: (C0) drawShape(code=0xC0, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x81BE (bank1.mat)
 22EE: (06) yieldTask // PAUSE SCRIPT TASK
-22EF: (C0) drawShape(code=0xC0, x=179, y=100); // offset=0x81DE (bank1.mat)
+22EF: (C0) drawShape(code=0xC0, x=179, y=100, zoom=0, polygons=polygons1); // offset=0x81DE (bank1.mat)
 22F3: (11) removeTask // STOP SCRIPT TASK
 
 22F4: // START OF SCRIPT TASK
 22F4: loc_22F4:
-22F4: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6D50 (bank1.mat)
+22F4: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6D50 (bank1.mat)
 22F9: (18) playSound(res=108, freq=20, vol=24, channel=1)
 22FF: (06) yieldTask // PAUSE SCRIPT TASK
-2300: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6DA8 (bank1.mat)
+2300: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6DA8 (bank1.mat)
 2305: (06) yieldTask // PAUSE SCRIPT TASK
-2306: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6DE4 (bank1.mat)
+2306: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6DE4 (bank1.mat)
 230B: (06) yieldTask // PAUSE SCRIPT TASK
-230C: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6E08 (bank1.mat)
+230C: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6E08 (bank1.mat)
 2311: (06) yieldTask // PAUSE SCRIPT TASK
-2312: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6E38 (bank1.mat)
+2312: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6E38 (bank1.mat)
 2317: (06) yieldTask // PAUSE SCRIPT TASK
-2318: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6E5C (bank1.mat)
+2318: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6E5C (bank1.mat)
 231D: (06) yieldTask // PAUSE SCRIPT TASK
-231E: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6E78 (bank1.mat)
+231E: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6E78 (bank1.mat)
 2323: (06) yieldTask // PAUSE SCRIPT TASK
-2324: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6E90 (bank1.mat)
+2324: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6E90 (bank1.mat)
 2329: (06) yieldTask // PAUSE SCRIPT TASK
-232A: (54) drawShape(code=0x54, x=230, y=231); // offset=0x6E90 (bank1.mat)
+232A: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x6E90 (bank1.mat)
 232F: (06) yieldTask // PAUSE SCRIPT TASK
 2330: (07) jmp(@22F4)
 2333: (11) removeTask // STOP SCRIPT TASK
@@ -3117,133 +3117,133 @@
 
 234D: // START OF SCRIPT TASK
 234D: loc_234D:
-234D: (B7) drawShape(code=0xB7, x=239, y=102); // offset=0x6EB8 (bank1.mat)
+234D: (B7) drawShape(code=0xB7, x=239, y=102, zoom=0, polygons=polygons1); // offset=0x6EB8 (bank1.mat)
 2351: (00) VAR(0xEB) = 200
 2355: (00) VAR(0xEC) = 97
 2359: (00) VAR(0xE9) = 239
 235D: (00) VAR(0xEA) = 102
-2361: (BF) drawShape(code=0xBF, x=2, y=103); // offset=0x7E2E (bank1.mat)
-2365: (B7) drawShape(code=0xB7, x=200, y=97); // offset=0x6EB8 (bank1.mat)
-2369: (BF) drawShape(code=0xBF, x=171, y=100); // offset=0x7E2E (bank1.mat)
+2361: (BF) drawShape(code=0xBF, x=2, y=103, zoom=0, polygons=polygons1); // offset=0x7E2E (bank1.mat)
+2365: (B7) drawShape(code=0xB7, x=200, y=97, zoom=0, polygons=polygons1); // offset=0x6EB8 (bank1.mat)
+2369: (BF) drawShape(code=0xBF, x=171, y=100, zoom=0, polygons=polygons1); // offset=0x7E2E (bank1.mat)
 236D: (06) yieldTask // PAUSE SCRIPT TASK
 236E: (07) jmp(@234D)
 2371: (11) removeTask // STOP SCRIPT TASK
 2372: loc_2372:
-2372: (54) drawShape(code=0x54, x=233, y=234); // offset=0x81FA (bank1.mat)
+2372: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x81FA (bank1.mat)
 2377: (06) yieldTask // PAUSE SCRIPT TASK
 2378: (07) jmp(@2372)
 
 237B: // START OF SCRIPT TASK
 237B: loc_237B:
-237B: (54) drawShape(code=0x54, x=235, y=236); // offset=0x823E (bank1.mat)
+237B: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x823E (bank1.mat)
 2380: (06) yieldTask // PAUSE SCRIPT TASK
 2381: (07) jmp(@237B)
 
 2384: // START OF SCRIPT TASK
-2384: (54) drawShape(code=0x54, x=235, y=236); // offset=0x8216 (bank1.mat)
+2384: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x8216 (bank1.mat)
 2389: (06) yieldTask // PAUSE SCRIPT TASK
 238A: loc_238A:
-238A: (54) drawShape(code=0x54, x=235, y=236); // offset=0x81FA (bank1.mat)
+238A: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x81FA (bank1.mat)
 238F: (06) yieldTask // PAUSE SCRIPT TASK
 2390: (07) jmp(@238A)
 
 2393: // START OF SCRIPT TASK
-2393: (54) drawShape(code=0x54, x=233, y=234); // offset=0x81FA (bank1.mat)
+2393: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x81FA (bank1.mat)
 2398: (06) yieldTask // PAUSE SCRIPT TASK
-2399: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8266 (bank1.mat)
+2399: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8266 (bank1.mat)
 239E: (06) yieldTask // PAUSE SCRIPT TASK
 239F: (18) playSound(res=112, freq=30, vol=10, channel=1)
-23A5: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8292 (bank1.mat)
+23A5: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8292 (bank1.mat)
 23AA: (06) yieldTask // PAUSE SCRIPT TASK
-23AB: (54) drawShape(code=0x54, x=233, y=234); // offset=0x82BE (bank1.mat)
+23AB: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x82BE (bank1.mat)
 23B0: (06) yieldTask // PAUSE SCRIPT TASK
 23B1: loc_23B1:
-23B1: (54) drawShape(code=0x54, x=233, y=234); // offset=0x823E (bank1.mat)
+23B1: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x823E (bank1.mat)
 23B6: (06) yieldTask // PAUSE SCRIPT TASK
 23B7: (07) jmp(@23B1)
 
 23BA: // START OF SCRIPT TASK
-23BA: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8216 (bank1.mat)
+23BA: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8216 (bank1.mat)
 23BF: (06) yieldTask // PAUSE SCRIPT TASK
 23C0: loc_23C0:
-23C0: (54) drawShape(code=0x54, x=233, y=234); // offset=0x81FA (bank1.mat)
+23C0: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x81FA (bank1.mat)
 23C5: (06) yieldTask // PAUSE SCRIPT TASK
 23C6: (07) jmp(@23C0)
 
 23C9: // START OF SCRIPT TASK
-23C9: (54) drawShape(code=0x54, x=235, y=236); // offset=0x81FA (bank1.mat)
+23C9: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x81FA (bank1.mat)
 23CE: (06) yieldTask // PAUSE SCRIPT TASK
-23CF: (54) drawShape(code=0x54, x=235, y=236); // offset=0x8266 (bank1.mat)
+23CF: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x8266 (bank1.mat)
 23D4: (06) yieldTask // PAUSE SCRIPT TASK
-23D5: (54) drawShape(code=0x54, x=235, y=236); // offset=0x8292 (bank1.mat)
+23D5: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x8292 (bank1.mat)
 23DA: (06) yieldTask // PAUSE SCRIPT TASK
-23DB: (54) drawShape(code=0x54, x=235, y=236); // offset=0x82BE (bank1.mat)
+23DB: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x82BE (bank1.mat)
 23E0: (06) yieldTask // PAUSE SCRIPT TASK
 23E1: loc_23E1:
-23E1: (54) drawShape(code=0x54, x=235, y=236); // offset=0x823E (bank1.mat)
+23E1: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x823E (bank1.mat)
 23E6: (06) yieldTask // PAUSE SCRIPT TASK
 23E7: (07) jmp(@23E1)
 
 23EA: // START OF SCRIPT TASK
 23EA: loc_23EA:
-23EA: (54) drawShape(code=0x54, x=235, y=236); // offset=0x82EA (bank1.mat)
+23EA: (54) drawShape(code=0x54, x=VAR(0xEB), y=VAR(0xEC), zoom=64, polygons=polygons1); // offset=0x82EA (bank1.mat)
 23EF: (06) yieldTask // PAUSE SCRIPT TASK
 23F0: (07) jmp(@23EA)
 
 23F3: // START OF SCRIPT TASK
-23F3: (54) drawShape(code=0x54, x=233, y=234); // offset=0x833E (bank1.mat)
+23F3: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x833E (bank1.mat)
 23F8: (06) yieldTask // PAUSE SCRIPT TASK
 23F9: loc_23F9:
-23F9: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8356 (bank1.mat)
+23F9: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8356 (bank1.mat)
 23FE: (06) yieldTask // PAUSE SCRIPT TASK
 23FF: (07) jmp(@23F9)
 
 2402: // START OF SCRIPT TASK
-2402: (54) drawShape(code=0x54, x=233, y=234); // offset=0x830E (bank1.mat)
+2402: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x830E (bank1.mat)
 2407: (06) yieldTask // PAUSE SCRIPT TASK
-2408: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8326 (bank1.mat)
+2408: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8326 (bank1.mat)
 240D: (06) yieldTask // PAUSE SCRIPT TASK
 240E: (18) playSound(res=141, freq=30, vol=10, channel=2)
-2414: (54) drawShape(code=0x54, x=233, y=234); // offset=0x8356 (bank1.mat)
+2414: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x8356 (bank1.mat)
 2419: (06) yieldTask // PAUSE SCRIPT TASK
-241A: (54) drawShape(code=0x54, x=233, y=234); // offset=0x833E (bank1.mat)
+241A: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x833E (bank1.mat)
 241F: (06) yieldTask // PAUSE SCRIPT TASK
 2420: loc_2420:
-2420: (54) drawShape(code=0x54, x=233, y=234); // offset=0x82F2 (bank1.mat)
+2420: (54) drawShape(code=0x54, x=VAR(0xE9), y=VAR(0xEA), zoom=64, polygons=polygons1); // offset=0x82F2 (bank1.mat)
 2425: (06) yieldTask // PAUSE SCRIPT TASK
 2426: (07) jmp(@2420)
 
 2429: // START OF SCRIPT TASK
 2429: (00) VAR(0xE8) = 15
 242D: loc_242D:
-242D: (BE) drawShape(code=0xBE, x=137, y=100); // offset=0x7CE2 (bank1.mat)
+242D: (BE) drawShape(code=0xBE, x=137, y=100, zoom=0, polygons=polygons1); // offset=0x7CE2 (bank1.mat)
 2431: (06) yieldTask // PAUSE SCRIPT TASK
 2432: (09) jmpIfVar(VAR(0xE8), @242D)
-2436: (BE) drawShape(code=0xBE, x=137, y=100); // offset=0x7CFE (bank1.mat)
+2436: (BE) drawShape(code=0xBE, x=137, y=100, zoom=0, polygons=polygons1); // offset=0x7CFE (bank1.mat)
 243A: (06) yieldTask // PAUSE SCRIPT TASK
-243B: (BE) drawShape(code=0xBE, x=137, y=100); // offset=0x7D1A (bank1.mat)
+243B: (BE) drawShape(code=0xBE, x=137, y=100, zoom=0, polygons=polygons1); // offset=0x7D1A (bank1.mat)
 243F: (06) yieldTask // PAUSE SCRIPT TASK
 2440: (00) VAR(0xE8) = 20
-2444: (BE) drawShape(code=0xBE, x=137, y=100); // offset=0x7D5E (bank1.mat)
+2444: (BE) drawShape(code=0xBE, x=137, y=100, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 2448: (06) yieldTask // PAUSE SCRIPT TASK
-2449: (BE) drawShape(code=0xBE, x=137, y=102); // offset=0x7D5E (bank1.mat)
+2449: (BE) drawShape(code=0xBE, x=137, y=102, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 244D: (06) yieldTask // PAUSE SCRIPT TASK
-244E: (BE) drawShape(code=0xBE, x=137, y=106); // offset=0x7D5E (bank1.mat)
+244E: (BE) drawShape(code=0xBE, x=137, y=106, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 2452: (06) yieldTask // PAUSE SCRIPT TASK
-2453: (BE) drawShape(code=0xBE, x=137, y=108); // offset=0x7D5E (bank1.mat)
+2453: (BE) drawShape(code=0xBE, x=137, y=108, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 2457: (06) yieldTask // PAUSE SCRIPT TASK
-2458: (BE) drawShape(code=0xBE, x=137, y=112); // offset=0x7D5E (bank1.mat)
+2458: (BE) drawShape(code=0xBE, x=137, y=112, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 245C: (06) yieldTask // PAUSE SCRIPT TASK
-245D: (BE) drawShape(code=0xBE, x=137, y=116); // offset=0x7D5E (bank1.mat)
+245D: (BE) drawShape(code=0xBE, x=137, y=116, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 2461: (06) yieldTask // PAUSE SCRIPT TASK
-2462: (BE) drawShape(code=0xBE, x=137, y=120); // offset=0x7D5E (bank1.mat)
+2462: (BE) drawShape(code=0xBE, x=137, y=120, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
 2466: (11) removeTask // STOP SCRIPT TASK
 
 2467: // START OF SCRIPT TASK
 2467: loc_2467:
-2467: (BE) drawShape(code=0xBE, x=66, y=91); // offset=0x7D1A (bank1.mat)
-246B: (BE) drawShape(code=0xBE, x=95, y=97); // offset=0x7D5E (bank1.mat)
-246F: (C2) drawShape(code=0xC2, x=160, y=100); // offset=0x8466 (bank1.mat)
+2467: (BE) drawShape(code=0xBE, x=66, y=91, zoom=0, polygons=polygons1); // offset=0x7D1A (bank1.mat)
+246B: (BE) drawShape(code=0xBE, x=95, y=97, zoom=0, polygons=polygons1); // offset=0x7D5E (bank1.mat)
+246F: (C2) drawShape(code=0xC2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8466 (bank1.mat)
 2473: (06) yieldTask // PAUSE SCRIPT TASK
 2474: (07) jmp(@2467)
 2477: (11) removeTask // STOP SCRIPT TASK
@@ -3303,111 +3303,111 @@
 2509: (0A) jmpIf(VAR(0x01) < 40, @2500)
 250F: (15) VAR(0xB9) |= 64
 2513: (0D) selectPage(page=0)
-2515: (54) drawShape(code=0x54, x=104, y=105); // offset=0x781A (bank1.mat)
+2515: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x781A (bank1.mat)
 251A: (0D) selectPage(page=255)
 251C: (06) yieldTask // PAUSE SCRIPT TASK
-251D: (54) drawShape(code=0x54, x=104, y=105); // offset=0x7870 (bank1.mat)
+251D: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x7870 (bank1.mat)
 2522: (18) playSound(res=117, freq=15, vol=64, channel=0)
 2528: (18) playSound(res=107, freq=28, vol=64, channel=2)
 252E: (06) yieldTask // PAUSE SCRIPT TASK
-252F: (54) drawShape(code=0x54, x=104, y=105); // offset=0x78FC (bank1.mat)
+252F: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x78FC (bank1.mat)
 2534: (06) yieldTask // PAUSE SCRIPT TASK
 2535: (18) playSound(res=107, freq=20, vol=64, channel=2)
-253B: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8A66 (bank1.mat)
-2540: (54) drawShape(code=0x54, x=104, y=105); // offset=0x7A04 (bank1.mat)
+253B: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8A66 (bank1.mat)
+2540: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x7A04 (bank1.mat)
 2545: (0D) selectPage(page=0)
-2547: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8B78 (bank1.mat)
+2547: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8B78 (bank1.mat)
 254C: (0D) selectPage(page=255)
 254E: (06) yieldTask // PAUSE SCRIPT TASK
-254F: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8ADA (bank1.mat)
-2554: (54) drawShape(code=0x54, x=104, y=105); // offset=0x7A90 (bank1.mat)
+254F: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8ADA (bank1.mat)
+2554: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x7A90 (bank1.mat)
 2559: (0D) selectPage(page=0)
-255B: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8BA0 (bank1.mat)
+255B: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8BA0 (bank1.mat)
 2560: (0D) selectPage(page=255)
 2562: (18) playSound(res=107, freq=20, vol=32, channel=2)
 2568: (06) yieldTask // PAUSE SCRIPT TASK
-2569: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8B1C (bank1.mat)
-256E: (54) drawShape(code=0x54, x=104, y=105); // offset=0x7B0C (bank1.mat)
+2569: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8B1C (bank1.mat)
+256E: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x7B0C (bank1.mat)
 2573: (0D) selectPage(page=0)
-2575: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8BC0 (bank1.mat)
+2575: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8BC0 (bank1.mat)
 257A: (0D) selectPage(page=255)
 257C: (06) yieldTask // PAUSE SCRIPT TASK
-257D: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8B4A (bank1.mat)
-2582: (54) drawShape(code=0x54, x=104, y=105); // offset=0x7C36 (bank1.mat)
+257D: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8B4A (bank1.mat)
+2582: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x7C36 (bank1.mat)
 2587: (06) yieldTask // PAUSE SCRIPT TASK
-2588: (54) drawShape(code=0x54, x=104, y=105); // offset=0x8B4A (bank1.mat)
+2588: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0x8B4A (bank1.mat)
 258D: (06) yieldTask // PAUSE SCRIPT TASK
-258E: (54) drawShape(code=0x54, x=104, y=105); // offset=0xA188 (bank1.mat)
+258E: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xA188 (bank1.mat)
 2593: (06) yieldTask // PAUSE SCRIPT TASK
-2594: (54) drawShape(code=0x54, x=104, y=105); // offset=0xA1E4 (bank1.mat)
+2594: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xA1E4 (bank1.mat)
 2599: (06) yieldTask // PAUSE SCRIPT TASK
-259A: (54) drawShape(code=0x54, x=104, y=105); // offset=0xA208 (bank1.mat)
+259A: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xA208 (bank1.mat)
 259F: (08) installTask(1, @3F6C)
 25A3: (04) call(@340A)
 25A6: (11) removeTask // STOP SCRIPT TASK
 
 25A7: // START OF SCRIPT TASK
-25A7: (B8) drawShape(code=0xB8, x=160, y=100); // offset=0x7000 (bank1.mat)
+25A7: (B8) drawShape(code=0xB8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7000 (bank1.mat)
 25AB: (18) playSound(res=107, freq=10, vol=64, channel=1)
 25B1: (06) yieldTask // PAUSE SCRIPT TASK
-25B2: (B8) drawShape(code=0xB8, x=160, y=100); // offset=0x7064 (bank1.mat)
+25B2: (B8) drawShape(code=0xB8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7064 (bank1.mat)
 25B6: (18) playSound(res=107, freq=28, vol=64, channel=2)
 25BC: (06) yieldTask // PAUSE SCRIPT TASK
-25BD: (B8) drawShape(code=0xB8, x=160, y=100); // offset=0x7120 (bank1.mat)
+25BD: (B8) drawShape(code=0xB8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7120 (bank1.mat)
 25C1: (06) yieldTask // PAUSE SCRIPT TASK
-25C2: (B8) drawShape(code=0xB8, x=160, y=100); // offset=0x7198 (bank1.mat)
+25C2: (B8) drawShape(code=0xB8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7198 (bank1.mat)
 25C6: (18) playSound(res=107, freq=10, vol=64, channel=1)
 25CC: (06) yieldTask // PAUSE SCRIPT TASK
-25CD: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x7200 (bank1.mat)
-25D1: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x7338 (bank1.mat)
+25CD: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7200 (bank1.mat)
+25D1: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7338 (bank1.mat)
 25D5: (18) playSound(res=85, freq=16, vol=32, channel=3)
 25DB: (06) yieldTask // PAUSE SCRIPT TASK
-25DC: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x7248 (bank1.mat)
-25E0: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x7376 (bank1.mat)
+25DC: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7248 (bank1.mat)
+25E0: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7376 (bank1.mat)
 25E4: (18) playSound(res=107, freq=20, vol=64, channel=2)
 25EA: (06) yieldTask // PAUSE SCRIPT TASK
-25EB: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x7260 (bank1.mat)
-25EF: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x73BC (bank1.mat)
+25EB: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7260 (bank1.mat)
+25EF: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x73BC (bank1.mat)
 25F3: (06) yieldTask // PAUSE SCRIPT TASK
-25F4: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x727C (bank1.mat)
-25F8: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x73F6 (bank1.mat)
+25F4: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x727C (bank1.mat)
+25F8: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x73F6 (bank1.mat)
 25FC: (06) yieldTask // PAUSE SCRIPT TASK
 25FD: (18) playSound(res=108, freq=20, vol=24, channel=2)
-2603: (B9) drawShape(code=0xB9, x=160, y=100); // offset=0x728C (bank1.mat)
-2607: (BA) drawShape(code=0xBA, x=160, y=100); // offset=0x7440 (bank1.mat)
+2603: (B9) drawShape(code=0xB9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x728C (bank1.mat)
+2607: (BA) drawShape(code=0xBA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x7440 (bank1.mat)
 260B: (06) yieldTask // PAUSE SCRIPT TASK
-260C: (BA) drawShape(code=0xBA, x=144, y=127); // offset=0x7542 (bank1.mat)
-2610: (BA) drawShape(code=0xBA, x=160, y=100); // offset=0x747E (bank1.mat)
+260C: (BA) drawShape(code=0xBA, x=144, y=127, zoom=0, polygons=polygons1); // offset=0x7542 (bank1.mat)
+2610: (BA) drawShape(code=0xBA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x747E (bank1.mat)
 2614: (06) yieldTask // PAUSE SCRIPT TASK
 2615: (18) playSound(res=108, freq=24, vol=24, channel=2)
-261B: (BA) drawShape(code=0xBA, x=143, y=127); // offset=0x7542 (bank1.mat)
-261F: (BA) drawShape(code=0xBA, x=160, y=100); // offset=0x74AA (bank1.mat)
+261B: (BA) drawShape(code=0xBA, x=143, y=127, zoom=0, polygons=polygons1); // offset=0x7542 (bank1.mat)
+261F: (BA) drawShape(code=0xBA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x74AA (bank1.mat)
 2623: (06) yieldTask // PAUSE SCRIPT TASK
-2624: (BA) drawShape(code=0xBA, x=142, y=127); // offset=0x7542 (bank1.mat)
+2624: (BA) drawShape(code=0xBA, x=142, y=127, zoom=0, polygons=polygons1); // offset=0x7542 (bank1.mat)
 2628: (18) playSound(res=108, freq=18, vol=24, channel=1)
-262E: (BA) drawShape(code=0xBA, x=160, y=100); // offset=0x74C6 (bank1.mat)
+262E: (BA) drawShape(code=0xBA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x74C6 (bank1.mat)
 2632: (06) yieldTask // PAUSE SCRIPT TASK
-2633: (BA) drawShape(code=0xBA, x=142, y=127); // offset=0x7542 (bank1.mat)
+2633: (BA) drawShape(code=0xBA, x=142, y=127, zoom=0, polygons=polygons1); // offset=0x7542 (bank1.mat)
 2637: (18) playSound(res=108, freq=16, vol=24, channel=2)
-263D: (BA) drawShape(code=0xBA, x=160, y=100); // offset=0x74DA (bank1.mat)
+263D: (BA) drawShape(code=0xBA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x74DA (bank1.mat)
 2641: (00) VAR(0xF0) = 10
 2645: loc_2645:
 2645: (06) yieldTask // PAUSE SCRIPT TASK
-2646: (BA) drawShape(code=0xBA, x=141, y=127); // offset=0x7542 (bank1.mat)
+2646: (BA) drawShape(code=0xBA, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x7542 (bank1.mat)
 264A: (09) jmpIfVar(VAR(0xF0), @2645)
 264E: (06) yieldTask // PAUSE SCRIPT TASK
 264F: (18) playSound(res=87, freq=16, vol=24, channel=2)
-2655: (BA) drawShape(code=0xBA, x=141, y=127); // offset=0x75AA (bank1.mat)
+2655: (BA) drawShape(code=0xBA, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x75AA (bank1.mat)
 2659: (06) yieldTask // PAUSE SCRIPT TASK
-265A: (BA) drawShape(code=0xBA, x=141, y=127); // offset=0x75E2 (bank1.mat)
+265A: (BA) drawShape(code=0xBA, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x75E2 (bank1.mat)
 265E: (06) yieldTask // PAUSE SCRIPT TASK
-265F: (BB) drawShape(code=0xBB, x=141, y=127); // offset=0x761A (bank1.mat)
+265F: (BB) drawShape(code=0xBB, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x761A (bank1.mat)
 2663: (06) yieldTask // PAUSE SCRIPT TASK
-2664: (BB) drawShape(code=0xBB, x=141, y=127); // offset=0x7652 (bank1.mat)
+2664: (BB) drawShape(code=0xBB, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x7652 (bank1.mat)
 2668: (08) installTask(15, @268C)
 266C: (08) installTask(29, @2694)
 2670: (0D) selectPage(page=0)
-2672: (BB) drawShape(code=0xBB, x=141, y=127); // offset=0x766A (bank1.mat)
+2672: (BB) drawShape(code=0xBB, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x766A (bank1.mat)
 2676: (0D) selectPage(page=255)
 2678: (04) call(@B61A)
 267B: (00) VAR(0xFF) = 4
@@ -3418,13 +3418,13 @@
 
 268C: // START OF SCRIPT TASK
 268C: loc_268C:
-268C: (BB) drawShape(code=0xBB, x=141, y=127); // offset=0x76AE (bank1.mat)
+268C: (BB) drawShape(code=0xBB, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x76AE (bank1.mat)
 2690: (06) yieldTask // PAUSE SCRIPT TASK
 2691: (07) jmp(@268C)
 
 2694: // START OF SCRIPT TASK
 2694: loc_2694:
-2694: (BB) drawShape(code=0xBB, x=141, y=127); // offset=0x76D6 (bank1.mat)
+2694: (BB) drawShape(code=0xBB, x=141, y=127, zoom=0, polygons=polygons1); // offset=0x76D6 (bank1.mat)
 2698: (06) yieldTask // PAUSE SCRIPT TASK
 2699: (07) jmp(@2694)
 269C: (11) removeTask // STOP SCRIPT TASK
@@ -3500,56 +3500,56 @@
 2760: (00) VAR(0xEE) = 250
 2764: (00) VAR(0xEF) = 5
 2768: loc_2768:
-2768: (58) drawShape(code=0x58, x=238, y=98); // offset=0x5A96 (bank1.mat)
+2768: (58) drawShape(code=0x58, x=VAR(0xEE), y=98, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 276D: (03) VAR(0xEE) -= 10
 2771: (06) yieldTask // PAUSE SCRIPT TASK
 2772: (09) jmpIfVar(VAR(0xEF), @2768)
 2776: (00) VAR(0xEF) = 4
 277A: loc_277A:
-277A: (58) drawShape(code=0x58, x=238, y=99); // offset=0x5A96 (bank1.mat)
+277A: (58) drawShape(code=0x58, x=VAR(0xEE), y=99, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 277F: (03) VAR(0xEE) -= 8
 2783: (06) yieldTask // PAUSE SCRIPT TASK
 2784: (09) jmpIfVar(VAR(0xEF), @277A)
 2788: (00) VAR(0xEF) = 4
 278C: loc_278C:
-278C: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+278C: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 2791: (03) VAR(0xEE) -= 6
 2795: (06) yieldTask // PAUSE SCRIPT TASK
 2796: (09) jmpIfVar(VAR(0xEF), @278C)
 279A: (00) VAR(0xEF) = 4
 279E: loc_279E:
-279E: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+279E: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27A3: (03) VAR(0xEE) -= 4
 27A7: (06) yieldTask // PAUSE SCRIPT TASK
 27A8: (09) jmpIfVar(VAR(0xEF), @279E)
 27AC: (00) VAR(0xEF) = 4
 27B0: loc_27B0:
-27B0: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+27B0: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27B5: (03) VAR(0xEE) -= 3
 27B9: (06) yieldTask // PAUSE SCRIPT TASK
 27BA: (09) jmpIfVar(VAR(0xEF), @27B0)
 27BE: (00) VAR(0xEF) = 4
 27C2: loc_27C2:
-27C2: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+27C2: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27C7: (03) VAR(0xEE) -= 2
 27CB: (06) yieldTask // PAUSE SCRIPT TASK
 27CC: (09) jmpIfVar(VAR(0xEF), @27C2)
 27D0: (00) VAR(0xEF) = 4
 27D4: loc_27D4:
-27D4: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+27D4: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27D9: (03) VAR(0xEE) -= 1
 27DD: (06) yieldTask // PAUSE SCRIPT TASK
 27DE: (09) jmpIfVar(VAR(0xEF), @27D4)
 27E2: (00) VAR(0xEF) = 2
 27E6: loc_27E6:
-27E6: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+27E6: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27EB: (03) VAR(0xEE) -= 1
 27EF: (06) yieldTask // PAUSE SCRIPT TASK
-27F0: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+27F0: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27F5: (06) yieldTask // PAUSE SCRIPT TASK
 27F6: (09) jmpIfVar(VAR(0xEF), @27E6)
 27FA: loc_27FA:
-27FA: (58) drawShape(code=0x58, x=238, y=100); // offset=0x5A96 (bank1.mat)
+27FA: (58) drawShape(code=0x58, x=VAR(0xEE), y=100, zoom=64, polygons=polygons1); // offset=0x5A96 (bank1.mat)
 27FF: (06) yieldTask // PAUSE SCRIPT TASK
 2800: (07) jmp(@27FA)
 2803: (11) removeTask // STOP SCRIPT TASK
@@ -3728,23 +3728,23 @@
 2A3D: (11) removeTask // STOP SCRIPT TASK
 
 2A3E: // START OF SCRIPT TASK
-2A3E: (64) drawShape(code=0x64, x=160, y=231); // offset=0x577E (bank1.mat)
+2A3E: (64) drawShape(code=0x64, x=160, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x577E (bank1.mat)
 2A43: (06) yieldTask // PAUSE SCRIPT TASK
-2A44: (64) drawShape(code=0x64, x=160, y=231); // offset=0x57AC (bank1.mat)
+2A44: (64) drawShape(code=0x64, x=160, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x57AC (bank1.mat)
 2A49: (06) yieldTask // PAUSE SCRIPT TASK
-2A4A: (64) drawShape(code=0x64, x=160, y=231); // offset=0x57C0 (bank1.mat)
+2A4A: (64) drawShape(code=0x64, x=160, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x57C0 (bank1.mat)
 2A4F: (06) yieldTask // PAUSE SCRIPT TASK
-2A50: (64) drawShape(code=0x64, x=160, y=231); // offset=0x57E0 (bank1.mat)
+2A50: (64) drawShape(code=0x64, x=160, y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x57E0 (bank1.mat)
 2A55: (11) removeTask // STOP SCRIPT TASK
 
 2A56: // START OF SCRIPT TASK
-2A56: (64) drawShape(code=0x64, x=160, y=232); // offset=0x577E (bank1.mat)
+2A56: (64) drawShape(code=0x64, x=160, y=VAR(0xE8), zoom=64, polygons=polygons1); // offset=0x577E (bank1.mat)
 2A5B: (06) yieldTask // PAUSE SCRIPT TASK
-2A5C: (64) drawShape(code=0x64, x=160, y=232); // offset=0x57AC (bank1.mat)
+2A5C: (64) drawShape(code=0x64, x=160, y=VAR(0xE8), zoom=64, polygons=polygons1); // offset=0x57AC (bank1.mat)
 2A61: (06) yieldTask // PAUSE SCRIPT TASK
-2A62: (64) drawShape(code=0x64, x=160, y=232); // offset=0x57C0 (bank1.mat)
+2A62: (64) drawShape(code=0x64, x=160, y=VAR(0xE8), zoom=64, polygons=polygons1); // offset=0x57C0 (bank1.mat)
 2A67: (06) yieldTask // PAUSE SCRIPT TASK
-2A68: (64) drawShape(code=0x64, x=160, y=232); // offset=0x57E0 (bank1.mat)
+2A68: (64) drawShape(code=0x64, x=160, y=VAR(0xE8), zoom=64, polygons=polygons1); // offset=0x57E0 (bank1.mat)
 2A6D: (11) removeTask // STOP SCRIPT TASK
 2A6E: (00) VAR(0xE6) = 30
 2A72: loc_2A72:
@@ -3831,206 +3831,206 @@
 2B3A: (11) removeTask // STOP SCRIPT TASK
 
 2B3B: // START OF SCRIPT TASK
-2B3B: (48) drawShape(code=0x48, x=255, y=114); // offset=0x564E (bank1.mat)
-2B41: (48) drawShape(code=0x48, x=255, y=114); // offset=0x575A (bank1.mat)
+2B3B: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B41: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
 2B47: (06) yieldTask // PAUSE SCRIPT TASK
-2B48: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x564E (bank1.mat)
-2B4C: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x5736 (bank1.mat)
+2B48: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B4C: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
 2B50: (06) yieldTask // PAUSE SCRIPT TASK
-2B51: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x564E (bank1.mat)
-2B55: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x5712 (bank1.mat)
+2B51: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B55: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
 2B59: (06) yieldTask // PAUSE SCRIPT TASK
-2B5A: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x564E (bank1.mat)
-2B5E: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x56DA (bank1.mat)
+2B5A: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B5E: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
 2B62: (06) yieldTask // PAUSE SCRIPT TASK
-2B63: (AB) drawShape(code=0xAB, x=119, y=116); // offset=0x564E (bank1.mat)
-2B67: (AB) drawShape(code=0xAB, x=124, y=116); // offset=0x56DA (bank1.mat)
+2B63: (AB) drawShape(code=0xAB, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B67: (AB) drawShape(code=0xAB, x=124, y=116, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
 2B6B: (06) yieldTask // PAUSE SCRIPT TASK
-2B6C: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x564E (bank1.mat)
-2B70: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x5712 (bank1.mat)
+2B6C: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B70: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
 2B74: (06) yieldTask // PAUSE SCRIPT TASK
-2B75: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x564E (bank1.mat)
-2B79: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x5712 (bank1.mat)
+2B75: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B79: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
 2B7D: (06) yieldTask // PAUSE SCRIPT TASK
-2B7E: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x564E (bank1.mat)
-2B82: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x5736 (bank1.mat)
+2B7E: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B82: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
 2B86: (06) yieldTask // PAUSE SCRIPT TASK
-2B87: (78) drawShape(code=0x78, x=10, y=112); // offset=0x564E (bank1.mat)
-2B8C: (78) drawShape(code=0x78, x=10, y=112); // offset=0x575A (bank1.mat)
+2B87: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B8C: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
 2B91: (06) yieldTask // PAUSE SCRIPT TASK
-2B92: (78) drawShape(code=0x78, x=45, y=114); // offset=0x564E (bank1.mat)
-2B97: (78) drawShape(code=0x78, x=45, y=114); // offset=0x5736 (bank1.mat)
+2B92: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2B97: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x5736 (bank1.mat)
 2B9C: (06) yieldTask // PAUSE SCRIPT TASK
-2B9D: (78) drawShape(code=0x78, x=75, y=114); // offset=0x564E (bank1.mat)
-2BA2: (78) drawShape(code=0x78, x=75, y=114); // offset=0x5712 (bank1.mat)
+2B9D: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2BA2: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x5712 (bank1.mat)
 2BA7: (06) yieldTask // PAUSE SCRIPT TASK
 2BA8: (11) removeTask // STOP SCRIPT TASK
-2BA9: (48) drawShape(code=0x48, x=255, y=114); // offset=0x564E (bank1.mat)
+2BA9: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BAF: (06) yieldTask // PAUSE SCRIPT TASK
-2BB0: (6B) drawShape(code=0x6B, x=160, y=100); // offset=0x21A8 (bank2.mat)
-2BB5: (6B) drawShape(code=0x6B, x=180, y=100); // offset=0x21D6 (bank2.mat)
-2BBA: (6B) drawShape(code=0x6B, x=200, y=100); // offset=0x2200 (bank2.mat)
-2BBF: (6B) drawShape(code=0x6B, x=220, y=100); // offset=0x2212 (bank2.mat)
-2BC4: (6B) drawShape(code=0x6B, x=240, y=100); // offset=0x224C (bank2.mat)
-2BC9: (7B) drawShape(code=0x7B, x=4, y=100); // offset=0x2276 (bank2.mat)
-2BCE: (7B) drawShape(code=0x7B, x=24, y=100); // offset=0x6108 (bank2.mat)
+2BB0: (6B) drawShape(code=0x6B, x=160, y=100, polygons=polygons2); // offset=0x21A8 (bank2.mat)
+2BB5: (6B) drawShape(code=0x6B, x=180, y=100, polygons=polygons2); // offset=0x21D6 (bank2.mat)
+2BBA: (6B) drawShape(code=0x6B, x=200, y=100, polygons=polygons2); // offset=0x2200 (bank2.mat)
+2BBF: (6B) drawShape(code=0x6B, x=220, y=100, polygons=polygons2); // offset=0x2212 (bank2.mat)
+2BC4: (6B) drawShape(code=0x6B, x=240, y=100, polygons=polygons2); // offset=0x224C (bank2.mat)
+2BC9: (7B) drawShape(code=0x7B, x=260, y=100, polygons=polygons2); // offset=0x2276 (bank2.mat)
+2BCE: (7B) drawShape(code=0x7B, x=280, y=100, polygons=polygons2); // offset=0x6108 (bank2.mat)
 2BD3: (06) yieldTask // PAUSE SCRIPT TASK
-2BD4: (AB) drawShape(code=0xAB, x=121, y=118); // offset=0x564E (bank1.mat)
+2BD4: (AB) drawShape(code=0xAB, x=121, y=118, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BD8: (06) yieldTask // PAUSE SCRIPT TASK
-2BD9: (AB) drawShape(code=0xAB, x=154, y=120); // offset=0x564E (bank1.mat)
+2BD9: (AB) drawShape(code=0xAB, x=154, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BDD: (06) yieldTask // PAUSE SCRIPT TASK
-2BDE: (AB) drawShape(code=0xAB, x=186, y=116); // offset=0x564E (bank1.mat)
+2BDE: (AB) drawShape(code=0xAB, x=186, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BE2: (06) yieldTask // PAUSE SCRIPT TASK
-2BE3: (AB) drawShape(code=0xAB, x=219, y=112); // offset=0x564E (bank1.mat)
+2BE3: (AB) drawShape(code=0xAB, x=219, y=112, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BE7: (06) yieldTask // PAUSE SCRIPT TASK
-2BE8: (AB) drawShape(code=0xAB, x=251, y=114); // offset=0x564E (bank1.mat)
+2BE8: (AB) drawShape(code=0xAB, x=251, y=114, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BEC: (06) yieldTask // PAUSE SCRIPT TASK
-2BED: (78) drawShape(code=0x78, x=25, y=116); // offset=0x564E (bank1.mat)
+2BED: (78) drawShape(code=0x78, x=281, y=116, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BF2: (06) yieldTask // PAUSE SCRIPT TASK
-2BF3: (78) drawShape(code=0x78, x=54, y=117); // offset=0x564E (bank1.mat)
+2BF3: (78) drawShape(code=0x78, x=310, y=117, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BF8: (06) yieldTask // PAUSE SCRIPT TASK
-2BF9: (78) drawShape(code=0x78, x=73, y=118); // offset=0x564E (bank1.mat)
+2BF9: (78) drawShape(code=0x78, x=329, y=118, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
 2BFE: (06) yieldTask // PAUSE SCRIPT TASK
-2BFF: (78) drawShape(code=0x78, x=96, y=114); // offset=0x564E (bank1.mat)
+2BFF: (78) drawShape(code=0x78, x=352, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
 2C04: (11) removeTask // STOP SCRIPT TASK
 
 2C05: // START OF SCRIPT TASK
-2C05: (48) drawShape(code=0x48, x=255, y=114); // offset=0x564E (bank1.mat)
-2C0B: (48) drawShape(code=0x48, x=255, y=114); // offset=0x575A (bank1.mat)
-2C11: (48) drawShape(code=0x48, x=255, y=114); // offset=0x57FA (bank1.mat)
+2C05: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C0B: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
+2C11: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C17: (06) yieldTask // PAUSE SCRIPT TASK
-2C18: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x564E (bank1.mat)
-2C1C: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x5736 (bank1.mat)
-2C20: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x57FA (bank1.mat)
+2C18: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C1C: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2C20: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C24: (06) yieldTask // PAUSE SCRIPT TASK
-2C25: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x564E (bank1.mat)
-2C29: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x5712 (bank1.mat)
-2C2D: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x57FA (bank1.mat)
+2C25: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C29: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2C2D: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C31: (06) yieldTask // PAUSE SCRIPT TASK
-2C32: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x564E (bank1.mat)
-2C36: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x56DA (bank1.mat)
-2C3A: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x57FA (bank1.mat)
+2C32: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C36: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
+2C3A: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C3E: (06) yieldTask // PAUSE SCRIPT TASK
-2C3F: (AB) drawShape(code=0xAB, x=119, y=116); // offset=0x564E (bank1.mat)
-2C43: (AB) drawShape(code=0xAB, x=124, y=116); // offset=0x56DA (bank1.mat)
-2C47: (AB) drawShape(code=0xAB, x=119, y=116); // offset=0x57FA (bank1.mat)
+2C3F: (AB) drawShape(code=0xAB, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C43: (AB) drawShape(code=0xAB, x=124, y=116, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
+2C47: (AB) drawShape(code=0xAB, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C4B: (06) yieldTask // PAUSE SCRIPT TASK
-2C4C: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x564E (bank1.mat)
-2C50: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x5712 (bank1.mat)
-2C54: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x57FA (bank1.mat)
+2C4C: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C50: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2C54: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C58: (06) yieldTask // PAUSE SCRIPT TASK
-2C59: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x564E (bank1.mat)
-2C5D: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x5712 (bank1.mat)
-2C61: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x57FA (bank1.mat)
+2C59: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C5D: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2C61: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C65: (06) yieldTask // PAUSE SCRIPT TASK
-2C66: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x564E (bank1.mat)
-2C6A: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x5736 (bank1.mat)
-2C6E: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x57FA (bank1.mat)
+2C66: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C6A: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2C6E: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C72: (06) yieldTask // PAUSE SCRIPT TASK
-2C73: (78) drawShape(code=0x78, x=10, y=112); // offset=0x564E (bank1.mat)
-2C78: (78) drawShape(code=0x78, x=10, y=112); // offset=0x575A (bank1.mat)
-2C7D: (78) drawShape(code=0x78, x=10, y=112); // offset=0x57FA (bank1.mat)
+2C73: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C78: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
+2C7D: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C82: (06) yieldTask // PAUSE SCRIPT TASK
-2C83: (78) drawShape(code=0x78, x=45, y=114); // offset=0x564E (bank1.mat)
-2C88: (78) drawShape(code=0x78, x=45, y=114); // offset=0x5736 (bank1.mat)
-2C8D: (78) drawShape(code=0x78, x=45, y=114); // offset=0x57FA (bank1.mat)
+2C83: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C88: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2C8D: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2C92: (06) yieldTask // PAUSE SCRIPT TASK
-2C93: (78) drawShape(code=0x78, x=75, y=114); // offset=0x564E (bank1.mat)
-2C98: (78) drawShape(code=0x78, x=75, y=114); // offset=0x5712 (bank1.mat)
-2C9D: (78) drawShape(code=0x78, x=75, y=114); // offset=0x57FA (bank1.mat)
+2C93: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2C98: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2C9D: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x57FA (bank1.mat)
 2CA2: (06) yieldTask // PAUSE SCRIPT TASK
 2CA3: (11) removeTask // STOP SCRIPT TASK
 
 2CA4: // START OF SCRIPT TASK
-2CA4: (48) drawShape(code=0x48, x=255, y=114); // offset=0x564E (bank1.mat)
-2CAA: (48) drawShape(code=0x48, x=255, y=114); // offset=0x575A (bank1.mat)
-2CB0: (48) drawShape(code=0x48, x=255, y=114); // offset=0x5846 (bank1.mat)
+2CA4: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CAA: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
+2CB0: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2CB6: (06) yieldTask // PAUSE SCRIPT TASK
-2CB7: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x564E (bank1.mat)
-2CBB: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x5736 (bank1.mat)
-2CBF: (AC) drawShape(code=0xAC, x=7, y=116); // offset=0x5846 (bank1.mat)
+2CB7: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CBB: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2CBF: (AC) drawShape(code=0xAC, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2CC3: (06) yieldTask // PAUSE SCRIPT TASK
-2CC4: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x564E (bank1.mat)
-2CC8: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x5712 (bank1.mat)
-2CCC: (AC) drawShape(code=0xAC, x=43, y=120); // offset=0x5846 (bank1.mat)
+2CC4: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CC8: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2CCC: (AC) drawShape(code=0xAC, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2CD0: (06) yieldTask // PAUSE SCRIPT TASK
-2CD1: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x564E (bank1.mat)
-2CD5: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x56DA (bank1.mat)
-2CD9: (AC) drawShape(code=0xAC, x=75, y=121); // offset=0x5846 (bank1.mat)
+2CD1: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CD5: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
+2CD9: (AC) drawShape(code=0xAC, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2CDD: (06) yieldTask // PAUSE SCRIPT TASK
-2CDE: (AB) drawShape(code=0xAB, x=119, y=116); // offset=0x564E (bank1.mat)
-2CE2: (AB) drawShape(code=0xAB, x=124, y=116); // offset=0x56DA (bank1.mat)
-2CE6: (AC) drawShape(code=0xAC, x=119, y=116); // offset=0x5846 (bank1.mat)
+2CDE: (AB) drawShape(code=0xAB, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CE2: (AB) drawShape(code=0xAB, x=124, y=116, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
+2CE6: (AC) drawShape(code=0xAC, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2CEA: (06) yieldTask // PAUSE SCRIPT TASK
-2CEB: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x564E (bank1.mat)
-2CEF: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x5712 (bank1.mat)
-2CF3: (AC) drawShape(code=0xAC, x=153, y=118); // offset=0x5846 (bank1.mat)
+2CEB: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CEF: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2CF3: (AC) drawShape(code=0xAC, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2CF7: (06) yieldTask // PAUSE SCRIPT TASK
-2CF8: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x564E (bank1.mat)
-2CFC: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x5712 (bank1.mat)
-2D00: (AC) drawShape(code=0xAC, x=190, y=120); // offset=0x5846 (bank1.mat)
+2CF8: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2CFC: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2D00: (AC) drawShape(code=0xAC, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2D04: (06) yieldTask // PAUSE SCRIPT TASK
-2D05: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x564E (bank1.mat)
-2D09: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x5736 (bank1.mat)
-2D0D: (AC) drawShape(code=0xAC, x=223, y=117); // offset=0x5846 (bank1.mat)
+2D05: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D09: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2D0D: (AC) drawShape(code=0xAC, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2D11: (06) yieldTask // PAUSE SCRIPT TASK
-2D12: (78) drawShape(code=0x78, x=10, y=112); // offset=0x564E (bank1.mat)
-2D17: (78) drawShape(code=0x78, x=10, y=112); // offset=0x575A (bank1.mat)
-2D1C: (78) drawShape(code=0x78, x=10, y=112); // offset=0x5846 (bank1.mat)
+2D12: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D17: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
+2D1C: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2D21: (06) yieldTask // PAUSE SCRIPT TASK
-2D22: (78) drawShape(code=0x78, x=45, y=114); // offset=0x564E (bank1.mat)
-2D27: (78) drawShape(code=0x78, x=45, y=114); // offset=0x5736 (bank1.mat)
-2D2C: (78) drawShape(code=0x78, x=45, y=114); // offset=0x5846 (bank1.mat)
+2D22: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D27: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2D2C: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2D31: (06) yieldTask // PAUSE SCRIPT TASK
-2D32: (78) drawShape(code=0x78, x=75, y=114); // offset=0x564E (bank1.mat)
-2D37: (78) drawShape(code=0x78, x=75, y=114); // offset=0x5712 (bank1.mat)
-2D3C: (78) drawShape(code=0x78, x=75, y=114); // offset=0x5846 (bank1.mat)
+2D32: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D37: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2D3C: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x5846 (bank1.mat)
 2D41: (11) removeTask // STOP SCRIPT TASK
 
 2D42: // START OF SCRIPT TASK
-2D42: (48) drawShape(code=0x48, x=255, y=114); // offset=0x564E (bank1.mat)
-2D48: (48) drawShape(code=0x48, x=255, y=114); // offset=0x575A (bank1.mat)
-2D4E: (48) drawShape(code=0x48, x=255, y=114); // offset=0x585A (bank1.mat)
+2D42: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D48: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
+2D4E: (48) drawShape(code=0x48, x=65506, y=114, zoom=64, polygons=polygons1); // offset=0x585A (bank1.mat)
 2D54: (06) yieldTask // PAUSE SCRIPT TASK
-2D55: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x564E (bank1.mat)
-2D59: (AB) drawShape(code=0xAB, x=7, y=116); // offset=0x5736 (bank1.mat)
-2D5D: (AC) drawShape(code=0xAC, x=7, y=116); // offset=0x585A (bank1.mat)
+2D55: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D59: (AB) drawShape(code=0xAB, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2D5D: (AC) drawShape(code=0xAC, x=7, y=116, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2D61: (06) yieldTask // PAUSE SCRIPT TASK
-2D62: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x564E (bank1.mat)
-2D66: (AB) drawShape(code=0xAB, x=43, y=120); // offset=0x5712 (bank1.mat)
-2D6A: (AC) drawShape(code=0xAC, x=43, y=120); // offset=0x585A (bank1.mat)
+2D62: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D66: (AB) drawShape(code=0xAB, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2D6A: (AC) drawShape(code=0xAC, x=43, y=120, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2D6E: (06) yieldTask // PAUSE SCRIPT TASK
-2D6F: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x564E (bank1.mat)
-2D73: (AB) drawShape(code=0xAB, x=75, y=121); // offset=0x56DA (bank1.mat)
-2D77: (AC) drawShape(code=0xAC, x=75, y=121); // offset=0x585A (bank1.mat)
+2D6F: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D73: (AB) drawShape(code=0xAB, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
+2D77: (AC) drawShape(code=0xAC, x=75, y=121, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2D7B: (06) yieldTask // PAUSE SCRIPT TASK
-2D7C: (AB) drawShape(code=0xAB, x=119, y=116); // offset=0x564E (bank1.mat)
-2D80: (AB) drawShape(code=0xAB, x=124, y=116); // offset=0x56DA (bank1.mat)
-2D84: (AC) drawShape(code=0xAC, x=119, y=116); // offset=0x585A (bank1.mat)
+2D7C: (AB) drawShape(code=0xAB, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D80: (AB) drawShape(code=0xAB, x=124, y=116, zoom=0, polygons=polygons1); // offset=0x56DA (bank1.mat)
+2D84: (AC) drawShape(code=0xAC, x=119, y=116, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2D88: (06) yieldTask // PAUSE SCRIPT TASK
-2D89: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x564E (bank1.mat)
-2D8D: (AB) drawShape(code=0xAB, x=153, y=118); // offset=0x5712 (bank1.mat)
-2D91: (AC) drawShape(code=0xAC, x=153, y=118); // offset=0x585A (bank1.mat)
+2D89: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D8D: (AB) drawShape(code=0xAB, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2D91: (AC) drawShape(code=0xAC, x=153, y=118, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2D95: (06) yieldTask // PAUSE SCRIPT TASK
-2D96: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x564E (bank1.mat)
-2D9A: (AB) drawShape(code=0xAB, x=190, y=120); // offset=0x5712 (bank1.mat)
-2D9E: (AC) drawShape(code=0xAC, x=190, y=120); // offset=0x585A (bank1.mat)
+2D96: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2D9A: (AB) drawShape(code=0xAB, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2D9E: (AC) drawShape(code=0xAC, x=190, y=120, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2DA2: (06) yieldTask // PAUSE SCRIPT TASK
-2DA3: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x564E (bank1.mat)
-2DA7: (AB) drawShape(code=0xAB, x=223, y=117); // offset=0x5736 (bank1.mat)
-2DAB: (AC) drawShape(code=0xAC, x=223, y=117); // offset=0x585A (bank1.mat)
+2DA3: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x564E (bank1.mat)
+2DA7: (AB) drawShape(code=0xAB, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2DAB: (AC) drawShape(code=0xAC, x=223, y=117, zoom=0, polygons=polygons1); // offset=0x585A (bank1.mat)
 2DAF: (06) yieldTask // PAUSE SCRIPT TASK
-2DB0: (78) drawShape(code=0x78, x=10, y=112); // offset=0x564E (bank1.mat)
-2DB5: (78) drawShape(code=0x78, x=10, y=112); // offset=0x575A (bank1.mat)
-2DBA: (78) drawShape(code=0x78, x=10, y=112); // offset=0x585A (bank1.mat)
+2DB0: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2DB5: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x575A (bank1.mat)
+2DBA: (78) drawShape(code=0x78, x=266, y=112, zoom=64, polygons=polygons1); // offset=0x585A (bank1.mat)
 2DBF: (06) yieldTask // PAUSE SCRIPT TASK
-2DC0: (78) drawShape(code=0x78, x=45, y=114); // offset=0x564E (bank1.mat)
-2DC5: (78) drawShape(code=0x78, x=45, y=114); // offset=0x5736 (bank1.mat)
-2DCA: (78) drawShape(code=0x78, x=45, y=114); // offset=0x585A (bank1.mat)
+2DC0: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2DC5: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x5736 (bank1.mat)
+2DCA: (78) drawShape(code=0x78, x=301, y=114, zoom=64, polygons=polygons1); // offset=0x585A (bank1.mat)
 2DCF: (06) yieldTask // PAUSE SCRIPT TASK
-2DD0: (78) drawShape(code=0x78, x=75, y=114); // offset=0x564E (bank1.mat)
-2DD5: (78) drawShape(code=0x78, x=75, y=114); // offset=0x5712 (bank1.mat)
-2DDA: (78) drawShape(code=0x78, x=75, y=114); // offset=0x585A (bank1.mat)
+2DD0: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x564E (bank1.mat)
+2DD5: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x5712 (bank1.mat)
+2DDA: (78) drawShape(code=0x78, x=331, y=114, zoom=64, polygons=polygons1); // offset=0x585A (bank1.mat)
 2DDF: (11) removeTask // STOP SCRIPT TASK
 2DE0: loc_2DE0:
 2DE0: (0B) setPalette(num=17)
@@ -4803,49 +4803,49 @@
 3621: (11) removeTask // STOP SCRIPT TASK
 
 3622: // func_3622
-3622: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
-3627: (54) drawShape(code=0x54, x=230, y=231); // offset=0x489A (bank1.mat)
+3622: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
+3627: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x489A (bank1.mat)
 362C: (05) ret // RETURN FROM CALL
 
 362D: // func_362D
-362D: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
+362D: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
 3632: (03) VAR(0xE6) += 1
-3636: (54) drawShape(code=0x54, x=230, y=231); // offset=0x48A6 (bank1.mat)
+3636: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x48A6 (bank1.mat)
 363B: (03) VAR(0xE6) -= 1
 363F: (05) ret // RETURN FROM CALL
 
 3640: // func_3640
-3640: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
+3640: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
 3645: (03) VAR(0xE6) += 2
-3649: (54) drawShape(code=0x54, x=230, y=231); // offset=0x48B2 (bank1.mat)
+3649: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x48B2 (bank1.mat)
 364E: (03) VAR(0xE6) -= 2
 3652: (05) ret // RETURN FROM CALL
 
 3653: // func_3653
-3653: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
+3653: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
 3658: (03) VAR(0xE6) += 3
-365C: (54) drawShape(code=0x54, x=230, y=231); // offset=0x48B2 (bank1.mat)
+365C: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x48B2 (bank1.mat)
 3661: (03) VAR(0xE6) -= 3
 3665: (05) ret // RETURN FROM CALL
 
 3666: // func_3666
-3666: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
+3666: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
 366B: (03) VAR(0xE6) += 4
-366F: (54) drawShape(code=0x54, x=230, y=231); // offset=0x48B2 (bank1.mat)
+366F: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x48B2 (bank1.mat)
 3674: (03) VAR(0xE6) -= 4
 3678: (05) ret // RETURN FROM CALL
 
 3679: // func_3679
-3679: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
+3679: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
 367E: (03) VAR(0xE6) += 6
-3682: (54) drawShape(code=0x54, x=230, y=231); // offset=0x48B2 (bank1.mat)
+3682: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x48B2 (bank1.mat)
 3687: (03) VAR(0xE6) -= 6
 368B: (05) ret // RETURN FROM CALL
 
 368C: // func_368C
-368C: (54) drawShape(code=0x54, x=230, y=231); // offset=0x47FE (bank1.mat)
+368C: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x47FE (bank1.mat)
 3691: (03) VAR(0xE6) += 8
-3695: (54) drawShape(code=0x54, x=230, y=231); // offset=0x48B2 (bank1.mat)
+3695: (54) drawShape(code=0x54, x=VAR(0xE6), y=VAR(0xE7), zoom=64, polygons=polygons1); // offset=0x48B2 (bank1.mat)
 369A: (03) VAR(0xE6) -= 8
 369E: (05) ret // RETURN FROM CALL
 
@@ -4927,35 +4927,35 @@
 3765: (06) yieldTask // PAUSE SCRIPT TASK
 3766: (0C) changeTasksState(start=20,end=22,state=2)
 376A: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3775)
-3770: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD5B0 (bank1.mat)
+3770: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD5B0 (bank1.mat)
 3775: loc_3775:
 3775: (06) yieldTask // PAUSE SCRIPT TASK
 3776: (15) VAR(0xB9) |= 32
 377A: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3785)
-3780: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD5DE (bank1.mat)
+3780: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD5DE (bank1.mat)
 3785: loc_3785:
 3785: (06) yieldTask // PAUSE SCRIPT TASK
 3786: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3791)
-378C: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD60A (bank1.mat)
+378C: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD60A (bank1.mat)
 3791: loc_3791:
 3791: (06) yieldTask // PAUSE SCRIPT TASK
 3792: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @379D)
-3798: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD650 (bank1.mat)
+3798: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD650 (bank1.mat)
 379D: loc_379D:
 379D: (06) yieldTask // PAUSE SCRIPT TASK
 379E: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @37A9)
-37A4: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD650 (bank1.mat)
+37A4: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD650 (bank1.mat)
 37A9: loc_37A9:
 37A9: (06) yieldTask // PAUSE SCRIPT TASK
 37AA: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @37B5)
-37B0: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD67E (bank1.mat)
+37B0: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD67E (bank1.mat)
 37B5: loc_37B5:
 37B5: (08) installTask(20, @393D)
 37B9: (00) VAR(0x6F) = 7
 37BD: loc_37BD:
 37BD: (06) yieldTask // PAUSE SCRIPT TASK
 37BE: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @37C9)
-37C4: (54) drawShape(code=0x54, x=104, y=105); // offset=0xD7DE (bank1.mat)
+37C4: (54) drawShape(code=0x54, x=VAR(0x68), y=VAR(0x69), zoom=64, polygons=polygons1); // offset=0xD7DE (bank1.mat)
 37C9: loc_37C9:
 37C9: (09) jmpIfVar(VAR(0x6F), @37BD)
 37CD: (03) VAR(0x68) += 10
@@ -4972,59 +4972,59 @@
 37ED: loc_37ED:
 37ED: (00) VAR(0xFF) = 4
 37F1: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @37FC)
-37F7: (54) drawShape(code=0x54, x=7, y=8); // offset=0xD6BC (bank1.mat)
+37F7: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xD6BC (bank1.mat)
 37FC: loc_37FC:
 37FC: (06) yieldTask // PAUSE SCRIPT TASK
 37FD: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3808)
-3803: (54) drawShape(code=0x54, x=7, y=8); // offset=0xD6E0 (bank1.mat)
+3803: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xD6E0 (bank1.mat)
 3808: loc_3808:
 3808: (06) yieldTask // PAUSE SCRIPT TASK
 3809: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3813)
-380F: (EB) drawShape(code=0xEB, x=156, y=98); // offset=0xD730 (bank1.mat)
+380F: (EB) drawShape(code=0xEB, x=156, y=98, zoom=0, polygons=polygons1); // offset=0xD730 (bank1.mat)
 3813: loc_3813:
 3813: (06) yieldTask // PAUSE SCRIPT TASK
 3814: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @381E)
-381A: (EB) drawShape(code=0xEB, x=171, y=100); // offset=0xD7FE (bank1.mat)
+381A: (EB) drawShape(code=0xEB, x=171, y=100, zoom=0, polygons=polygons1); // offset=0xD7FE (bank1.mat)
 381E: loc_381E:
 381E: (06) yieldTask // PAUSE SCRIPT TASK
 381F: (15) VAR(0xB9) |= 16
 3823: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3837)
 3829: (08) installTask(4, @1470)
-382D: (EC) drawShape(code=0xEC, x=193, y=110); // offset=0xD81E (bank1.mat)
+382D: (EC) drawShape(code=0xEC, x=193, y=110, zoom=0, polygons=polygons1); // offset=0xD81E (bank1.mat)
 3831: (18) playSound(res=96, freq=20, vol=64, channel=2)
 3837: loc_3837:
 3837: (06) yieldTask // PAUSE SCRIPT TASK
 3838: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3847)
-383E: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD87A (bank1.mat)
-3843: (EC) drawShape(code=0xEC, x=217, y=125); // offset=0xD81E (bank1.mat)
+383E: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD87A (bank1.mat)
+3843: (EC) drawShape(code=0xEC, x=217, y=125, zoom=64, polygons=polygons1); // offset=0xD81E (bank1.mat)
 3847: loc_3847:
 3847: (06) yieldTask // PAUSE SCRIPT TASK
 3848: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3858)
-384E: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD8C2 (bank1.mat)
-3853: (78) drawShape(code=0x78, x=18, y=122); // offset=0xD842 (bank1.mat)
+384E: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD8C2 (bank1.mat)
+3853: (78) drawShape(code=0x78, x=274, y=122, zoom=64, polygons=polygons1); // offset=0xD842 (bank1.mat)
 3858: loc_3858:
 3858: (06) yieldTask // PAUSE SCRIPT TASK
 3859: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3869)
-385F: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD90E (bank1.mat)
-3864: (78) drawShape(code=0x78, x=25, y=157); // offset=0xD856 (bank1.mat)
+385F: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD90E (bank1.mat)
+3864: (78) drawShape(code=0x78, x=281, y=157, zoom=64, polygons=polygons1); // offset=0xD856 (bank1.mat)
 3869: loc_3869:
 3869: (06) yieldTask // PAUSE SCRIPT TASK
 386A: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @387A)
-3870: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD956 (bank1.mat)
-3875: (78) drawShape(code=0x78, x=18, y=178); // offset=0xD856 (bank1.mat)
+3870: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD956 (bank1.mat)
+3875: (78) drawShape(code=0x78, x=274, y=178, zoom=64, polygons=polygons1); // offset=0xD856 (bank1.mat)
 387A: loc_387A:
 387A: (06) yieldTask // PAUSE SCRIPT TASK
 387B: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3895)
-3881: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD99A (bank1.mat)
-3886: (78) drawShape(code=0x78, x=28, y=224); // offset=0xB582 (bank1.mat)
-388B: (EC) drawShape(code=0xEC, x=222, y=175); // offset=0xD97E (bank1.mat)
+3881: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD99A (bank1.mat)
+3886: (78) drawShape(code=0x78, x=284, y=224, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
+388B: (EC) drawShape(code=0xEC, x=222, y=175, zoom=64, polygons=polygons1); // offset=0xD97E (bank1.mat)
 388F: (18) playSound(res=96, freq=15, vol=64, channel=2)
 3895: loc_3895:
 3895: (06) yieldTask // PAUSE SCRIPT TASK
 3896: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @38B0)
-389C: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD9CE (bank1.mat)
-38A1: (78) drawShape(code=0x78, x=29, y=234); // offset=0xB582 (bank1.mat)
-38A6: (EC) drawShape(code=0xEC, x=221, y=198); // offset=0xD97E (bank1.mat)
+389C: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD9CE (bank1.mat)
+38A1: (78) drawShape(code=0x78, x=285, y=234, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
+38A6: (EC) drawShape(code=0xEC, x=221, y=198, zoom=64, polygons=polygons1); // offset=0xD97E (bank1.mat)
 38AA: (18) playSound(res=94, freq=20, vol=32, channel=2)
 38B0: loc_38B0:
 38B0: (00) VAR(0x29) = 6
@@ -5032,8 +5032,8 @@
 38B4: (06) yieldTask // PAUSE SCRIPT TASK
 38B5: (0A) jmpIf(VAR(0x67) == 141, @3911)
 38BB: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @38CB)
-38C1: (78) drawShape(code=0x78, x=27, y=98); // offset=0xDA02 (bank1.mat)
-38C6: (78) drawShape(code=0x78, x=28, y=225); // offset=0xB582 (bank1.mat)
+38C1: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xDA02 (bank1.mat)
+38C6: (78) drawShape(code=0x78, x=284, y=225, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 38CB: loc_38CB:
 38CB: (09) jmpIfVar(VAR(0x29), @38B4)
 38CF: (00) VAR(0x29) = 8
@@ -5041,8 +5041,8 @@
 38D3: (06) yieldTask // PAUSE SCRIPT TASK
 38D4: (0A) jmpIf(VAR(0x67) == 141, @3911)
 38DA: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @38EA)
-38E0: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD99A (bank1.mat)
-38E5: (78) drawShape(code=0x78, x=27, y=224); // offset=0xB582 (bank1.mat)
+38E0: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD99A (bank1.mat)
+38E5: (78) drawShape(code=0x78, x=283, y=224, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 38EA: loc_38EA:
 38EA: (09) jmpIfVar(VAR(0x29), @38D3)
 38EE: (00) VAR(0x29) = 12
@@ -5050,8 +5050,8 @@
 38F2: (06) yieldTask // PAUSE SCRIPT TASK
 38F3: (0A) jmpIf(VAR(0x67) == 141, @3911)
 38F9: (0A) jmpIf(VAR(0x67) != VAR(0x6A), @3909)
-38FF: (78) drawShape(code=0x78, x=27, y=98); // offset=0xDA02 (bank1.mat)
-3904: (78) drawShape(code=0x78, x=28, y=224); // offset=0xB582 (bank1.mat)
+38FF: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xDA02 (bank1.mat)
+3904: (78) drawShape(code=0x78, x=284, y=224, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 3909: loc_3909:
 3909: (09) jmpIfVar(VAR(0x29), @38F2)
 390D: (07) jmp(@38B0)
@@ -5062,14 +5062,14 @@
 3911: (00) VAR(0x29) = 8
 3915: loc_3915:
 3915: (0A) jmpIf(VAR(0x67) != 141, @3920)
-391B: (78) drawShape(code=0x78, x=21, y=35); // offset=0xB582 (bank1.mat)
+391B: (78) drawShape(code=0x78, x=277, y=35, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 3920: loc_3920:
 3920: (06) yieldTask // PAUSE SCRIPT TASK
 3921: (09) jmpIfVar(VAR(0x29), @3915)
 3925: (00) VAR(0x29) = 20
 3929: loc_3929:
 3929: (0A) jmpIf(VAR(0x67) != 141, @3934)
-392F: (78) drawShape(code=0x78, x=21, y=34); // offset=0xB582 (bank1.mat)
+392F: (78) drawShape(code=0x78, x=277, y=34, zoom=64, polygons=polygons1); // offset=0xB582 (bank1.mat)
 3934: loc_3934:
 3934: (06) yieldTask // PAUSE SCRIPT TASK
 3935: (09) jmpIfVar(VAR(0x29), @3929)
@@ -5077,63 +5077,63 @@
 393C: (11) removeTask // STOP SCRIPT TASK
 
 393D: // START OF SCRIPT TASK
-393D: (EA) drawShape(code=0xEA, x=191, y=73); // offset=0xD56E (bank1.mat)
+393D: (EA) drawShape(code=0xEA, x=191, y=73, zoom=0, polygons=polygons1); // offset=0xD56E (bank1.mat)
 3941: (06) yieldTask // PAUSE SCRIPT TASK
-3942: (83) drawShape(code=0x83, x=219, y=70); // offset=0x06D8 (bank1.mat)
+3942: (83) drawShape(code=0x83, x=219, y=70, zoom=0, polygons=polygons1); // offset=0x06D8 (bank1.mat)
 3946: (06) yieldTask // PAUSE SCRIPT TASK
-3947: (83) drawShape(code=0x83, x=235, y=82); // offset=0x06D8 (bank1.mat)
+3947: (83) drawShape(code=0x83, x=235, y=82, zoom=0, polygons=polygons1); // offset=0x06D8 (bank1.mat)
 394B: (06) yieldTask // PAUSE SCRIPT TASK
-394C: (A3) drawShape(code=0xA3, x=253, y=112); // offset=0x46F4 (bank1.mat)
+394C: (A3) drawShape(code=0xA3, x=253, y=112, zoom=0, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3950: (08) installTask(4, @1470)
 3954: (06) yieldTask // PAUSE SCRIPT TASK
 3955: (18) playSound(res=96, freq=20, vol=64, channel=2)
-395B: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD87A (bank1.mat)
-3960: (78) drawShape(code=0x78, x=4, y=120); // offset=0x054C (bank1.mat)
+395B: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD87A (bank1.mat)
+3960: (78) drawShape(code=0x78, x=260, y=120, zoom=64, polygons=polygons1); // offset=0x054C (bank1.mat)
 3965: (06) yieldTask // PAUSE SCRIPT TASK
-3966: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD8C2 (bank1.mat)
-396B: (78) drawShape(code=0x78, x=5, y=121); // offset=0x04E8 (bank1.mat)
+3966: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD8C2 (bank1.mat)
+396B: (78) drawShape(code=0x78, x=261, y=121, zoom=64, polygons=polygons1); // offset=0x04E8 (bank1.mat)
 3970: (06) yieldTask // PAUSE SCRIPT TASK
 3971: (08) installTask(4, @39DA)
 3975: (18) playSound(res=96, freq=24, vol=32, channel=2)
-397B: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD87A (bank1.mat)
-3980: (78) drawShape(code=0x78, x=11, y=113); // offset=0x46F4 (bank1.mat)
+397B: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD87A (bank1.mat)
+3980: (78) drawShape(code=0x78, x=267, y=113, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3985: (06) yieldTask // PAUSE SCRIPT TASK
-3986: (78) drawShape(code=0x78, x=20, y=82); // offset=0x46F4 (bank1.mat)
+3986: (78) drawShape(code=0x78, x=276, y=82, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 398B: (06) yieldTask // PAUSE SCRIPT TASK
-398C: (78) drawShape(code=0x78, x=24, y=73); // offset=0x46F4 (bank1.mat)
+398C: (78) drawShape(code=0x78, x=280, y=73, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3991: (06) yieldTask // PAUSE SCRIPT TASK
-3992: (78) drawShape(code=0x78, x=29, y=71); // offset=0x46F4 (bank1.mat)
+3992: (78) drawShape(code=0x78, x=285, y=71, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3997: (06) yieldTask // PAUSE SCRIPT TASK
-3998: (78) drawShape(code=0x78, x=35, y=86); // offset=0x46F4 (bank1.mat)
+3998: (78) drawShape(code=0x78, x=291, y=86, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 399D: (06) yieldTask // PAUSE SCRIPT TASK
 399E: (18) playSound(res=96, freq=20, vol=32, channel=2)
-39A4: (78) drawShape(code=0x78, x=41, y=98); // offset=0x04E8 (bank1.mat)
+39A4: (78) drawShape(code=0x78, x=297, y=98, zoom=64, polygons=polygons1); // offset=0x04E8 (bank1.mat)
 39A9: (00) VAR(0xFF) = 4
 39AD: (00) VAR(0x03) = 3
 39B1: loc_39B1:
 39B1: (06) yieldTask // PAUSE SCRIPT TASK
-39B2: (7B) drawShape(code=0x7B, x=41, y=98); // offset=0x61B0 (bank2.mat)
+39B2: (7B) drawShape(code=0x7B, x=297, y=98, polygons=polygons2); // offset=0x61B0 (bank2.mat)
 39B7: (09) jmpIfVar(VAR(0x03), @39B1)
 39BB: (06) yieldTask // PAUSE SCRIPT TASK
 39BC: (08) installTask(22, @B666)
 39C0: (00) VAR(0x63) = 2
 39C4: (04) call(@B642)
 39C7: (00) VAR(0x01) = 298
-39CB: (54) drawShape(code=0x54, x=1, y=2); // offset=0x04E8 (bank1.mat)
+39CB: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x04E8 (bank1.mat)
 39D0: (06) yieldTask // PAUSE SCRIPT TASK
-39D1: (54) drawShape(code=0x54, x=1, y=2); // offset=0x054C (bank1.mat)
+39D1: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x054C (bank1.mat)
 39D6: (07) jmp(@BE71)
 39D9: (11) removeTask // STOP SCRIPT TASK
 
 39DA: // START OF SCRIPT TASK
 39DA: loc_39DA:
-39DA: (78) drawShape(code=0x78, x=27, y=98); // offset=0xD370 (bank1.mat)
+39DA: (78) drawShape(code=0x78, x=283, y=98, zoom=64, polygons=polygons1); // offset=0xD370 (bank1.mat)
 39DF: (06) yieldTask // PAUSE SCRIPT TASK
 39E0: (07) jmp(@39DA)
 
 39E3: // START OF SCRIPT TASK
 39E3: loc_39E3:
-39E3: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDA56 (bank1.mat)
+39E3: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDA56 (bank1.mat)
 39E7: (06) yieldTask // PAUSE SCRIPT TASK
 39E8: (07) jmp(@39E3)
 39EB: (11) removeTask // STOP SCRIPT TASK
@@ -5153,56 +5153,56 @@
 3A1A: (08) installTask(20, @1470)
 3A1E: (06) yieldTask // PAUSE SCRIPT TASK
 3A1F: (00) VAR(0xFF) = 6
-3A23: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDAA2 (bank1.mat)
-3A27: (A3) drawShape(code=0xA3, x=203, y=144); // offset=0x46CC (bank1.mat)
+3A23: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDAA2 (bank1.mat)
+3A27: (A3) drawShape(code=0xA3, x=203, y=144, zoom=0, polygons=polygons1); // offset=0x46CC (bank1.mat)
 3A2B: (06) yieldTask // PAUSE SCRIPT TASK
-3A2C: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDAD2 (bank1.mat)
-3A30: (CD) drawShape(code=0xCD, x=111, y=149); // offset=0x9B22 (bank1.mat)
+3A2C: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDAD2 (bank1.mat)
+3A30: (CD) drawShape(code=0xCD, x=111, y=149, zoom=0, polygons=polygons1); // offset=0x9B22 (bank1.mat)
 3A34: (06) yieldTask // PAUSE SCRIPT TASK
-3A35: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB02 (bank1.mat)
-3A39: (CD) drawShape(code=0xCD, x=64, y=144); // offset=0x9B9C (bank1.mat)
+3A35: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB02 (bank1.mat)
+3A39: (CD) drawShape(code=0xCD, x=64, y=144, zoom=0, polygons=polygons1); // offset=0x9B9C (bank1.mat)
 3A3D: (06) yieldTask // PAUSE SCRIPT TASK
-3A3E: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB02 (bank1.mat)
-3A42: (CD) drawShape(code=0xCD, x=67, y=153); // offset=0x9B22 (bank1.mat)
+3A3E: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB02 (bank1.mat)
+3A42: (CD) drawShape(code=0xCD, x=67, y=153, zoom=0, polygons=polygons1); // offset=0x9B22 (bank1.mat)
 3A46: (06) yieldTask // PAUSE SCRIPT TASK
-3A47: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB86 (bank1.mat)
-3A4B: (83) drawShape(code=0x83, x=99, y=168); // offset=0x0690 (bank1.mat)
+3A47: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB86 (bank1.mat)
+3A4B: (83) drawShape(code=0x83, x=99, y=168, zoom=0, polygons=polygons1); // offset=0x0690 (bank1.mat)
 3A4F: (15) VAR(0xB9) |= 8
 3A53: (08) installTask(20, @3AA4)
 3A57: (00) VAR(0xFF) = 4
 3A5B: (06) yieldTask // PAUSE SCRIPT TASK
 3A5C: loc_3A5C:
-3A5C: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDBBA (bank1.mat)
+3A5C: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDBBA (bank1.mat)
 3A60: (06) yieldTask // PAUSE SCRIPT TASK
-3A61: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDBEE (bank1.mat)
+3A61: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDBEE (bank1.mat)
 3A65: (06) yieldTask // PAUSE SCRIPT TASK
-3A66: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDBEE (bank1.mat)
+3A66: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDBEE (bank1.mat)
 3A6A: (06) yieldTask // PAUSE SCRIPT TASK
-3A6B: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDBBA (bank1.mat)
+3A6B: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDBBA (bank1.mat)
 3A6F: (06) yieldTask // PAUSE SCRIPT TASK
-3A70: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB86 (bank1.mat)
+3A70: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB86 (bank1.mat)
 3A74: (06) yieldTask // PAUSE SCRIPT TASK
-3A75: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB86 (bank1.mat)
+3A75: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB86 (bank1.mat)
 3A79: (06) yieldTask // PAUSE SCRIPT TASK
-3A7A: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDBBA (bank1.mat)
+3A7A: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDBBA (bank1.mat)
 3A7E: (06) yieldTask // PAUSE SCRIPT TASK
 
 3A7F: // START OF SCRIPT TASK
 3A7F: loc_3A7F:
-3A7F: (ED) drawShape(code=0xED, x=187, y=126); // offset=0xDBEE (bank1.mat)
+3A7F: (ED) drawShape(code=0xED, x=187, y=126, zoom=0, polygons=polygons1); // offset=0xDBEE (bank1.mat)
 3A83: (06) yieldTask // PAUSE SCRIPT TASK
 3A84: (07) jmp(@3A7F)
 3A87: (11) removeTask // STOP SCRIPT TASK
 3A88: loc_3A88:
 3A88: (08) installTask(4, @1470)
 3A8C: (06) yieldTask // PAUSE SCRIPT TASK
-3A8D: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDAA2 (bank1.mat)
+3A8D: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDAA2 (bank1.mat)
 3A91: (06) yieldTask // PAUSE SCRIPT TASK
-3A92: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDAD2 (bank1.mat)
+3A92: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDAD2 (bank1.mat)
 3A96: (06) yieldTask // PAUSE SCRIPT TASK
-3A97: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB02 (bank1.mat)
+3A97: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB02 (bank1.mat)
 3A9B: (06) yieldTask // PAUSE SCRIPT TASK
-3A9C: (ED) drawShape(code=0xED, x=188, y=126); // offset=0xDB86 (bank1.mat)
+3A9C: (ED) drawShape(code=0xED, x=188, y=126, zoom=0, polygons=polygons1); // offset=0xDB86 (bank1.mat)
 3AA0: (06) yieldTask // PAUSE SCRIPT TASK
 3AA1: (07) jmp(@3A5C)
 
@@ -5211,14 +5211,14 @@
 3AA8: (00) VAR(0x01) = 99
 3AAC: (00) VAR(0x02) = 168
 3AB0: loc_3AB0:
-3AB0: (54) drawShape(code=0x54, x=1, y=2); // offset=0x066C (bank1.mat)
+3AB0: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x066C (bank1.mat)
 3AB5: (06) yieldTask // PAUSE SCRIPT TASK
 3AB6: (09) jmpIfVar(VAR(0x03), @3AB0)
 3ABA: (00) VAR(0x63) = 1
 3ABE: (04) call(@B642)
-3AC1: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0690 (bank1.mat)
+3AC1: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0690 (bank1.mat)
 3AC6: (06) yieldTask // PAUSE SCRIPT TASK
-3AC7: (54) drawShape(code=0x54, x=1, y=2); // offset=0x06B4 (bank1.mat)
+3AC7: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x06B4 (bank1.mat)
 3ACC: (07) jmp(@BCB1)
 3ACF: (11) removeTask // STOP SCRIPT TASK
 3AD0: (00) VAR(0x29) = 8
@@ -5260,32 +5260,32 @@
 
 3B29: // func_3B29
 3B29: (0A) jmpIf(VAR(0x10) != VAR(0x67), @78B5)
-3B2F: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4DEE (bank1.mat)
+3B2F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4DEE (bank1.mat)
 3B34: (05) ret // RETURN FROM CALL
 
 3B35: // func_3B35
 3B35: (0A) jmpIf(VAR(0x10) != VAR(0x67), @78B5)
-3B3B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4E70 (bank1.mat)
+3B3B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4E70 (bank1.mat)
 3B40: (05) ret // RETURN FROM CALL
 
 3B41: // func_3B41
 3B41: (0A) jmpIf(VAR(0x10) != VAR(0x67), @78B5)
-3B47: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4F80 (bank1.mat)
+3B47: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4F80 (bank1.mat)
 3B4C: (05) ret // RETURN FROM CALL
 
 3B4D: // func_3B4D
 3B4D: (0A) jmpIf(VAR(0x10) != VAR(0x67), @78B5)
-3B53: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4FAE (bank1.mat)
+3B53: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4FAE (bank1.mat)
 3B58: (05) ret // RETURN FROM CALL
 
 3B59: // func_3B59
 3B59: (0A) jmpIf(VAR(0x10) != VAR(0x67), @78B5)
-3B5F: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4FDE (bank1.mat)
+3B5F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4FDE (bank1.mat)
 3B64: (05) ret // RETURN FROM CALL
 
 3B65: // func_3B65
 3B65: (0A) jmpIf(VAR(0x10) != VAR(0x67), @78B5)
-3B6B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x500E (bank1.mat)
+3B6B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x500E (bank1.mat)
 3B70: (05) ret // RETURN FROM CALL
 
 3B71: // func_3B71
@@ -5536,25 +5536,25 @@
 3E0B: loc_3E0B:
 3E0B: (06) yieldTask // PAUSE SCRIPT TASK
 3E0C: (0A) jmpIf(VAR(0x01) < 145, @3E0B)
-3E12: (56) drawShape(code=0x56, x=1, y=2); // offset=0xA08C (bank1.mat)
+3E12: (56) drawShape(code=0x56, x=VAR(0x01), y=VAR(0x02), zoom=200, polygons=polygons1); // offset=0xA08C (bank1.mat)
 3E18: (18) playSound(res=82, freq=10, vol=64, channel=2)
 3E1E: (06) yieldTask // PAUSE SCRIPT TASK
-3E1F: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA08C (bank1.mat)
+3E1F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA08C (bank1.mat)
 3E24: (06) yieldTask // PAUSE SCRIPT TASK
-3E25: (56) drawShape(code=0x56, x=1, y=2); // offset=0xA08C (bank1.mat)
+3E25: (56) drawShape(code=0x56, x=VAR(0x01), y=VAR(0x02), zoom=16, polygons=polygons1); // offset=0xA08C (bank1.mat)
 3E2B: (08) installTask(4, @3E3D)
 3E2F: (06) yieldTask // PAUSE SCRIPT TASK
-3E30: (56) drawShape(code=0x56, x=1, y=2); // offset=0xA6B6 (bank1.mat)
+3E30: (56) drawShape(code=0x56, x=VAR(0x01), y=VAR(0x02), zoom=80, polygons=polygons1); // offset=0xA6B6 (bank1.mat)
 3E36: (18) playSound(res=90, freq=12, vol=64, channel=2)
 3E3C: (11) removeTask // STOP SCRIPT TASK
 
 3E3D: // START OF SCRIPT TASK
 3E3D: (0D) selectPage(page=0)
-3E3F: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA656 (bank1.mat)
+3E3F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA656 (bank1.mat)
 3E44: (0D) selectPage(page=255)
 3E46: (06) yieldTask // PAUSE SCRIPT TASK
 3E47: (15) VAR(0x04) |= 16
-3E4B: (54) drawShape(code=0x54, x=1, y=2); // offset=0xA6B6 (bank1.mat)
+3E4B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0xA6B6 (bank1.mat)
 3E50: (0C) changeTasksState(start=20,end=22,state=2)
 3E54: (08) installTask(22, @3E62)
 3E58: (06) yieldTask // PAUSE SCRIPT TASK
@@ -5563,27 +5563,27 @@
 3E61: (11) removeTask // STOP SCRIPT TASK
 
 3E62: // START OF SCRIPT TASK
-3E62: (58) drawShape(code=0x58, x=1, y=100); // offset=0xBE30 (bank1.mat)
+3E62: (58) drawShape(code=0x58, x=VAR(0x01), y=100, zoom=64, polygons=polygons1); // offset=0xBE30 (bank1.mat)
 3E67: (06) yieldTask // PAUSE SCRIPT TASK
-3E68: (58) drawShape(code=0x58, x=1, y=103); // offset=0xBEBC (bank1.mat)
+3E68: (58) drawShape(code=0x58, x=VAR(0x01), y=103, zoom=64, polygons=polygons1); // offset=0xBEBC (bank1.mat)
 3E6D: (06) yieldTask // PAUSE SCRIPT TASK
-3E6E: (58) drawShape(code=0x58, x=1, y=105); // offset=0xBF48 (bank1.mat)
+3E6E: (58) drawShape(code=0x58, x=VAR(0x01), y=105, zoom=64, polygons=polygons1); // offset=0xBF48 (bank1.mat)
 3E73: (06) yieldTask // PAUSE SCRIPT TASK
-3E74: (58) drawShape(code=0x58, x=1, y=106); // offset=0xBFC4 (bank1.mat)
+3E74: (58) drawShape(code=0x58, x=VAR(0x01), y=106, zoom=64, polygons=polygons1); // offset=0xBFC4 (bank1.mat)
 3E79: (06) yieldTask // PAUSE SCRIPT TASK
-3E7A: (58) drawShape(code=0x58, x=1, y=107); // offset=0xC040 (bank1.mat)
+3E7A: (58) drawShape(code=0x58, x=VAR(0x01), y=107, zoom=64, polygons=polygons1); // offset=0xC040 (bank1.mat)
 3E7F: (06) yieldTask // PAUSE SCRIPT TASK
 3E80: (03) VAR(0x01) -= 3
-3E84: (58) drawShape(code=0x58, x=1, y=125); // offset=0xC040 (bank1.mat)
+3E84: (58) drawShape(code=0x58, x=VAR(0x01), y=125, zoom=64, polygons=polygons1); // offset=0xC040 (bank1.mat)
 3E89: (06) yieldTask // PAUSE SCRIPT TASK
 3E8A: (03) VAR(0x01) -= 3
-3E8E: (58) drawShape(code=0x58, x=1, y=153); // offset=0x46F4 (bank1.mat)
+3E8E: (58) drawShape(code=0x58, x=VAR(0x01), y=153, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3E93: (06) yieldTask // PAUSE SCRIPT TASK
 3E94: (03) VAR(0x01) -= 3
-3E98: (58) drawShape(code=0x58, x=1, y=188); // offset=0x46F4 (bank1.mat)
+3E98: (58) drawShape(code=0x58, x=VAR(0x01), y=188, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3E9D: (06) yieldTask // PAUSE SCRIPT TASK
 3E9E: (03) VAR(0x01) -= 3
-3EA2: (58) drawShape(code=0x58, x=1, y=228); // offset=0x46F4 (bank1.mat)
+3EA2: (58) drawShape(code=0x58, x=VAR(0x01), y=228, zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 3EA7: (00) VAR(0x6C) = 2
 3EAB: (08) installTask(35, @3EBE)
 3EAF: (06) yieldTask // PAUSE SCRIPT TASK
@@ -5598,49 +5598,49 @@
 3EC2: (00) VAR(0x2F) = 25
 3EC6: (07) jmp(@4F94)
 3EC9: loc_3EC9:
-3EC9: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC63C (bank1.mat)
+3EC9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC63C (bank1.mat)
 3ECE: (06) yieldTask // PAUSE SCRIPT TASK
-3ECF: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC63C (bank1.mat)
+3ECF: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC63C (bank1.mat)
 3ED4: (06) yieldTask // PAUSE SCRIPT TASK
-3ED5: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC63C (bank1.mat)
+3ED5: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC63C (bank1.mat)
 3EDA: (06) yieldTask // PAUSE SCRIPT TASK
-3EDB: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC690 (bank1.mat)
+3EDB: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC690 (bank1.mat)
 3EE0: (06) yieldTask // PAUSE SCRIPT TASK
 3EE1: (00) VAR(0x29) = 5
 3EE5: loc_3EE5:
-3EE5: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC664 (bank1.mat)
+3EE5: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC664 (bank1.mat)
 3EEA: (06) yieldTask // PAUSE SCRIPT TASK
 3EEB: (09) jmpIfVar(VAR(0x29), @3EE5)
-3EEF: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC690 (bank1.mat)
+3EEF: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC690 (bank1.mat)
 3EF4: (06) yieldTask // PAUSE SCRIPT TASK
 3EF5: (00) VAR(0x29) = 5
 3EF9: loc_3EF9:
-3EF9: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC6BC (bank1.mat)
+3EF9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC6BC (bank1.mat)
 3EFE: (06) yieldTask // PAUSE SCRIPT TASK
 3EFF: (09) jmpIfVar(VAR(0x29), @3EF9)
-3F03: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC690 (bank1.mat)
+3F03: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC690 (bank1.mat)
 3F08: (06) yieldTask // PAUSE SCRIPT TASK
 3F09: (00) VAR(0x29) = 6
 3F0D: loc_3F0D:
-3F0D: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC664 (bank1.mat)
+3F0D: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC664 (bank1.mat)
 3F12: (06) yieldTask // PAUSE SCRIPT TASK
 3F13: (09) jmpIfVar(VAR(0x29), @3F0D)
-3F17: (54) drawShape(code=0x54, x=7, y=8); // offset=0xC664 (bank1.mat)
+3F17: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xC664 (bank1.mat)
 3F1C: (0C) changeTasksState(start=0,end=59,state=2)
 3F20: (08) installTask(63, @1470)
 3F24: (08) installTask(4, @1A72)
 3F28: (11) removeTask // STOP SCRIPT TASK
-3F29: (58) drawShape(code=0x58, x=1, y=100); // offset=0xBE30 (bank1.mat)
+3F29: (58) drawShape(code=0x58, x=VAR(0x01), y=100, zoom=64, polygons=polygons1); // offset=0xBE30 (bank1.mat)
 3F2E: (06) yieldTask // PAUSE SCRIPT TASK
-3F2F: (58) drawShape(code=0x58, x=1, y=103); // offset=0xBEBC (bank1.mat)
+3F2F: (58) drawShape(code=0x58, x=VAR(0x01), y=103, zoom=64, polygons=polygons1); // offset=0xBEBC (bank1.mat)
 3F34: (06) yieldTask // PAUSE SCRIPT TASK
-3F35: (58) drawShape(code=0x58, x=1, y=123); // offset=0xBF48 (bank1.mat)
+3F35: (58) drawShape(code=0x58, x=VAR(0x01), y=123, zoom=64, polygons=polygons1); // offset=0xBF48 (bank1.mat)
 3F3A: (06) yieldTask // PAUSE SCRIPT TASK
-3F3B: (58) drawShape(code=0x58, x=1, y=153); // offset=0xBFC4 (bank1.mat)
+3F3B: (58) drawShape(code=0x58, x=VAR(0x01), y=153, zoom=64, polygons=polygons1); // offset=0xBFC4 (bank1.mat)
 3F40: (06) yieldTask // PAUSE SCRIPT TASK
-3F41: (58) drawShape(code=0x58, x=1, y=188); // offset=0xC040 (bank1.mat)
+3F41: (58) drawShape(code=0x58, x=VAR(0x01), y=188, zoom=64, polygons=polygons1); // offset=0xC040 (bank1.mat)
 3F46: (06) yieldTask // PAUSE SCRIPT TASK
-3F47: (58) drawShape(code=0x58, x=1, y=228); // offset=0xC040 (bank1.mat)
+3F47: (58) drawShape(code=0x58, x=VAR(0x01), y=228, zoom=64, polygons=polygons1); // offset=0xC040 (bank1.mat)
 3F4C: (03) VAR(0x01) -= 3
 3F50: (06) yieldTask // PAUSE SCRIPT TASK
 3F51: (03) VAR(0x01) -= 3
@@ -5705,133 +5705,133 @@
 
 4002: // START OF SCRIPT TASK
 4002: (03) VAR(0x01) += 3
-4006: (54) drawShape(code=0x54, x=1, y=2); // offset=0x3FF4 (bank1.mat)
+4006: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x3FF4 (bank1.mat)
 400B: (03) VAR(0x01) += 2
 400F: (06) yieldTask // PAUSE SCRIPT TASK
-4010: (54) drawShape(code=0x54, x=1, y=2); // offset=0x4064 (bank1.mat)
+4010: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x4064 (bank1.mat)
 4015: (03) VAR(0x01) += 1
 4019: (06) yieldTask // PAUSE SCRIPT TASK
-401A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x40F6 (bank1.mat)
+401A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x40F6 (bank1.mat)
 401F: (06) yieldTask // PAUSE SCRIPT TASK
-4020: (54) drawShape(code=0x54, x=1, y=2); // offset=0x4064 (bank1.mat)
+4020: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x4064 (bank1.mat)
 4025: (07) jmp(@40FF)
 4028: (11) removeTask // STOP SCRIPT TASK
 
 4029: // START OF SCRIPT TASK
 4029: (03) VAR(0x01) -= 3
-402D: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1962 (bank1.mat)
+402D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1962 (bank1.mat)
 4032: (03) VAR(0x01) -= 2
 4036: (06) yieldTask // PAUSE SCRIPT TASK
-4037: (54) drawShape(code=0x54, x=1, y=2); // offset=0x19EA (bank1.mat)
+4037: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x19EA (bank1.mat)
 403C: (03) VAR(0x01) -= 1
 4040: (00) VAR(0x03) = 3
 4044: loc_4044:
 4044: (06) yieldTask // PAUSE SCRIPT TASK
-4045: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1AAC (bank1.mat)
+4045: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1AAC (bank1.mat)
 404A: (09) jmpIfVar(VAR(0x03), @4044)
 404E: (08) installTask(21, @4064)
 4052: (00) VAR(0x03) = 3
 4056: loc_4056:
 4056: (06) yieldTask // PAUSE SCRIPT TASK
-4057: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1AE4 (bank1.mat)
+4057: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1AE4 (bank1.mat)
 405C: (09) jmpIfVar(VAR(0x03), @4056)
 4060: (07) jmp(@40FF)
 4063: (11) removeTask // STOP SCRIPT TASK
 
 4064: // START OF SCRIPT TASK
-4064: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B18 (bank1.mat)
+4064: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B18 (bank1.mat)
 4069: (06) yieldTask // PAUSE SCRIPT TASK
-406A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B58 (bank1.mat)
+406A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B58 (bank1.mat)
 406F: (06) yieldTask // PAUSE SCRIPT TASK
-4070: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B60 (bank1.mat)
+4070: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B60 (bank1.mat)
 4075: (06) yieldTask // PAUSE SCRIPT TASK
-4076: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B68 (bank1.mat)
+4076: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B68 (bank1.mat)
 407B: (06) yieldTask // PAUSE SCRIPT TASK
-407C: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B70 (bank1.mat)
+407C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B70 (bank1.mat)
 4081: (06) yieldTask // PAUSE SCRIPT TASK
-4082: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B78 (bank1.mat)
+4082: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B78 (bank1.mat)
 4087: (06) yieldTask // PAUSE SCRIPT TASK
-4088: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B80 (bank1.mat)
+4088: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B80 (bank1.mat)
 408D: (06) yieldTask // PAUSE SCRIPT TASK
-408E: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B88 (bank1.mat)
+408E: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B88 (bank1.mat)
 4093: (06) yieldTask // PAUSE SCRIPT TASK
-4094: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B90 (bank1.mat)
+4094: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B90 (bank1.mat)
 4099: (06) yieldTask // PAUSE SCRIPT TASK
-409A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1B98 (bank1.mat)
+409A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1B98 (bank1.mat)
 409F: (06) yieldTask // PAUSE SCRIPT TASK
-40A0: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BA0 (bank1.mat)
+40A0: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BA0 (bank1.mat)
 40A5: (06) yieldTask // PAUSE SCRIPT TASK
-40A6: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BA8 (bank1.mat)
+40A6: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BA8 (bank1.mat)
 40AB: (06) yieldTask // PAUSE SCRIPT TASK
-40AC: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BC4 (bank1.mat)
+40AC: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BC4 (bank1.mat)
 40B1: (06) yieldTask // PAUSE SCRIPT TASK
-40B2: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BCC (bank1.mat)
+40B2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BCC (bank1.mat)
 40B7: (06) yieldTask // PAUSE SCRIPT TASK
-40B8: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BC4 (bank1.mat)
+40B8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BC4 (bank1.mat)
 40BD: (06) yieldTask // PAUSE SCRIPT TASK
-40BE: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BC4 (bank1.mat)
+40BE: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BC4 (bank1.mat)
 40C3: loc_40C3:
 40C3: (06) yieldTask // PAUSE SCRIPT TASK
-40C4: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1BA8 (bank1.mat)
+40C4: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1BA8 (bank1.mat)
 40C9: (07) jmp(@40C3)
 40CC: (11) removeTask // STOP SCRIPT TASK
 
 40CD: // START OF SCRIPT TASK
-40CD: (54) drawShape(code=0x54, x=1, y=2); // offset=0x3EEC (bank1.mat)
+40CD: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x3EEC (bank1.mat)
 40D2: (06) yieldTask // PAUSE SCRIPT TASK
-40D3: (54) drawShape(code=0x54, x=1, y=2); // offset=0x3F50 (bank1.mat)
+40D3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x3F50 (bank1.mat)
 40D8: (06) yieldTask // PAUSE SCRIPT TASK
-40D9: (54) drawShape(code=0x54, x=1, y=2); // offset=0x3FB8 (bank1.mat)
+40D9: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x3FB8 (bank1.mat)
 40DE: (06) yieldTask // PAUSE SCRIPT TASK
-40DF: (54) drawShape(code=0x54, x=1, y=2); // offset=0x3F50 (bank1.mat)
+40DF: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x3F50 (bank1.mat)
 40E4: (07) jmp(@40FF)
 40E7: (11) removeTask // STOP SCRIPT TASK
 
 40E8: // START OF SCRIPT TASK
-40E8: (54) drawShape(code=0x54, x=1, y=2); // offset=0x17BA (bank1.mat)
+40E8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x17BA (bank1.mat)
 40ED: (06) yieldTask // PAUSE SCRIPT TASK
-40EE: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1836 (bank1.mat)
+40EE: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1836 (bank1.mat)
 40F3: (06) yieldTask // PAUSE SCRIPT TASK
-40F4: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1926 (bank1.mat)
+40F4: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1926 (bank1.mat)
 40F9: (06) yieldTask // PAUSE SCRIPT TASK
-40FA: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1836 (bank1.mat)
+40FA: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1836 (bank1.mat)
 40FF: loc_40FF:
 40FF: (0D) selectPage(page=0)
 4101: (18) playSound(res=90, freq=20, vol=64, channel=1)
-4107: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2DFE (bank1.mat)
+4107: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2DFE (bank1.mat)
 410C: (0D) selectPage(page=255)
 410E: (06) yieldTask // PAUSE SCRIPT TASK
-410F: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2D32 (bank1.mat)
+410F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2D32 (bank1.mat)
 4114: (06) yieldTask // PAUSE SCRIPT TASK
-4115: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2E12 (bank1.mat)
+4115: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2E12 (bank1.mat)
 411A: (06) yieldTask // PAUSE SCRIPT TASK
-411B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2E9E (bank1.mat)
+411B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2E9E (bank1.mat)
 4120: (0D) selectPage(page=0)
-4122: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2F16 (bank1.mat)
+4122: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2F16 (bank1.mat)
 4127: (0D) selectPage(page=255)
 4129: (06) yieldTask // PAUSE SCRIPT TASK
-412A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2F3E (bank1.mat)
+412A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2F3E (bank1.mat)
 412F: (06) yieldTask // PAUSE SCRIPT TASK
-4130: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2F7A (bank1.mat)
+4130: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2F7A (bank1.mat)
 4135: (06) yieldTask // PAUSE SCRIPT TASK
-4136: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2FCE (bank1.mat)
+4136: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2FCE (bank1.mat)
 413B: (0D) selectPage(page=0)
-413D: (54) drawShape(code=0x54, x=1, y=2); // offset=0x300E (bank1.mat)
+413D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x300E (bank1.mat)
 4142: (0D) selectPage(page=255)
 4144: (11) removeTask // STOP SCRIPT TASK
-4145: (54) drawShape(code=0x54, x=1, y=2); // offset=0x17BA (bank1.mat)
+4145: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x17BA (bank1.mat)
 414A: (06) yieldTask // PAUSE SCRIPT TASK
-414B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1836 (bank1.mat)
+414B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1836 (bank1.mat)
 4150: loc_4150:
 4150: (06) yieldTask // PAUSE SCRIPT TASK
-4151: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1926 (bank1.mat)
+4151: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1926 (bank1.mat)
 4156: (07) jmp(@4150)
 4159: (11) removeTask // STOP SCRIPT TASK
-415A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x2324 (bank1.mat)
+415A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x2324 (bank1.mat)
 415F: (06) yieldTask // PAUSE SCRIPT TASK
-4160: (54) drawShape(code=0x54, x=7, y=8); // offset=0x34DC (bank1.mat)
+4160: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x34DC (bank1.mat)
 4165: (06) yieldTask // PAUSE SCRIPT TASK
-4166: (54) drawShape(code=0x54, x=7, y=8); // offset=0x239C (bank1.mat)
+4166: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x239C (bank1.mat)
 416B: (06) yieldTask // PAUSE SCRIPT TASK
 416C: (07) jmp(@4170)
 416F: (11) removeTask // STOP SCRIPT TASK
@@ -5841,27 +5841,27 @@
 4170: (15) VAR(0x11) |= 16384
 4174: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
 417A: (18) playSound(res=90, freq=20, vol=64, channel=0)
-4180: (54) drawShape(code=0x54, x=7, y=8); // offset=0x302E (bank1.mat)
+4180: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x302E (bank1.mat)
 4185: (06) yieldTask // PAUSE SCRIPT TASK
 4186: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
-418C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x30EE (bank1.mat)
+418C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x30EE (bank1.mat)
 4191: (06) yieldTask // PAUSE SCRIPT TASK
 4192: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
-4198: (54) drawShape(code=0x54, x=7, y=8); // offset=0x317E (bank1.mat)
+4198: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x317E (bank1.mat)
 419D: (06) yieldTask // PAUSE SCRIPT TASK
 419E: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
-41A4: (54) drawShape(code=0x54, x=7, y=8); // offset=0x320E (bank1.mat)
+41A4: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x320E (bank1.mat)
 41A9: (06) yieldTask // PAUSE SCRIPT TASK
 41AA: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
-41B0: (54) drawShape(code=0x54, x=7, y=8); // offset=0x329A (bank1.mat)
+41B0: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x329A (bank1.mat)
 41B5: (06) yieldTask // PAUSE SCRIPT TASK
 41B6: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
-41BC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x331A (bank1.mat)
+41BC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x331A (bank1.mat)
 41C1: (06) yieldTask // PAUSE SCRIPT TASK
 41C2: (0A) jmpIf(VAR(0x10) != VAR(0x67), @41D6)
-41C8: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3382 (bank1.mat)
+41C8: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3382 (bank1.mat)
 41CD: (0D) selectPage(page=0)
-41CF: (54) drawShape(code=0x54, x=7, y=8); // offset=0x33E2 (bank1.mat)
+41CF: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x33E2 (bank1.mat)
 41D4: (0D) selectPage(page=255)
 41D6: loc_41D6:
 41D6: (04) call(@5093)
@@ -5876,48 +5876,48 @@
 
 41EB: // START OF SCRIPT TASK
 41EB: (0A) jmpIf(VAR(0x10) != VAR(0x67), @4170)
-41F1: (54) drawShape(code=0x54, x=7, y=8); // offset=0x2324 (bank1.mat)
+41F1: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x2324 (bank1.mat)
 41F6: (06) yieldTask // PAUSE SCRIPT TASK
 41F7: (0A) jmpIf(VAR(0x10) != VAR(0x67), @4170)
-41FD: (54) drawShape(code=0x54, x=7, y=8); // offset=0x239C (bank1.mat)
+41FD: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x239C (bank1.mat)
 4202: (00) VAR(0x29) = 20
 4206: loc_4206:
 4206: (06) yieldTask // PAUSE SCRIPT TASK
 4207: (0A) jmpIf(VAR(0x10) != VAR(0x67), @4170)
-420D: (54) drawShape(code=0x54, x=7, y=8); // offset=0x249A (bank1.mat)
+420D: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x249A (bank1.mat)
 4212: (0A) jmpIf(VAR(0x11) >= 16384, @421D)
 4219: (09) jmpIfVar(VAR(0x29), @4206)
 421D: loc_421D:
 421D: (06) yieldTask // PAUSE SCRIPT TASK
 421E: (0A) jmpIf(VAR(0x10) != VAR(0x67), @4170)
-4224: (54) drawShape(code=0x54, x=7, y=8); // offset=0x239C (bank1.mat)
+4224: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x239C (bank1.mat)
 4229: (06) yieldTask // PAUSE SCRIPT TASK
 422A: (07) jmp(@4170)
 422D: (11) removeTask // STOP SCRIPT TASK
-422E: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4136 (bank1.mat)
+422E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4136 (bank1.mat)
 4233: (06) yieldTask // PAUSE SCRIPT TASK
-4234: (54) drawShape(code=0x54, x=7, y=8); // offset=0x34DC (bank1.mat)
+4234: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x34DC (bank1.mat)
 4239: (06) yieldTask // PAUSE SCRIPT TASK
-423A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x41AE (bank1.mat)
+423A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x41AE (bank1.mat)
 423F: (06) yieldTask // PAUSE SCRIPT TASK
 4240: (07) jmp(@4170)
 4243: (11) removeTask // STOP SCRIPT TASK
 
 4244: // START OF SCRIPT TASK
-4244: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4136 (bank1.mat)
+4244: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4136 (bank1.mat)
 4249: (06) yieldTask // PAUSE SCRIPT TASK
-424A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x41AE (bank1.mat)
+424A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x41AE (bank1.mat)
 424F: (00) VAR(0x29) = 20
 4253: loc_4253:
 4253: (06) yieldTask // PAUSE SCRIPT TASK
 4254: (0A) jmpIf(VAR(0x10) != VAR(0x67), @4170)
-425A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4246 (bank1.mat)
+425A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4246 (bank1.mat)
 425F: (0A) jmpIf(VAR(0x11) >= 16384, @426A)
 4266: (09) jmpIfVar(VAR(0x29), @4253)
 426A: loc_426A:
 426A: (06) yieldTask // PAUSE SCRIPT TASK
 426B: (0A) jmpIf(VAR(0x10) != VAR(0x67), @4170)
-4271: (54) drawShape(code=0x54, x=7, y=8); // offset=0x41AE (bank1.mat)
+4271: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x41AE (bank1.mat)
 4276: (06) yieldTask // PAUSE SCRIPT TASK
 4277: (07) jmp(@4170)
 427A: (11) removeTask // STOP SCRIPT TASK
@@ -6035,24 +6035,24 @@
 43DA: // func_43DA
 43DA: (0A) jmpIf(VAR(0x09) != 1, @43E6)
 43E0: (05) ret // RETURN FROM CALL
-43E1: (54) drawShape(code=0x54, x=38, y=8); // offset=0x1C68 (bank1.mat)
+43E1: (54) drawShape(code=0x54, x=VAR(0x26), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C68 (bank1.mat)
 43E6: loc_43E6:
 43E6: (0A) jmpIf(VAR(0x09) != 2, @43F2)
-43EC: (54) drawShape(code=0x54, x=38, y=8); // offset=0x1C50 (bank1.mat)
+43EC: (54) drawShape(code=0x54, x=VAR(0x26), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C50 (bank1.mat)
 43F1: (05) ret // RETURN FROM CALL
 43F2: loc_43F2:
 43F2: (0A) jmpIf(VAR(0x09) != 3, @4407)
 43F8: (0D) selectPage(page=0)
-43FA: (54) drawShape(code=0x54, x=38, y=8); // offset=0x1C68 (bank1.mat)
+43FA: (54) drawShape(code=0x54, x=VAR(0x26), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C68 (bank1.mat)
 43FF: (0D) selectPage(page=255)
-4401: (54) drawShape(code=0x54, x=38, y=8); // offset=0x1C20 (bank1.mat)
+4401: (54) drawShape(code=0x54, x=VAR(0x26), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C20 (bank1.mat)
 4406: (05) ret // RETURN FROM CALL
 4407: loc_4407:
 4407: (0A) jmpIf(VAR(0x09) != 4, @441C)
 440D: (0D) selectPage(page=0)
-440F: (54) drawShape(code=0x54, x=38, y=8); // offset=0x1C0C (bank1.mat)
+440F: (54) drawShape(code=0x54, x=VAR(0x26), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C0C (bank1.mat)
 4414: (0D) selectPage(page=255)
-4416: (54) drawShape(code=0x54, x=38, y=8); // offset=0x1C0C (bank1.mat)
+4416: (54) drawShape(code=0x54, x=VAR(0x26), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C0C (bank1.mat)
 441B: (05) ret // RETURN FROM CALL
 441C: loc_441C:
 441C: (05) ret // RETURN FROM CALL
@@ -6108,21 +6108,21 @@
 44A8: (05) ret // RETURN FROM CALL
 
 44A9: // func_44A9
-44A9: (54) drawShape(code=0x54, x=7, y=8); // offset=0x285E (bank1.mat)
+44A9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x285E (bank1.mat)
 44AE: (0A) jmpIf(VAR(0x10) != 1, @44B9)
-44B4: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1C0C (bank1.mat)
+44B4: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C0C (bank1.mat)
 44B9: loc_44B9:
 44B9: (03) VAR(0x07) += 10
 44BD: (0A) jmpIf(VAR(0x0E) < 2, @78B5)
-44C3: (54) drawShape(code=0x54, x=7, y=8); // offset=0x285E (bank1.mat)
+44C3: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x285E (bank1.mat)
 44C8: (0A) jmpIf(VAR(0x11) != 1, @44D3)
-44CE: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1C0C (bank1.mat)
+44CE: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C0C (bank1.mat)
 44D3: loc_44D3:
 44D3: (03) VAR(0x07) += 10
 44D7: (0A) jmpIf(VAR(0x0E) < 3, @78B5)
-44DD: (54) drawShape(code=0x54, x=7, y=8); // offset=0x285E (bank1.mat)
+44DD: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x285E (bank1.mat)
 44E2: (0A) jmpIf(VAR(0x12) != 1, @78B5)
-44E8: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1C0C (bank1.mat)
+44E8: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1C0C (bank1.mat)
 44ED: (05) ret // RETURN FROM CALL
 44EE: (11) removeTask // STOP SCRIPT TASK
 
@@ -6290,19 +6290,19 @@
 4683: (04) call(@8CC3)
 4686: (06) yieldTask // PAUSE SCRIPT TASK
 4687: (04) call(@464D)
-468A: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+468A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 468F: (06) yieldTask // PAUSE SCRIPT TASK
 4690: (04) call(@464D)
-4693: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+4693: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 4698: (06) yieldTask // PAUSE SCRIPT TASK
 4699: (04) call(@464D)
-469C: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+469C: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 46A1: (06) yieldTask // PAUSE SCRIPT TASK
 46A2: (04) call(@464D)
-46A5: (54) drawShape(code=0x54, x=33, y=34); // offset=0x13AA (bank1.mat)
+46A5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x13AA (bank1.mat)
 46AA: (06) yieldTask // PAUSE SCRIPT TASK
 46AB: (04) call(@464D)
-46AE: (54) drawShape(code=0x54, x=33, y=8); // offset=0x13FE (bank1.mat)
+46AE: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x13FE (bank1.mat)
 46B3: (04) call(@666C)
 46B6: (06) yieldTask // PAUSE SCRIPT TASK
 46B7: (07) jmp(@4AC8)
@@ -6315,19 +6315,19 @@
 46C3: (04) call(@8A22)
 46C6: (06) yieldTask // PAUSE SCRIPT TASK
 46C7: (04) call(@463B)
-46CA: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+46CA: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 46CF: (06) yieldTask // PAUSE SCRIPT TASK
 46D0: (04) call(@463B)
-46D3: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+46D3: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 46D8: (06) yieldTask // PAUSE SCRIPT TASK
 46D9: (04) call(@463B)
-46DC: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+46DC: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 46E1: (06) yieldTask // PAUSE SCRIPT TASK
 46E2: (04) call(@463B)
-46E5: (54) drawShape(code=0x54, x=33, y=34); // offset=0x140C (bank1.mat)
+46E5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x140C (bank1.mat)
 46EA: (06) yieldTask // PAUSE SCRIPT TASK
 46EB: (04) call(@463B)
-46EE: (54) drawShape(code=0x54, x=33, y=8); // offset=0x13FE (bank1.mat)
+46EE: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x13FE (bank1.mat)
 46F3: (04) call(@666C)
 46F6: (06) yieldTask // PAUSE SCRIPT TASK
 46F7: (07) jmp(@4AA8)
@@ -6341,34 +6341,34 @@
 470C: (0A) jmpIf(VAR(0x67) != 4, @4720)
 4712: (04) call(@477F)
 4715: (0A) jmpIf(VAR(0x23) == 0, @4763)
-471B: (54) drawShape(code=0x54, x=33, y=8); // offset=0x1CDE (bank1.mat)
+471B: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 4720: loc_4720:
 4720: (06) yieldTask // PAUSE SCRIPT TASK
 4721: (0A) jmpIf(VAR(0x67) != 4, @4735)
 4727: (04) call(@477F)
 472A: (0A) jmpIf(VAR(0x23) == 0, @4763)
-4730: (54) drawShape(code=0x54, x=33, y=8); // offset=0x1D0A (bank1.mat)
+4730: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 4735: loc_4735:
 4735: (06) yieldTask // PAUSE SCRIPT TASK
 4736: (0A) jmpIf(VAR(0x67) != 4, @474A)
 473C: (04) call(@477F)
 473F: (0A) jmpIf(VAR(0x23) == 0, @4763)
-4745: (54) drawShape(code=0x54, x=33, y=8); // offset=0x1D3A (bank1.mat)
+4745: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 474A: loc_474A:
 474A: (06) yieldTask // PAUSE SCRIPT TASK
 474B: (0A) jmpIf(VAR(0x67) != 4, @475F)
 4751: (04) call(@477F)
 4754: (0A) jmpIf(VAR(0x23) == 0, @4763)
-475A: (54) drawShape(code=0x54, x=33, y=8); // offset=0x1D0A (bank1.mat)
+475A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 475F: loc_475F:
 475F: (06) yieldTask // PAUSE SCRIPT TASK
 4760: (07) jmp(@470C)
 4763: loc_4763:
 4763: (04) call(@477F)
-4766: (54) drawShape(code=0x54, x=33, y=8); // offset=0x13AA (bank1.mat)
+4766: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x13AA (bank1.mat)
 476B: (06) yieldTask // PAUSE SCRIPT TASK
 476C: (04) call(@477F)
-476F: (54) drawShape(code=0x54, x=33, y=113); // offset=0x13FE (bank1.mat)
+476F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x71), zoom=64, polygons=polygons1); // offset=0x13FE (bank1.mat)
 4774: (01) VAR(0x08) = VAR(0x71)
 4777: (00) VAR(0x10) = 4
 477B: (04) call(@666C)
@@ -6414,65 +6414,65 @@
 47E6: (11) removeTask // STOP SCRIPT TASK
 47E7: loc_47E7:
 47E7: (04) call(@463B)
-47EA: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+47EA: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 47EF: (06) yieldTask // PAUSE SCRIPT TASK
 47F0: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 47F6: (04) call(@463B)
-47F9: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+47F9: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 47FE: (06) yieldTask // PAUSE SCRIPT TASK
 47FF: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4805: (04) call(@463B)
-4808: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+4808: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 480D: (06) yieldTask // PAUSE SCRIPT TASK
 480E: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4814: (04) call(@463B)
-4817: (54) drawShape(code=0x54, x=33, y=34); // offset=0x140C (bank1.mat)
+4817: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x140C (bank1.mat)
 481C: (06) yieldTask // PAUSE SCRIPT TASK
 481D: (00) VAR(0x29) = 3
 4821: loc_4821:
 4821: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4827: (04) call(@463B)
-482A: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1CDE (bank1.mat)
+482A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 482F: (06) yieldTask // PAUSE SCRIPT TASK
 4830: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4836: (04) call(@463B)
-4839: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+4839: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 483E: (06) yieldTask // PAUSE SCRIPT TASK
 483F: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4845: (04) call(@463B)
-4848: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D3A (bank1.mat)
+4848: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 484D: (06) yieldTask // PAUSE SCRIPT TASK
 484E: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4854: (04) call(@463B)
-4857: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+4857: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 485C: (06) yieldTask // PAUSE SCRIPT TASK
 485D: (09) jmpIfVar(VAR(0x29), @4821)
 4861: loc_4861:
 4861: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4867: (04) call(@463B)
-486A: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D46 (bank1.mat)
+486A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D46 (bank1.mat)
 486F: (06) yieldTask // PAUSE SCRIPT TASK
 4870: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4876: (04) call(@463B)
-4879: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D72 (bank1.mat)
+4879: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D72 (bank1.mat)
 487E: (06) yieldTask // PAUSE SCRIPT TASK
 487F: (00) VAR(0x29) = 2
 4883: loc_4883:
 4883: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4889: (04) call(@463B)
-488C: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1DA2 (bank1.mat)
+488C: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1DA2 (bank1.mat)
 4891: (06) yieldTask // PAUSE SCRIPT TASK
 4892: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 4898: (04) call(@463B)
-489B: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1DD6 (bank1.mat)
+489B: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1DD6 (bank1.mat)
 48A0: (06) yieldTask // PAUSE SCRIPT TASK
 48A1: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 48A7: (04) call(@463B)
-48AA: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1E0A (bank1.mat)
+48AA: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1E0A (bank1.mat)
 48AF: (06) yieldTask // PAUSE SCRIPT TASK
 48B0: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 48B6: (04) call(@463B)
-48B9: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1E16 (bank1.mat)
+48B9: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1E16 (bank1.mat)
 48BE: (06) yieldTask // PAUSE SCRIPT TASK
 48BF: (09) jmpIfVar(VAR(0x29), @4883)
 48C3: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
@@ -6490,56 +6490,56 @@
 48E5: (14) VAR(0xF8) &= 4096
 48E9: (0A) jmpIf(VAR(0xF8) != 0, @496D)
 48EF: (04) call(@463B)
-48F2: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+48F2: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 48F7: (06) yieldTask // PAUSE SCRIPT TASK
 48F8: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 48FE: (04) call(@463B)
-4901: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+4901: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 4906: (06) yieldTask // PAUSE SCRIPT TASK
 4907: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 490D: (04) call(@463B)
-4910: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+4910: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 4915: (06) yieldTask // PAUSE SCRIPT TASK
 4916: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 491C: (04) call(@463B)
-491F: (54) drawShape(code=0x54, x=33, y=34); // offset=0x140C (bank1.mat)
+491F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x140C (bank1.mat)
 4924: (06) yieldTask // PAUSE SCRIPT TASK
 4925: (00) VAR(0x29) = 1
 4929: loc_4929:
 4929: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 492F: (04) call(@463B)
-4932: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1CDE (bank1.mat)
+4932: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 4937: (06) yieldTask // PAUSE SCRIPT TASK
 4938: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 493E: (04) call(@463B)
-4941: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+4941: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 4946: (06) yieldTask // PAUSE SCRIPT TASK
 4947: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 494D: (04) call(@463B)
-4950: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D3A (bank1.mat)
+4950: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 4955: (06) yieldTask // PAUSE SCRIPT TASK
 4956: (0A) jmpIf(VAR(0x67) != VAR(0x10), @48DE)
 495C: (04) call(@463B)
-495F: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+495F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 4964: (06) yieldTask // PAUSE SCRIPT TASK
 4965: (09) jmpIfVar(VAR(0x29), @4929)
 4969: (07) jmp(@4861)
 496C: (11) removeTask // STOP SCRIPT TASK
 496D: loc_496D:
 496D: (04) call(@464D)
-4970: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+4970: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 4975: (06) yieldTask // PAUSE SCRIPT TASK
 4976: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 497C: (04) call(@464D)
-497F: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+497F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 4984: (06) yieldTask // PAUSE SCRIPT TASK
 4985: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 498B: (04) call(@464D)
-498E: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+498E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 4993: (06) yieldTask // PAUSE SCRIPT TASK
 4994: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 499A: (04) call(@464D)
-499D: (54) drawShape(code=0x54, x=33, y=34); // offset=0x140C (bank1.mat)
+499D: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x140C (bank1.mat)
 49A2: (06) yieldTask // PAUSE SCRIPT TASK
 49A3: (04) call(@30C6)
 49A6: (01) VAR(0x29) = VAR(0x38)
@@ -6547,46 +6547,46 @@
 49AD: loc_49AD:
 49AD: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 49B3: (04) call(@464D)
-49B6: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1CDE (bank1.mat)
+49B6: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 49BB: (06) yieldTask // PAUSE SCRIPT TASK
 49BC: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 49C2: (04) call(@464D)
-49C5: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+49C5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 49CA: (06) yieldTask // PAUSE SCRIPT TASK
 49CB: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 49D1: (04) call(@464D)
-49D4: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D3A (bank1.mat)
+49D4: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 49D9: (06) yieldTask // PAUSE SCRIPT TASK
 49DA: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 49E0: (04) call(@464D)
-49E3: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+49E3: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 49E8: (06) yieldTask // PAUSE SCRIPT TASK
 49E9: (09) jmpIfVar(VAR(0x29), @49AD)
 49ED: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 49F3: (04) call(@464D)
-49F6: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D46 (bank1.mat)
+49F6: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D46 (bank1.mat)
 49FB: (06) yieldTask // PAUSE SCRIPT TASK
 49FC: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 4A02: (04) call(@464D)
-4A05: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D72 (bank1.mat)
+4A05: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D72 (bank1.mat)
 4A0A: (06) yieldTask // PAUSE SCRIPT TASK
 4A0B: (00) VAR(0x29) = 1
 4A0F: loc_4A0F:
 4A0F: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 4A15: (04) call(@464D)
-4A18: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1DA2 (bank1.mat)
+4A18: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1DA2 (bank1.mat)
 4A1D: (06) yieldTask // PAUSE SCRIPT TASK
 4A1E: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 4A24: (04) call(@464D)
-4A27: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1DD6 (bank1.mat)
+4A27: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1DD6 (bank1.mat)
 4A2C: (06) yieldTask // PAUSE SCRIPT TASK
 4A2D: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 4A33: (04) call(@464D)
-4A36: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1E0A (bank1.mat)
+4A36: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1E0A (bank1.mat)
 4A3B: (06) yieldTask // PAUSE SCRIPT TASK
 4A3C: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
 4A42: (04) call(@464D)
-4A45: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1E16 (bank1.mat)
+4A45: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1E16 (bank1.mat)
 4A4A: (06) yieldTask // PAUSE SCRIPT TASK
 4A4B: (09) jmpIfVar(VAR(0x29), @4A0F)
 4A4F: (0A) jmpIf(VAR(0x67) != VAR(0x10), @4A66)
@@ -6932,15 +6932,15 @@
 4DF2: (00) VAR(0x29) = 1
 4DF6: loc_4DF6:
 4DF6: (06) yieldTask // PAUSE SCRIPT TASK
-4DF7: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4B1A (bank1.mat)
+4DF7: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4B1A (bank1.mat)
 4DFC: (09) jmpIfVar(VAR(0x29), @4DF6)
 4E00: (06) yieldTask // PAUSE SCRIPT TASK
-4E01: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4B30 (bank1.mat)
+4E01: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4B30 (bank1.mat)
 4E06: (18) playSound(res=94, freq=20, vol=64, channel=0)
 4E0C: (00) VAR(0x29) = 3
 4E10: loc_4E10:
 4E10: (06) yieldTask // PAUSE SCRIPT TASK
-4E11: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4B30 (bank1.mat)
+4E11: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4B30 (bank1.mat)
 4E16: (09) jmpIfVar(VAR(0x29), @4E10)
 4E1A: (00) VAR(0x29) = 2
 4E1E: (07) jmp(@4DF6)
@@ -6953,15 +6953,15 @@
 4E30: (00) VAR(0x29) = 1
 4E34: loc_4E34:
 4E34: (06) yieldTask // PAUSE SCRIPT TASK
-4E35: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF5D4 (bank1.mat)
+4E35: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF5D4 (bank1.mat)
 4E3A: (09) jmpIfVar(VAR(0x29), @4E34)
 4E3E: (06) yieldTask // PAUSE SCRIPT TASK
-4E3F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF5BC (bank1.mat)
+4E3F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF5BC (bank1.mat)
 4E44: (18) playSound(res=94, freq=20, vol=64, channel=0)
 4E4A: (00) VAR(0x29) = 3
 4E4E: loc_4E4E:
 4E4E: (06) yieldTask // PAUSE SCRIPT TASK
-4E4F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF5BC (bank1.mat)
+4E4F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF5BC (bank1.mat)
 4E54: (09) jmpIfVar(VAR(0x29), @4E4E)
 4E58: (00) VAR(0x29) = 2
 4E5C: (07) jmp(@4E34)
@@ -7644,55 +7644,55 @@
 570A: // START OF SCRIPT TASK
 570A: (04) call(@591A)
 570D: (03) VAR(0x08) -= 10
-5711: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3540 (bank1.mat)
+5711: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3540 (bank1.mat)
 5716: (06) yieldTask // PAUSE SCRIPT TASK
 5717: (04) call(@591A)
 571A: (03) VAR(0x08) -= 6
-571E: (54) drawShape(code=0x54, x=7, y=8); // offset=0x35F2 (bank1.mat)
+571E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x35F2 (bank1.mat)
 5723: (06) yieldTask // PAUSE SCRIPT TASK
 5724: (04) call(@591A)
-5727: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3608 (bank1.mat)
+5727: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3608 (bank1.mat)
 572C: (06) yieldTask // PAUSE SCRIPT TASK
 572D: (04) call(@591A)
 5730: (03) VAR(0x08) -= 1
-5734: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3620 (bank1.mat)
+5734: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3620 (bank1.mat)
 5739: (06) yieldTask // PAUSE SCRIPT TASK
 573A: (04) call(@591A)
 573D: (03) VAR(0x08) -= 2
-5741: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3608 (bank1.mat)
+5741: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3608 (bank1.mat)
 5746: (00) VAR(0x29) = 1
 574A: loc_574A:
 574A: (04) call(@58F3)
 574D: (06) yieldTask // PAUSE SCRIPT TASK
 574E: (04) call(@591A)
-5751: (54) drawShape(code=0x54, x=7, y=8); // offset=0x35F2 (bank1.mat)
+5751: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x35F2 (bank1.mat)
 5756: (06) yieldTask // PAUSE SCRIPT TASK
 5757: (04) call(@591A)
-575A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3608 (bank1.mat)
+575A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3608 (bank1.mat)
 575F: (06) yieldTask // PAUSE SCRIPT TASK
 5760: (04) call(@591A)
-5763: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3620 (bank1.mat)
+5763: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3620 (bank1.mat)
 5768: (06) yieldTask // PAUSE SCRIPT TASK
 5769: (04) call(@591A)
-576C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3540 (bank1.mat)
+576C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3540 (bank1.mat)
 5771: (09) jmpIfVar(VAR(0x29), @574A)
 5775: (06) yieldTask // PAUSE SCRIPT TASK
 5776: (18) playSound(res=89, freq=20, vol=32, channel=2)
 577C: (04) call(@5969)
-577F: (54) drawShape(code=0x54, x=7, y=8); // offset=0x356E (bank1.mat)
+577F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x356E (bank1.mat)
 5784: (06) yieldTask // PAUSE SCRIPT TASK
 5785: (04) call(@5969)
-5788: (54) drawShape(code=0x54, x=7, y=8); // offset=0x35C6 (bank1.mat)
+5788: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x35C6 (bank1.mat)
 578D: (06) yieldTask // PAUSE SCRIPT TASK
 578E: (04) call(@5969)
-5791: (54) drawShape(code=0x54, x=7, y=8); // offset=0x359A (bank1.mat)
+5791: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x359A (bank1.mat)
 5796: (06) yieldTask // PAUSE SCRIPT TASK
 5797: (04) call(@5969)
 579A: (03) VAR(0x08) -= 3
-579E: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3680 (bank1.mat)
+579E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3680 (bank1.mat)
 57A3: (06) yieldTask // PAUSE SCRIPT TASK
 57A4: (04) call(@5969)
-57A7: (54) drawShape(code=0x54, x=7, y=8); // offset=0x359A (bank1.mat)
+57A7: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x359A (bank1.mat)
 57AC: (00) VAR(0x29) = 10
 57B0: loc_57B0:
 57B0: (01) VAR(0xF8) = VAR(0x2B)
@@ -7707,33 +7707,33 @@
 57D1: (06) yieldTask // PAUSE SCRIPT TASK
 57D2: (04) call(@5969)
 57D5: (0A) jmpIf(VAR(0x09) == 1, @5837)
-57DB: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3638 (bank1.mat)
+57DB: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3638 (bank1.mat)
 57E0: (06) yieldTask // PAUSE SCRIPT TASK
 57E1: (04) call(@5969)
 57E4: (0A) jmpIf(VAR(0x09) == 1, @5837)
-57EA: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3664 (bank1.mat)
+57EA: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3664 (bank1.mat)
 57EF: (06) yieldTask // PAUSE SCRIPT TASK
 57F0: (04) call(@5969)
 57F3: (0A) jmpIf(VAR(0x09) == 1, @5837)
-57F9: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3680 (bank1.mat)
+57F9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3680 (bank1.mat)
 57FE: (06) yieldTask // PAUSE SCRIPT TASK
 57FF: (04) call(@5969)
 5802: (0A) jmpIf(VAR(0x09) == 1, @5837)
 5808: (03) VAR(0x08) -= 1
-580C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3680 (bank1.mat)
+580C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3680 (bank1.mat)
 5811: (06) yieldTask // PAUSE SCRIPT TASK
 5812: (04) call(@5969)
 5815: (0A) jmpIf(VAR(0x09) == 1, @5837)
-581B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3664 (bank1.mat)
+581B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3664 (bank1.mat)
 5820: (06) yieldTask // PAUSE SCRIPT TASK
 5821: (04) call(@5969)
 5824: (0A) jmpIf(VAR(0x09) == 1, @5837)
-582A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3638 (bank1.mat)
+582A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3638 (bank1.mat)
 582F: (09) jmpIfVar(VAR(0x29), @57B0)
 5833: (06) yieldTask // PAUSE SCRIPT TASK
 5834: (04) call(@5969)
 5837: loc_5837:
-5837: (56) drawShape(code=0x56, x=7, y=8); // offset=0x37E0 (bank1.mat)
+5837: (56) drawShape(code=0x56, x=VAR(0x07), y=VAR(0x08), zoom=150, polygons=polygons1); // offset=0x37E0 (bank1.mat)
 583D: (18) playSound(res=91, freq=2, vol=64, channel=3)
 5843: (18) playSound(res=91, freq=20, vol=64, channel=2)
 5849: (18) playSound(res=91, freq=2, vol=64, channel=1)
@@ -7964,50 +7964,50 @@
 5A9E: (13) VAR(0x26) -= VAR(0x21)
 5AA1: (0A) jmpIf(VAR(0x26) < 126, @5AC8)
 5AA7: (0A) jmpIf(VAR(0x12) >= 8192, @5ABB)
-5AAE: (54) drawShape(code=0x54, x=33, y=39); // offset=0x1354 (bank1.mat)
-5AB3: (54) drawShape(code=0x54, x=34, y=39); // offset=0x3492 (bank1.mat)
+5AAE: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x1354 (bank1.mat)
+5AB3: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3492 (bank1.mat)
 5AB8: (07) jmp(@5B53)
 5ABB: loc_5ABB:
-5ABB: (54) drawShape(code=0x54, x=33, y=39); // offset=0x3EB4 (bank1.mat)
-5AC0: (54) drawShape(code=0x54, x=34, y=39); // offset=0x3EBC (bank1.mat)
+5ABB: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3EB4 (bank1.mat)
+5AC0: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3EBC (bank1.mat)
 5AC5: (07) jmp(@5B53)
 5AC8: loc_5AC8:
 5AC8: (0A) jmpIf(VAR(0x26) < 100, @5AEF)
 5ACE: (0A) jmpIf(VAR(0x12) >= 8192, @5AE2)
-5AD5: (54) drawShape(code=0x54, x=33, y=39); // offset=0x1340 (bank1.mat)
-5ADA: (54) drawShape(code=0x54, x=34, y=39); // offset=0x348A (bank1.mat)
+5AD5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x1340 (bank1.mat)
+5ADA: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x348A (bank1.mat)
 5ADF: (07) jmp(@5B53)
 5AE2: loc_5AE2:
-5AE2: (54) drawShape(code=0x54, x=33, y=39); // offset=0x34A6 (bank1.mat)
-5AE7: (54) drawShape(code=0x54, x=34, y=39); // offset=0x349C (bank1.mat)
+5AE2: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x34A6 (bank1.mat)
+5AE7: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x349C (bank1.mat)
 5AEC: (07) jmp(@5B53)
 5AEF: loc_5AEF:
 5AEF: (0A) jmpIf(VAR(0x26) < 62, @5B02)
-5AF5: (54) drawShape(code=0x54, x=33, y=39); // offset=0x1340 (bank1.mat)
-5AFA: (54) drawShape(code=0x54, x=34, y=39); // offset=0x348A (bank1.mat)
+5AF5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x1340 (bank1.mat)
+5AFA: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x348A (bank1.mat)
 5AFF: (07) jmp(@5B53)
 5B02: loc_5B02:
 5B02: (0A) jmpIf(VAR(0x26) < 30, @5B15)
-5B08: (54) drawShape(code=0x54, x=33, y=39); // offset=0x132C (bank1.mat)
-5B0D: (54) drawShape(code=0x54, x=34, y=39); // offset=0x3482 (bank1.mat)
+5B08: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x132C (bank1.mat)
+5B0D: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3482 (bank1.mat)
 5B12: (07) jmp(@5B53)
 5B15: loc_5B15:
 5B15: (0A) jmpIf(VAR(0x26) < 14, @5B28)
-5B1B: (54) drawShape(code=0x54, x=33, y=39); // offset=0x1318 (bank1.mat)
-5B20: (54) drawShape(code=0x54, x=34, y=39); // offset=0x347A (bank1.mat)
+5B1B: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x1318 (bank1.mat)
+5B20: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x347A (bank1.mat)
 5B25: (07) jmp(@5B53)
 5B28: loc_5B28:
 5B28: (0A) jmpIf(VAR(0x26) < 6, @5B3B)
-5B2E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x1304 (bank1.mat)
-5B33: (54) drawShape(code=0x54, x=34, y=39); // offset=0x3472 (bank1.mat)
+5B2E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x1304 (bank1.mat)
+5B33: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3472 (bank1.mat)
 5B38: (07) jmp(@5B53)
 5B3B: loc_5B3B:
 5B3B: (0A) jmpIf(VAR(0x26) < 2, @5B4E)
-5B41: (54) drawShape(code=0x54, x=33, y=39); // offset=0x12F0 (bank1.mat)
-5B46: (54) drawShape(code=0x54, x=34, y=39); // offset=0x346A (bank1.mat)
+5B41: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x12F0 (bank1.mat)
+5B46: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x346A (bank1.mat)
 5B4B: (07) jmp(@5B53)
 5B4E: loc_5B4E:
-5B4E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x12DC (bank1.mat)
+5B4E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x12DC (bank1.mat)
 5B53: loc_5B53:
 5B53: (05) ret // RETURN FROM CALL
 5B54: loc_5B54:
@@ -8419,27 +8419,27 @@
 6050: (11) removeTask // STOP SCRIPT TASK
 
 6051: // START OF SCRIPT TASK
-6051: (54) drawShape(code=0x54, x=1, y=2); // offset=0x226C (bank1.mat)
+6051: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x226C (bank1.mat)
 6056: (03) VAR(0x01) += 1
 605A: (06) yieldTask // PAUSE SCRIPT TASK
-605B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x21F0 (bank1.mat)
+605B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x21F0 (bank1.mat)
 6060: (03) VAR(0x01) += 4
 6064: (06) yieldTask // PAUSE SCRIPT TASK
-6065: (54) drawShape(code=0x54, x=1, y=2); // offset=0x21F0 (bank1.mat)
+6065: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x21F0 (bank1.mat)
 606A: (03) VAR(0x01) += 3
 606E: (06) yieldTask // PAUSE SCRIPT TASK
-606F: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2170 (bank1.mat)
+606F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2170 (bank1.mat)
 6074: (03) VAR(0x01) += 2
 6078: (06) yieldTask // PAUSE SCRIPT TASK
-6079: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2170 (bank1.mat)
+6079: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2170 (bank1.mat)
 607E: (03) VAR(0x01) += 1
 6082: (06) yieldTask // PAUSE SCRIPT TASK
-6083: (54) drawShape(code=0x54, x=1, y=2); // offset=0x21F0 (bank1.mat)
+6083: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x21F0 (bank1.mat)
 6088: (03) VAR(0x01) += 1
 608C: (00) VAR(0x03) = 40
 6090: loc_6090:
 6090: (06) yieldTask // PAUSE SCRIPT TASK
-6091: (54) drawShape(code=0x54, x=1, y=2); // offset=0x2090 (bank1.mat)
+6091: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2090 (bank1.mat)
 6096: (07) jmp(@6090)
 6099: (11) removeTask // STOP SCRIPT TASK
 609A: loc_609A:
@@ -8480,26 +8480,26 @@
 60FC: (0A) jmpIf(VAR(0x13) >= 100, @6148)
 6102: (0A) jmpIf(VAR(0x13) <= 3, @612A)
 6108: (0A) jmpIf(VAR(0x13) <= 5, @6118)
-610E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2806 (bank1.mat)
+610E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2806 (bank1.mat)
 6113: (00) VAR(0x13) = -2
 6117: (05) ret // RETURN FROM CALL
 6118: loc_6118:
 6118: (0A) jmpIf(VAR(0x13) <= 4, @6124)
-611E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x27F2 (bank1.mat)
+611E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x27F2 (bank1.mat)
 6123: (05) ret // RETURN FROM CALL
 6124: loc_6124:
-6124: (54) drawShape(code=0x54, x=33, y=39); // offset=0x27D6 (bank1.mat)
+6124: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x27D6 (bank1.mat)
 6129: (05) ret // RETURN FROM CALL
 612A: loc_612A:
 612A: (0A) jmpIf(VAR(0x13) <= 2, @6136)
-6130: (54) drawShape(code=0x54, x=33, y=39); // offset=0x27B6 (bank1.mat)
+6130: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x27B6 (bank1.mat)
 6135: (05) ret // RETURN FROM CALL
 6136: loc_6136:
 6136: (0A) jmpIf(VAR(0x13) <= 1, @6142)
-613C: (54) drawShape(code=0x54, x=33, y=39); // offset=0x279A (bank1.mat)
+613C: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x279A (bank1.mat)
 6141: (05) ret // RETURN FROM CALL
 6142: loc_6142:
-6142: (54) drawShape(code=0x54, x=33, y=39); // offset=0x277E (bank1.mat)
+6142: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x277E (bank1.mat)
 6147: (05) ret // RETURN FROM CALL
 6148: loc_6148:
 6148: (0A) jmpIf(VAR(0x13) >= 200, @625B)
@@ -8509,82 +8509,82 @@
 6160: (0A) jmpIf(VAR(0x13) != 110, @617B)
 6166: (18) playSound(res=86, freq=20, vol=64, channel=1)
 616C: (0D) selectPage(page=0)
-616E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x285E (bank1.mat)
+616E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x285E (bank1.mat)
 6173: (0D) selectPage(page=255)
-6175: (54) drawShape(code=0x54, x=33, y=39); // offset=0x428A (bank1.mat)
+6175: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x428A (bank1.mat)
 617A: (05) ret // RETURN FROM CALL
 617B: loc_617B:
 617B: (0A) jmpIf(VAR(0x13) != 111, @6187)
-6181: (54) drawShape(code=0x54, x=33, y=39); // offset=0x28B2 (bank1.mat)
+6181: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x28B2 (bank1.mat)
 6186: (05) ret // RETURN FROM CALL
 6187: loc_6187:
 6187: (0A) jmpIf(VAR(0x13) != 112, @6193)
-618D: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2914 (bank1.mat)
+618D: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2914 (bank1.mat)
 6192: (05) ret // RETURN FROM CALL
 6193: loc_6193:
 6193: (0A) jmpIf(VAR(0x13) != 113, @619F)
-6199: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2988 (bank1.mat)
+6199: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2988 (bank1.mat)
 619E: (05) ret // RETURN FROM CALL
 619F: loc_619F:
 619F: (0A) jmpIf(VAR(0x13) != 114, @61AB)
-61A5: (54) drawShape(code=0x54, x=33, y=39); // offset=0x29D8 (bank1.mat)
+61A5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x29D8 (bank1.mat)
 61AA: (05) ret // RETURN FROM CALL
 61AB: loc_61AB:
 61AB: (0A) jmpIf(VAR(0x13) != 115, @61B7)
-61B1: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2A28 (bank1.mat)
+61B1: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2A28 (bank1.mat)
 61B6: (05) ret // RETURN FROM CALL
 61B7: loc_61B7:
 61B7: (0A) jmpIf(VAR(0x13) != 116, @61C3)
-61BD: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2A7E (bank1.mat)
+61BD: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2A7E (bank1.mat)
 61C2: (05) ret // RETURN FROM CALL
 61C3: loc_61C3:
 61C3: (0A) jmpIf(VAR(0x13) != 117, @61CF)
-61C9: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2AEA (bank1.mat)
+61C9: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2AEA (bank1.mat)
 61CE: (05) ret // RETURN FROM CALL
 61CF: loc_61CF:
 61CF: (0A) jmpIf(VAR(0x13) != 118, @61DB)
-61D5: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2B30 (bank1.mat)
+61D5: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2B30 (bank1.mat)
 61DA: (05) ret // RETURN FROM CALL
 61DB: loc_61DB:
-61DB: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2B50 (bank1.mat)
+61DB: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2B50 (bank1.mat)
 61E0: (00) VAR(0x13) = -2
 61E4: (05) ret // RETURN FROM CALL
 61E5: loc_61E5:
 61E5: (0A) jmpIf(VAR(0x13) != 129, @61F7)
 61EB: (18) playSound(res=90, freq=20, vol=64, channel=0)
-61F1: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2CD6 (bank1.mat)
+61F1: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2CD6 (bank1.mat)
 61F6: (05) ret // RETURN FROM CALL
 61F7: loc_61F7:
 61F7: (0A) jmpIf(VAR(0x13) != 130, @6203)
-61FD: (54) drawShape(code=0x54, x=33, y=39); // offset=0x34B0 (bank1.mat)
+61FD: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x34B0 (bank1.mat)
 6202: (05) ret // RETURN FROM CALL
 6203: loc_6203:
 6203: (0A) jmpIf(VAR(0x13) != 131, @620F)
-6209: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C26 (bank1.mat)
+6209: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C26 (bank1.mat)
 620E: (05) ret // RETURN FROM CALL
 620F: loc_620F:
 620F: (0A) jmpIf(VAR(0x13) != 132, @621B)
-6215: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C4A (bank1.mat)
+6215: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C4A (bank1.mat)
 621A: (05) ret // RETURN FROM CALL
 621B: loc_621B:
 621B: (0A) jmpIf(VAR(0x13) != 133, @6227)
-6221: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C72 (bank1.mat)
+6221: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C72 (bank1.mat)
 6226: (05) ret // RETURN FROM CALL
 6227: loc_6227:
 6227: (0A) jmpIf(VAR(0x13) != 134, @6233)
-622D: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C8E (bank1.mat)
+622D: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C8E (bank1.mat)
 6232: (05) ret // RETURN FROM CALL
 6233: loc_6233:
 6233: (0A) jmpIf(VAR(0x13) != 135, @623F)
-6239: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2CAA (bank1.mat)
+6239: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2CAA (bank1.mat)
 623E: (05) ret // RETURN FROM CALL
 623F: loc_623F:
 623F: (0A) jmpIf(VAR(0x13) != 136, @624B)
-6245: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2CC2 (bank1.mat)
+6245: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2CC2 (bank1.mat)
 624A: (05) ret // RETURN FROM CALL
 624B: loc_624B:
 624B: (0A) jmpIf(VAR(0x13) != 137, @625B)
-6251: (54) drawShape(code=0x54, x=33, y=39); // offset=0x3446 (bank1.mat)
+6251: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3446 (bank1.mat)
 6256: (00) VAR(0x13) = -2
 625A: (05) ret // RETURN FROM CALL
 625B: loc_625B:
@@ -8596,26 +8596,26 @@
 625D: (0A) jmpIf(VAR(0x13) >= 100, @62A9)
 6263: (0A) jmpIf(VAR(0x13) <= 3, @628B)
 6269: (0A) jmpIf(VAR(0x13) <= 5, @6279)
-626F: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2612 (bank1.mat)
+626F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2612 (bank1.mat)
 6274: (00) VAR(0x13) = -2
 6278: (05) ret // RETURN FROM CALL
 6279: loc_6279:
 6279: (0A) jmpIf(VAR(0x13) <= 4, @6285)
-627F: (54) drawShape(code=0x54, x=33, y=39); // offset=0x25FE (bank1.mat)
+627F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x25FE (bank1.mat)
 6284: (05) ret // RETURN FROM CALL
 6285: loc_6285:
-6285: (54) drawShape(code=0x54, x=33, y=39); // offset=0x25E2 (bank1.mat)
+6285: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x25E2 (bank1.mat)
 628A: (05) ret // RETURN FROM CALL
 628B: loc_628B:
 628B: (0A) jmpIf(VAR(0x13) <= 2, @6297)
-6291: (54) drawShape(code=0x54, x=33, y=39); // offset=0x25C2 (bank1.mat)
+6291: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x25C2 (bank1.mat)
 6296: (05) ret // RETURN FROM CALL
 6297: loc_6297:
 6297: (0A) jmpIf(VAR(0x13) <= 1, @62A3)
-629D: (54) drawShape(code=0x54, x=33, y=39); // offset=0x25A6 (bank1.mat)
+629D: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x25A6 (bank1.mat)
 62A2: (05) ret // RETURN FROM CALL
 62A3: loc_62A3:
-62A3: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2572 (bank1.mat)
+62A3: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2572 (bank1.mat)
 62A8: (05) ret // RETURN FROM CALL
 62A9: loc_62A9:
 62A9: (0A) jmpIf(VAR(0x13) >= 200, @63BC)
@@ -8625,82 +8625,82 @@
 62C1: (0A) jmpIf(VAR(0x13) != 110, @62DC)
 62C7: (18) playSound(res=86, freq=20, vol=64, channel=1)
 62CD: (0D) selectPage(page=0)
-62CF: (54) drawShape(code=0x54, x=33, y=39); // offset=0x285E (bank1.mat)
+62CF: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x285E (bank1.mat)
 62D4: (0D) selectPage(page=255)
-62D6: (54) drawShape(code=0x54, x=33, y=39); // offset=0x428A (bank1.mat)
+62D6: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x428A (bank1.mat)
 62DB: (05) ret // RETURN FROM CALL
 62DC: loc_62DC:
 62DC: (0A) jmpIf(VAR(0x13) != 111, @62E8)
-62E2: (54) drawShape(code=0x54, x=33, y=39); // offset=0x42D6 (bank1.mat)
+62E2: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x42D6 (bank1.mat)
 62E7: (05) ret // RETURN FROM CALL
 62E8: loc_62E8:
 62E8: (0A) jmpIf(VAR(0x13) != 112, @62F4)
-62EE: (54) drawShape(code=0x54, x=33, y=39); // offset=0x42FC (bank1.mat)
+62EE: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x42FC (bank1.mat)
 62F3: (05) ret // RETURN FROM CALL
 62F4: loc_62F4:
 62F4: (0A) jmpIf(VAR(0x13) != 113, @6300)
-62FA: (54) drawShape(code=0x54, x=33, y=39); // offset=0x434C (bank1.mat)
+62FA: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x434C (bank1.mat)
 62FF: (05) ret // RETURN FROM CALL
 6300: loc_6300:
 6300: (0A) jmpIf(VAR(0x13) != 114, @630C)
-6306: (54) drawShape(code=0x54, x=33, y=39); // offset=0x439C (bank1.mat)
+6306: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x439C (bank1.mat)
 630B: (05) ret // RETURN FROM CALL
 630C: loc_630C:
 630C: (0A) jmpIf(VAR(0x13) != 115, @6318)
-6312: (54) drawShape(code=0x54, x=33, y=39); // offset=0x43EC (bank1.mat)
+6312: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x43EC (bank1.mat)
 6317: (05) ret // RETURN FROM CALL
 6318: loc_6318:
 6318: (0A) jmpIf(VAR(0x13) != 116, @6324)
-631E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x4442 (bank1.mat)
+631E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x4442 (bank1.mat)
 6323: (05) ret // RETURN FROM CALL
 6324: loc_6324:
 6324: (0A) jmpIf(VAR(0x13) != 117, @6330)
-632A: (54) drawShape(code=0x54, x=33, y=39); // offset=0x44AE (bank1.mat)
+632A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x44AE (bank1.mat)
 632F: (05) ret // RETURN FROM CALL
 6330: loc_6330:
 6330: (0A) jmpIf(VAR(0x13) != 118, @633C)
-6336: (54) drawShape(code=0x54, x=33, y=39); // offset=0x44F4 (bank1.mat)
+6336: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x44F4 (bank1.mat)
 633B: (05) ret // RETURN FROM CALL
 633C: loc_633C:
-633C: (54) drawShape(code=0x54, x=33, y=39); // offset=0x4514 (bank1.mat)
+633C: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x4514 (bank1.mat)
 6341: (00) VAR(0x13) = -2
 6345: (05) ret // RETURN FROM CALL
 6346: loc_6346:
 6346: (0A) jmpIf(VAR(0x13) != 129, @6358)
 634C: (18) playSound(res=90, freq=20, vol=64, channel=0)
-6352: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2CD6 (bank1.mat)
+6352: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2CD6 (bank1.mat)
 6357: (05) ret // RETURN FROM CALL
 6358: loc_6358:
 6358: (0A) jmpIf(VAR(0x13) != 130, @6364)
-635E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x34B0 (bank1.mat)
+635E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x34B0 (bank1.mat)
 6363: (05) ret // RETURN FROM CALL
 6364: loc_6364:
 6364: (0A) jmpIf(VAR(0x13) != 131, @6370)
-636A: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C26 (bank1.mat)
+636A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C26 (bank1.mat)
 636F: (05) ret // RETURN FROM CALL
 6370: loc_6370:
 6370: (0A) jmpIf(VAR(0x13) != 132, @637C)
-6376: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C4A (bank1.mat)
+6376: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C4A (bank1.mat)
 637B: (05) ret // RETURN FROM CALL
 637C: loc_637C:
 637C: (0A) jmpIf(VAR(0x13) != 133, @6388)
-6382: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C72 (bank1.mat)
+6382: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C72 (bank1.mat)
 6387: (05) ret // RETURN FROM CALL
 6388: loc_6388:
 6388: (0A) jmpIf(VAR(0x13) != 134, @6394)
-638E: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2C8E (bank1.mat)
+638E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2C8E (bank1.mat)
 6393: (05) ret // RETURN FROM CALL
 6394: loc_6394:
 6394: (0A) jmpIf(VAR(0x13) != 135, @63A0)
-639A: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2CAA (bank1.mat)
+639A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2CAA (bank1.mat)
 639F: (05) ret // RETURN FROM CALL
 63A0: loc_63A0:
 63A0: (0A) jmpIf(VAR(0x13) != 136, @63AC)
-63A6: (54) drawShape(code=0x54, x=33, y=39); // offset=0x2CC2 (bank1.mat)
+63A6: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2CC2 (bank1.mat)
 63AB: (05) ret // RETURN FROM CALL
 63AC: loc_63AC:
 63AC: (0A) jmpIf(VAR(0x13) != 137, @63BC)
-63B2: (54) drawShape(code=0x54, x=33, y=39); // offset=0x3446 (bank1.mat)
+63B2: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x3446 (bank1.mat)
 63B7: (00) VAR(0x13) = -2
 63BB: (05) ret // RETURN FROM CALL
 63BC: loc_63BC:
@@ -8714,7 +8714,7 @@
 63CB: (04) call(@652C)
 63CE: (00) VAR(0x2C) = 1
 63D2: (0A) jmpIf(VAR(0x1D) != 0, @642E)
-63D8: (54) drawShape(code=0x54, x=34, y=39); // offset=0x24F6 (bank1.mat)
+63D8: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x24F6 (bank1.mat)
 63DD: (05) ret // RETURN FROM CALL
 63DE: loc_63DE:
 63DE: (01) VAR(0x22) = VAR(0x21)
@@ -8733,7 +8733,7 @@
 6403: (04) call(@652C)
 6406: (00) VAR(0x2C) = 0
 640A: (0A) jmpIf(VAR(0x1D) != 0, @642E)
-6410: (54) drawShape(code=0x54, x=34, y=39); // offset=0x24F6 (bank1.mat)
+6410: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x24F6 (bank1.mat)
 6415: (05) ret // RETURN FROM CALL
 6416: loc_6416:
 6416: (01) VAR(0x22) = VAR(0x21)
@@ -8745,7 +8745,7 @@
 642A: (07) jmp(@642E)
 642D: (11) removeTask // STOP SCRIPT TASK
 642E: loc_642E:
-642E: (54) drawShape(code=0x54, x=34, y=39); // offset=0x6334 (bank1.mat)
+642E: (54) drawShape(code=0x54, x=VAR(0x22), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x6334 (bank1.mat)
 6433: (00) VAR(0x13) = 128
 6437: (01) VAR(0x21) = VAR(0x22)
 643A: (0A) jmpIf(VAR(0x1D) < 10, @6458)
@@ -8838,19 +8838,19 @@
 6548: (03) VAR(0x2C) += 1
 654C: loc_654C:
 654C: (0A) jmpIf(VAR(0x2C) < 112, @6562)
-6552: (54) drawShape(code=0x54, x=43, y=39); // offset=0x255A (bank1.mat)
+6552: (54) drawShape(code=0x54, x=VAR(0x2B), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x255A (bank1.mat)
 6557: (03) VAR(0x2C) -= 112
 655B: (03) VAR(0x2B) += 112
 655F: (07) jmp(@654C)
 6562: loc_6562:
 6562: (0A) jmpIf(VAR(0x2C) < 48, @6578)
-6568: (54) drawShape(code=0x54, x=43, y=39); // offset=0x2542 (bank1.mat)
+6568: (54) drawShape(code=0x54, x=VAR(0x2B), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x2542 (bank1.mat)
 656D: (03) VAR(0x2C) -= 48
 6571: (03) VAR(0x2B) += 48
 6575: (07) jmp(@654C)
 6578: loc_6578:
 6578: (0A) jmpIf(VAR(0x2C) < 16, @658E)
-657E: (54) drawShape(code=0x54, x=43, y=39); // offset=0x252A (bank1.mat)
+657E: (54) drawShape(code=0x54, x=VAR(0x2B), y=VAR(0x27), zoom=64, polygons=polygons1); // offset=0x252A (bank1.mat)
 6583: (03) VAR(0x2C) -= 16
 6587: (03) VAR(0x2B) += 16
 658B: (07) jmp(@654C)
@@ -9117,12 +9117,12 @@
 6853: loc_6853:
 6853: (0A) jmpIf(VAR(0x27) != VAR(0x67), @68A6)
 6859: (0A) jmpIf(VAR(0x22) != 0, @6867)
-685F: (54) drawShape(code=0x54, x=33, y=38); // offset=0x13C6 (bank1.mat)
+685F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x13C6 (bank1.mat)
 6864: (07) jmp(@68A6)
 6867: loc_6867:
 6867: (0A) jmpIf(VAR(0x22) < 8192, @687A)
 686E: (03) VAR(0x22) -= 8192
-6872: (54) drawShape(code=0x54, x=33, y=38); // offset=0x13C6 (bank1.mat)
+6872: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x13C6 (bank1.mat)
 6877: (07) jmp(@68A6)
 687A: loc_687A:
 687A: (14) VAR(0x27) &= 16384
@@ -9140,30 +9140,30 @@
 68AB: (11) removeTask // STOP SCRIPT TASK
 68AC: loc_68AC:
 68AC: (0A) jmpIf(VAR(0x27) != 3, @68BE)
-68B2: (54) drawShape(code=0x54, x=33, y=38); // offset=0x1458 (bank1.mat)
+68B2: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x1458 (bank1.mat)
 68B7: (03) VAR(0x22) -= 1
 68BB: (07) jmp(@68A6)
 68BE: loc_68BE:
 68BE: (0A) jmpIf(VAR(0x27) != 1, @68CC)
-68C4: (54) drawShape(code=0x54, x=33, y=38); // offset=0x1438 (bank1.mat)
+68C4: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x1438 (bank1.mat)
 68C9: (07) jmp(@68A6)
 68CC: loc_68CC:
-68CC: (54) drawShape(code=0x54, x=33, y=38); // offset=0x1418 (bank1.mat)
+68CC: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x1418 (bank1.mat)
 68D1: (07) jmp(@68A6)
 68D4: (11) removeTask // STOP SCRIPT TASK
 68D5: loc_68D5:
 68D5: (0A) jmpIf(VAR(0x27) != 3, @68EA)
-68DB: (54) drawShape(code=0x54, x=33, y=38); // offset=0x26A2 (bank1.mat)
+68DB: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x26A2 (bank1.mat)
 68E0: (04) call(@6907)
 68E3: (03) VAR(0x22) -= 1
 68E7: (07) jmp(@68A6)
 68EA: loc_68EA:
 68EA: (0A) jmpIf(VAR(0x27) != 1, @68FB)
-68F0: (54) drawShape(code=0x54, x=33, y=38); // offset=0x266E (bank1.mat)
+68F0: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x266E (bank1.mat)
 68F5: (04) call(@6907)
 68F8: (07) jmp(@68A6)
 68FB: loc_68FB:
-68FB: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2636 (bank1.mat)
+68FB: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2636 (bank1.mat)
 6900: (04) call(@6907)
 6903: (07) jmp(@68A6)
 6906: (11) removeTask // STOP SCRIPT TASK
@@ -9171,50 +9171,50 @@
 6907: // func_6907
 6907: (0A) jmpIf(VAR(0x22) <= 150, @78B5)
 690D: (03) VAR(0x21) -= 2
-6911: (54) drawShape(code=0x54, x=33, y=38); // offset=0x26EE (bank1.mat)
+6911: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x26EE (bank1.mat)
 6916: (03) VAR(0x21) += 2
 691A: (0A) jmpIf(VAR(0x22) <= 300, @78B5)
 6921: (03) VAR(0x21) += 2
-6925: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2706 (bank1.mat)
+6925: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2706 (bank1.mat)
 692A: (03) VAR(0x21) -= 2
 692E: (05) ret // RETURN FROM CALL
 692F: loc_692F:
 692F: (0A) jmpIf(VAR(0x27) != 3, @6941)
-6935: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2706 (bank1.mat)
+6935: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2706 (bank1.mat)
 693A: (03) VAR(0x22) -= 1
 693E: (07) jmp(@68A6)
 6941: loc_6941:
 6941: (0A) jmpIf(VAR(0x27) != 1, @694F)
-6947: (54) drawShape(code=0x54, x=33, y=38); // offset=0x26EE (bank1.mat)
+6947: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x26EE (bank1.mat)
 694C: (07) jmp(@68A6)
 694F: loc_694F:
-694F: (54) drawShape(code=0x54, x=33, y=38); // offset=0x26D2 (bank1.mat)
+694F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x26D2 (bank1.mat)
 6954: (07) jmp(@68A6)
 6957: (11) removeTask // STOP SCRIPT TASK
 6958: loc_6958:
 6958: (0A) jmpIf(VAR(0x27) != 3, @696A)
-695E: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2744 (bank1.mat)
+695E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2744 (bank1.mat)
 6963: (03) VAR(0x22) -= 1
 6967: (07) jmp(@68A6)
 696A: loc_696A:
 696A: (0A) jmpIf(VAR(0x27) != 1, @6978)
-6970: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2732 (bank1.mat)
+6970: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2732 (bank1.mat)
 6975: (07) jmp(@68A6)
 6978: loc_6978:
-6978: (54) drawShape(code=0x54, x=33, y=38); // offset=0x271E (bank1.mat)
+6978: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x271E (bank1.mat)
 697D: (07) jmp(@68A6)
 6980: (11) removeTask // STOP SCRIPT TASK
 6981: loc_6981:
 6981: (0A) jmpIf(VAR(0x27) != 3, @6993)
-6987: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2772 (bank1.mat)
+6987: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2772 (bank1.mat)
 698C: (03) VAR(0x22) -= 1
 6990: (07) jmp(@68A6)
 6993: loc_6993:
 6993: (0A) jmpIf(VAR(0x27) != 1, @69A1)
-6999: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2760 (bank1.mat)
+6999: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2760 (bank1.mat)
 699E: (07) jmp(@68A6)
 69A1: loc_69A1:
-69A1: (54) drawShape(code=0x54, x=33, y=38); // offset=0x2754 (bank1.mat)
+69A1: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x26), zoom=64, polygons=polygons1); // offset=0x2754 (bank1.mat)
 69A6: (07) jmp(@68A6)
 69A9: (11) removeTask // STOP SCRIPT TASK
 
@@ -9225,17 +9225,17 @@
 
 69B2: // START OF SCRIPT TASK
 69B2: (04) call(@69AA)
-69B5: (64) drawShape(code=0x64, x=5, y=34); // offset=0x1CDE (bank1.mat)
+69B5: (64) drawShape(code=0x64, x=5, y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 69BA: (06) yieldTask // PAUSE SCRIPT TASK
 69BB: (04) call(@69AA)
-69BE: (64) drawShape(code=0x64, x=10, y=34); // offset=0x1D0A (bank1.mat)
+69BE: (64) drawShape(code=0x64, x=10, y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 69C3: (06) yieldTask // PAUSE SCRIPT TASK
 69C4: (04) call(@69AA)
-69C7: (64) drawShape(code=0x64, x=15, y=34); // offset=0x1D3A (bank1.mat)
+69C7: (64) drawShape(code=0x64, x=15, y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 69CC: (06) yieldTask // PAUSE SCRIPT TASK
-69CD: (64) drawShape(code=0x64, x=16, y=64); // offset=0x13C6 (bank1.mat)
+69CD: (64) drawShape(code=0x64, x=16, y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x13C6 (bank1.mat)
 69D2: (06) yieldTask // PAUSE SCRIPT TASK
-69D3: (64) drawShape(code=0x64, x=17, y=64); // offset=0x13FE (bank1.mat)
+69D3: (64) drawShape(code=0x64, x=17, y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x13FE (bank1.mat)
 69D8: (00) VAR(0x21) = 17
 69DC: (01) VAR(0x08) = VAR(0x40)
 69DF: (01) VAR(0x10) = VAR(0x67)
@@ -9244,17 +9244,17 @@
 
 69E6: // START OF SCRIPT TASK
 69E6: (04) call(@69AA)
-69E9: (74) drawShape(code=0x74, x=59, y=34); // offset=0x1CDE (bank1.mat)
+69E9: (74) drawShape(code=0x74, x=315, y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 69EE: (06) yieldTask // PAUSE SCRIPT TASK
 69EF: (04) call(@69AA)
-69F2: (74) drawShape(code=0x74, x=51, y=34); // offset=0x1D0A (bank1.mat)
+69F2: (74) drawShape(code=0x74, x=307, y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 69F7: (06) yieldTask // PAUSE SCRIPT TASK
 69F8: (04) call(@69AA)
-69FB: (74) drawShape(code=0x74, x=47, y=34); // offset=0x1D3A (bank1.mat)
+69FB: (74) drawShape(code=0x74, x=303, y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 6A00: (06) yieldTask // PAUSE SCRIPT TASK
-6A01: (74) drawShape(code=0x74, x=44, y=64); // offset=0x13C6 (bank1.mat)
+6A01: (74) drawShape(code=0x74, x=300, y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x13C6 (bank1.mat)
 6A06: (06) yieldTask // PAUSE SCRIPT TASK
-6A07: (74) drawShape(code=0x74, x=43, y=64); // offset=0x13FE (bank1.mat)
+6A07: (74) drawShape(code=0x74, x=299, y=VAR(0x40), zoom=64, polygons=polygons1); // offset=0x13FE (bank1.mat)
 6A0C: (00) VAR(0x21) = 290
 6A10: (01) VAR(0x08) = VAR(0x40)
 6A13: (01) VAR(0x10) = VAR(0x67)
@@ -9323,17 +9323,17 @@
 6AD5: (0A) jmpIf(VAR(0xFA) == 0, @6C10)
 6ADB: (0A) jmpIf(VAR(0x0F) < 4, @6ABC)
 6AE1: (04) call(@6A66)
-6AE4: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+6AE4: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 6AE9: (06) yieldTask // PAUSE SCRIPT TASK
 6AEA: (04) call(@6A66)
-6AED: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+6AED: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 6AF2: (06) yieldTask // PAUSE SCRIPT TASK
 6AF3: (04) call(@6A66)
-6AF6: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+6AF6: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 6AFB: (06) yieldTask // PAUSE SCRIPT TASK
 6AFC: (0A) jmpIf(VAR(0x04) >= 16384, @6C10)
 6B03: (04) call(@6A66)
-6B06: (54) drawShape(code=0x54, x=33, y=34); // offset=0x140C (bank1.mat)
+6B06: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x140C (bank1.mat)
 6B0B: (18) playSound(res=91, freq=20, vol=64, channel=1)
 6B11: (0A) jmpIf(VAR(0xFA) == 0, @6BEF)
 6B17: (07) jmp(@6B8D)
@@ -9351,17 +9351,17 @@
 6B3D: (0A) jmpIf(VAR(0xFB) == -1, @6C10)
 6B44: (0A) jmpIf(VAR(0x0F) < 4, @6B25)
 6B4A: (04) call(@6A66)
-6B4D: (54) drawShape(code=0x54, x=33, y=34); // offset=0x136A (bank1.mat)
+6B4D: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x136A (bank1.mat)
 6B52: (06) yieldTask // PAUSE SCRIPT TASK
 6B53: (04) call(@6A66)
-6B56: (54) drawShape(code=0x54, x=33, y=34); // offset=0x137E (bank1.mat)
+6B56: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x137E (bank1.mat)
 6B5B: (06) yieldTask // PAUSE SCRIPT TASK
 6B5C: (04) call(@6A66)
-6B5F: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1392 (bank1.mat)
+6B5F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1392 (bank1.mat)
 6B64: (06) yieldTask // PAUSE SCRIPT TASK
 6B65: (0A) jmpIf(VAR(0x04) >= 16384, @6C10)
 6B6C: (04) call(@6A66)
-6B6F: (54) drawShape(code=0x54, x=33, y=34); // offset=0x13AA (bank1.mat)
+6B6F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x13AA (bank1.mat)
 6B74: (18) playSound(res=91, freq=20, vol=64, channel=1)
 6B7A: (0A) jmpIf(VAR(0xFC) != 0, @6C10)
 6B80: (0A) jmpIf(VAR(0xFB) == -1, @6C10)
@@ -9372,31 +9372,31 @@
 6B94: (0A) jmpIf(VAR(0xFB) == -1, @6BE7)
 6B9B: (0A) jmpIf(VAR(0xFA) == 0, @6BE7)
 6BA1: (04) call(@6A66)
-6BA4: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1CDE (bank1.mat)
+6BA4: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1CDE (bank1.mat)
 6BA9: (06) yieldTask // PAUSE SCRIPT TASK
 6BAA: (0A) jmpIf(VAR(0xFA) == 0, @6BE7)
 6BB0: (04) call(@6A66)
-6BB3: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+6BB3: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 6BB8: (06) yieldTask // PAUSE SCRIPT TASK
 6BB9: (0A) jmpIf(VAR(0xFA) == 0, @6BE7)
 6BBF: (04) call(@6A66)
-6BC2: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D3A (bank1.mat)
+6BC2: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D3A (bank1.mat)
 6BC7: (06) yieldTask // PAUSE SCRIPT TASK
 6BC8: (0A) jmpIf(VAR(0xFA) == 0, @6BE7)
 6BCE: (04) call(@6A66)
-6BD1: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D0A (bank1.mat)
+6BD1: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D0A (bank1.mat)
 6BD6: (03) VAR(0x0F) += 4
 6BDA: (0A) jmpIf(VAR(0x0F) < 20, @6B8D)
 6BE0: (06) yieldTask // PAUSE SCRIPT TASK
 6BE1: (0A) jmpIf(VAR(0xFA) == 1, @6C5C)
 6BE7: loc_6BE7:
 6BE7: (04) call(@6A66)
-6BEA: (54) drawShape(code=0x54, x=33, y=2); // offset=0x13C6 (bank1.mat)
+6BEA: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x13C6 (bank1.mat)
 6BEF: loc_6BEF:
 6BEF: (06) yieldTask // PAUSE SCRIPT TASK
 6BF0: (18) playSound(res=88, freq=20, vol=64, channel=1)
 6BF6: (04) call(@6A66)
-6BF9: (54) drawShape(code=0x54, x=33, y=2); // offset=0x13FE (bank1.mat)
+6BF9: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x13FE (bank1.mat)
 6BFE: (0A) jmpIf(VAR(0x67) >= 1000, @6C15)
 6C05: (03) VAR(0x06) -= 10
 6C09: (04) call(@66C2)
@@ -9407,50 +9407,50 @@
 6C15: loc_6C15:
 6C15: (06) yieldTask // PAUSE SCRIPT TASK
 6C16: (04) call(@6A66)
-6C19: (54) drawShape(code=0x54, x=33, y=2); // offset=0x1458 (bank1.mat)
+6C19: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1458 (bank1.mat)
 6C1E: (03) VAR(0x21) -= 5
-6C22: (54) drawShape(code=0x54, x=33, y=2); // offset=0x271E (bank1.mat)
+6C22: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x271E (bank1.mat)
 6C27: (03) VAR(0x21) += 10
-6C2B: (54) drawShape(code=0x54, x=33, y=2); // offset=0x2706 (bank1.mat)
+6C2B: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2706 (bank1.mat)
 6C30: (06) yieldTask // PAUSE SCRIPT TASK
 6C31: (04) call(@6A66)
 6C34: (03) VAR(0x21) -= 7
-6C38: (54) drawShape(code=0x54, x=33, y=2); // offset=0x26EE (bank1.mat)
+6C38: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x26EE (bank1.mat)
 6C3D: (03) VAR(0x21) -= 10
-6C41: (54) drawShape(code=0x54, x=33, y=2); // offset=0x2732 (bank1.mat)
+6C41: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2732 (bank1.mat)
 6C46: (03) VAR(0x21) += 24
-6C4A: (54) drawShape(code=0x54, x=33, y=2); // offset=0x271E (bank1.mat)
+6C4A: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x271E (bank1.mat)
 6C4F: (03) VAR(0x21) += 10
-6C53: (54) drawShape(code=0x54, x=33, y=2); // offset=0x2744 (bank1.mat)
+6C53: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x2744 (bank1.mat)
 6C58: (07) jmp(@6C10)
 6C5B: (11) removeTask // STOP SCRIPT TASK
 6C5C: loc_6C5C:
 6C5C: (04) call(@6A66)
-6C5F: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D46 (bank1.mat)
+6C5F: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D46 (bank1.mat)
 6C64: (18) playSound(res=89, freq=20, vol=64, channel=1)
 6C6A: (06) yieldTask // PAUSE SCRIPT TASK
 6C6B: (04) call(@6A66)
-6C6E: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1D72 (bank1.mat)
+6C6E: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1D72 (bank1.mat)
 6C73: loc_6C73:
 6C73: (06) yieldTask // PAUSE SCRIPT TASK
 6C74: (04) call(@6A1A)
-6C77: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1DA2 (bank1.mat)
+6C77: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1DA2 (bank1.mat)
 6C7C: (0A) jmpIf(VAR(0xFC) != 0, @6CD4)
 6C82: (0A) jmpIf(VAR(0xFB) == -1, @6CD4)
 6C89: (0A) jmpIf(VAR(0xFA) == 0, @6CD4)
 6C8F: (06) yieldTask // PAUSE SCRIPT TASK
 6C90: (04) call(@6A1A)
-6C93: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1DD6 (bank1.mat)
+6C93: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1DD6 (bank1.mat)
 6C98: (0A) jmpIf(VAR(0xFA) == 0, @6CD4)
 6C9E: (0A) jmpIf(VAR(0xFB) == -1, @6CD4)
 6CA5: (06) yieldTask // PAUSE SCRIPT TASK
 6CA6: (04) call(@6A1A)
-6CA9: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1E0A (bank1.mat)
+6CA9: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1E0A (bank1.mat)
 6CAE: (0A) jmpIf(VAR(0xFA) == 0, @6CD4)
 6CB4: (0A) jmpIf(VAR(0xFB) == -1, @6CD4)
 6CBB: (06) yieldTask // PAUSE SCRIPT TASK
 6CBC: (04) call(@6A1A)
-6CBF: (54) drawShape(code=0x54, x=33, y=34); // offset=0x1E16 (bank1.mat)
+6CBF: (54) drawShape(code=0x54, x=VAR(0x21), y=VAR(0x22), zoom=64, polygons=polygons1); // offset=0x1E16 (bank1.mat)
 6CC4: (0A) jmpIf(VAR(0xFA) == 0, @6CD4)
 6CCA: (0A) jmpIf(VAR(0xFB) == -1, @6CD4)
 6CD1: (07) jmp(@6C73)
@@ -9797,33 +9797,33 @@
 70F8: loc_70F8:
 70F8: (0A) jmpIf(VAR(0x04) < 0, @711F)
 70FE: (0A) jmpIf(VAR(0x2F) < 30, @710C)
-7104: (54) drawShape(code=0x54, x=1, y=2); // offset=0x5AE2 (bank1.mat)
+7104: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x5AE2 (bank1.mat)
 7109: (07) jmp(@711F)
 710C: loc_710C:
 710C: (0A) jmpIf(VAR(0x2F) < 20, @711A)
-7112: (54) drawShape(code=0x54, x=1, y=2); // offset=0x5ABA (bank1.mat)
+7112: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x5ABA (bank1.mat)
 7117: (07) jmp(@711F)
 711A: loc_711A:
-711A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4754 (bank2.mat)
+711A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4754 (bank2.mat)
 711F: loc_711F:
 711F: (06) yieldTask // PAUSE SCRIPT TASK
 7120: (07) jmp(@70E2)
 7123: loc_7123:
 7123: (0A) jmpIf(VAR(0x2F) < 30, @715C)
 7129: (00) VAR(0xF9) = -4
-712D: (54) drawShape(code=0x54, x=1, y=2); // offset=0x5B1C (bank1.mat)
+712D: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x5B1C (bank1.mat)
 7132: (04) call(@7171)
 7135: (06) yieldTask // PAUSE SCRIPT TASK
-7136: (54) drawShape(code=0x54, x=1, y=2); // offset=0x5B68 (bank1.mat)
+7136: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x5B68 (bank1.mat)
 713B: (04) call(@7171)
 713E: (06) yieldTask // PAUSE SCRIPT TASK
-713F: (54) drawShape(code=0x54, x=1, y=2); // offset=0x5BA4 (bank1.mat)
+713F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x5BA4 (bank1.mat)
 7144: (04) call(@7171)
 7147: (15) VAR(0x04) |= 16384
 714B: (08) installTask(63, @1392)
 714F: loc_714F:
 714F: (06) yieldTask // PAUSE SCRIPT TASK
-7150: (54) drawShape(code=0x54, x=1, y=2); // offset=0x5BE4 (bank1.mat)
+7150: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x5BE4 (bank1.mat)
 7155: (04) call(@7171)
 7158: (07) jmp(@714F)
 715B: (11) removeTask // STOP SCRIPT TASK
@@ -9837,11 +9837,11 @@
 7170: (11) removeTask // STOP SCRIPT TASK
 
 7171: // func_7171
-7171: (78) drawShape(code=0x78, x=64, y=184); // offset=0x5C30 (bank1.mat)
-7176: (AE) drawShape(code=0xAE, x=16, y=184); // offset=0x5C30 (bank1.mat)
+7171: (78) drawShape(code=0x78, x=320, y=184, zoom=64, polygons=polygons1); // offset=0x5C30 (bank1.mat)
+7176: (AE) drawShape(code=0xAE, x=16, y=184, zoom=64, polygons=polygons1); // offset=0x5C30 (bank1.mat)
 717A: (05) ret // RETURN FROM CALL
 717B: loc_717B:
-717B: (AE) drawShape(code=0xAE, x=160, y=19); // offset=0x5C30 (bank1.mat)
+717B: (AE) drawShape(code=0xAE, x=160, y=19, zoom=0, polygons=polygons1); // offset=0x5C30 (bank1.mat)
 717F: (06) yieldTask // PAUSE SCRIPT TASK
 7180: (0A) jmpIf(VAR(0x02) < 100, @717B)
 7186: (11) removeTask // STOP SCRIPT TASK
@@ -9867,19 +9867,19 @@
 71BB: (01) VAR(0xF8) = VAR(0x04)
 71BE: (14) VAR(0xF8) &= 16
 71C2: (0A) jmpIf(VAR(0xF8) == 16, @71D1)
-71C8: (54) drawShape(code=0x54, x=1, y=2); // offset=0x46CC (bank1.mat)
+71C8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x46CC (bank1.mat)
 71CD: (06) yieldTask // PAUSE SCRIPT TASK
 71CE: (07) jmp(@7187)
 71D1: loc_71D1:
 71D1: (0A) jmpIf(VAR(0x34) < 5, @71DF)
-71D7: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1478 (bank1.mat)
+71D7: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1478 (bank1.mat)
 71DC: (07) jmp(@71F2)
 71DF: loc_71DF:
 71DF: (0A) jmpIf(VAR(0x34) < 3, @71ED)
-71E5: (54) drawShape(code=0x54, x=1, y=2); // offset=0x46F4 (bank1.mat)
+71E5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 71EA: (07) jmp(@71F2)
 71ED: loc_71ED:
-71ED: (54) drawShape(code=0x54, x=1, y=2); // offset=0x46F4 (bank1.mat)
+71ED: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x46F4 (bank1.mat)
 71F2: loc_71F2:
 71F2: (06) yieldTask // PAUSE SCRIPT TASK
 71F3: (07) jmp(@7187)
@@ -9890,41 +9890,41 @@
 7203: (0A) jmpIf(VAR(0xF8) == 16, @7245)
 7209: (0A) jmpIf(VAR(0x67) == 136, @722F)
 720F: (0A) jmpIf(VAR(0x67) == 137, @722F)
-7215: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0690 (bank1.mat)
+7215: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0690 (bank1.mat)
 721A: (06) yieldTask // PAUSE SCRIPT TASK
 721B: (00) VAR(0x03) = 3
 721F: (18) playSound(res=96, freq=20, vol=64, channel=0)
 7225: loc_7225:
-7225: (54) drawShape(code=0x54, x=1, y=2); // offset=0x066C (bank1.mat)
+7225: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x066C (bank1.mat)
 722A: (06) yieldTask // PAUSE SCRIPT TASK
 722B: (09) jmpIfVar(VAR(0x03), @7225)
 722F: loc_722F:
 722F: (00) VAR(0x63) = 1
 7233: (04) call(@B642)
-7236: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0690 (bank1.mat)
+7236: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0690 (bank1.mat)
 723B: (06) yieldTask // PAUSE SCRIPT TASK
-723C: (54) drawShape(code=0x54, x=1, y=2); // offset=0x06B4 (bank1.mat)
+723C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x06B4 (bank1.mat)
 7241: (07) jmp(@BCB1)
 7244: (11) removeTask // STOP SCRIPT TASK
 7245: loc_7245:
 7245: (0A) jmpIf(VAR(0x67) == 136, @7274)
 724B: (0A) jmpIf(VAR(0x67) == 137, @7274)
-7251: (54) drawShape(code=0x54, x=1, y=2); // offset=0x04E8 (bank1.mat)
+7251: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x04E8 (bank1.mat)
 7256: (06) yieldTask // PAUSE SCRIPT TASK
 7257: (00) VAR(0x03) = 3
 725B: (04) call(@30C6)
 725E: (0A) jmpIf(VAR(0x3A) > 1, @726A)
 7264: (18) playSound(res=121, freq=20, vol=64, channel=1)
 726A: loc_726A:
-726A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x61B0 (bank2.mat)
+726A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x61B0 (bank2.mat)
 726F: (06) yieldTask // PAUSE SCRIPT TASK
 7270: (09) jmpIfVar(VAR(0x03), @726A)
 7274: loc_7274:
 7274: (00) VAR(0x63) = 2
 7278: (04) call(@B647)
-727B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x04E8 (bank1.mat)
+727B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x04E8 (bank1.mat)
 7280: (06) yieldTask // PAUSE SCRIPT TASK
-7281: (54) drawShape(code=0x54, x=1, y=2); // offset=0x054C (bank1.mat)
+7281: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x054C (bank1.mat)
 7286: (07) jmp(@BE71)
 7289: (11) removeTask // STOP SCRIPT TASK
 
@@ -10266,7 +10266,7 @@
 76C5: (07) jmp(@773D)
 76C8: loc_76C8:
 76C8: (0A) jmpIf(VAR(0x0E) != 6, @76D4)
-76CE: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1690 (bank1.mat)
+76CE: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1690 (bank1.mat)
 76D3: (05) ret // RETURN FROM CALL
 76D4: loc_76D4:
 76D4: (0A) jmpIf(VAR(0x0E) != 7, @76E7)
@@ -10277,55 +10277,55 @@
 76E7: (05) ret // RETURN FROM CALL
 76E8: (11) removeTask // STOP SCRIPT TASK
 76E9: loc_76E9:
-76E9: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0D1C (bank1.mat)
+76E9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0D1C (bank1.mat)
 76EE: (05) ret // RETURN FROM CALL
 76EF: loc_76EF:
-76EF: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4674 (bank1.mat)
+76EF: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4674 (bank1.mat)
 76F4: (05) ret // RETURN FROM CALL
 76F5: loc_76F5:
-76F5: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A92 (bank1.mat)
+76F5: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A92 (bank1.mat)
 76FA: (05) ret // RETURN FROM CALL
 76FB: loc_76FB:
-76FB: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4AAC (bank1.mat)
+76FB: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4AAC (bank1.mat)
 7700: (05) ret // RETURN FROM CALL
 7701: loc_7701:
-7701: (54) drawShape(code=0x54, x=7, y=8); // offset=0x6142 (bank1.mat)
+7701: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6142 (bank1.mat)
 7706: (05) ret // RETURN FROM CALL
 7707: loc_7707:
-7707: (54) drawShape(code=0x54, x=7, y=8); // offset=0x6166 (bank1.mat)
+7707: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6166 (bank1.mat)
 770C: (05) ret // RETURN FROM CALL
 770D: loc_770D:
-770D: (54) drawShape(code=0x54, x=7, y=8); // offset=0x650A (bank1.mat)
+770D: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x650A (bank1.mat)
 7712: (05) ret // RETURN FROM CALL
 7713: loc_7713:
-7713: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF69C (bank1.mat)
+7713: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF69C (bank1.mat)
 7718: (05) ret // RETURN FROM CALL
 7719: loc_7719:
-7719: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0FD6 (bank1.mat)
+7719: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0FD6 (bank1.mat)
 771E: (05) ret // RETURN FROM CALL
 771F: loc_771F:
-771F: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1012 (bank1.mat)
+771F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1012 (bank1.mat)
 7724: (05) ret // RETURN FROM CALL
 7725: loc_7725:
-7725: (54) drawShape(code=0x54, x=7, y=8); // offset=0x102A (bank1.mat)
+7725: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x102A (bank1.mat)
 772A: (05) ret // RETURN FROM CALL
 772B: loc_772B:
-772B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x6618 (bank1.mat)
+772B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6618 (bank1.mat)
 7730: (05) ret // RETURN FROM CALL
 7731: loc_7731:
-7731: (54) drawShape(code=0x54, x=7, y=8); // offset=0x105E (bank1.mat)
+7731: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x105E (bank1.mat)
 7736: (05) ret // RETURN FROM CALL
 7737: loc_7737:
-7737: (54) drawShape(code=0x54, x=7, y=8); // offset=0x6652 (bank1.mat)
+7737: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6652 (bank1.mat)
 773C: (05) ret // RETURN FROM CALL
 773D: loc_773D:
-773D: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1610 (bank1.mat)
+773D: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1610 (bank1.mat)
 7742: (05) ret // RETURN FROM CALL
 7743: loc_7743:
-7743: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4646 (bank1.mat)
+7743: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4646 (bank1.mat)
 7748: (05) ret // RETURN FROM CALL
 7749: loc_7749:
-7749: (54) drawShape(code=0x54, x=7, y=8); // offset=0x469C (bank1.mat)
+7749: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x469C (bank1.mat)
 774E: (05) ret // RETURN FROM CALL
 774F: loc_774F:
 774F: (01) VAR(0xF8) = VAR(0x09)
@@ -10334,10 +10334,10 @@
 775C: (0A) jmpIf(VAR(0xF8) == 2, @7769)
 7762: (05) ret // RETURN FROM CALL
 7763: loc_7763:
-7763: (54) drawShape(code=0x54, x=245, y=8); // offset=0x4966 (bank1.mat)
+7763: (54) drawShape(code=0x54, x=VAR(0xF5), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4966 (bank1.mat)
 7768: (05) ret // RETURN FROM CALL
 7769: loc_7769:
-7769: (54) drawShape(code=0x54, x=245, y=8); // offset=0x6602 (bank1.mat)
+7769: (54) drawShape(code=0x54, x=VAR(0xF5), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6602 (bank1.mat)
 776E: (05) ret // RETURN FROM CALL
 776F: loc_776F:
 776F: (01) VAR(0xF8) = VAR(0x09)
@@ -10348,56 +10348,56 @@
 7783: loc_7783:
 7783: (03) VAR(0x08) += 13
 7787: (03) VAR(0x07) -= 2
-778B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x493E (bank1.mat)
+778B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x493E (bank1.mat)
 7790: (03) VAR(0x07) += 2
 7794: (03) VAR(0x08) -= 13
 7798: (05) ret // RETURN FROM CALL
 7799: loc_7799:
 7799: (03) VAR(0x08) += 13
 779D: (03) VAR(0x07) -= 2
-77A1: (54) drawShape(code=0x54, x=7, y=8); // offset=0x655E (bank1.mat)
+77A1: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x655E (bank1.mat)
 77A6: (03) VAR(0x07) += 2
 77AA: (03) VAR(0x08) -= 13
 77AE: (05) ret // RETURN FROM CALL
 
 77AF: // func_77AF
-77AF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3EEC (bank2.mat)
+77AF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3EEC (bank2.mat)
 77B4: (01) VAR(0xF5) = VAR(0x07)
 77B7: (0A) jmpIf(VAR(0xF6) > 0, @77C2)
-77BD: (57) drawShape(code=0x57, x=7, y=8); // offset=0x6004 (bank2.mat)
+77BD: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x6004 (bank2.mat)
 77C2: loc_77C2:
 77C2: (0A) jmpIf(VAR(0x13) > VAR(0x30), @774F)
 77C8: (01) VAR(0xF8) = VAR(0x31)
 77CB: (14) VAR(0xF8) &= 4
 77CF: (0A) jmpIf(VAR(0xF8) == 0, @774F)
-77D5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5CBC (bank2.mat)
+77D5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5CBC (bank2.mat)
 77DA: (07) jmp(@774F)
 
 77DD: // func_77DD
-77DD: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3F4A (bank2.mat)
+77DD: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3F4A (bank2.mat)
 77E2: (01) VAR(0xF5) = VAR(0x07)
 77E5: (03) VAR(0xF5) -= 1
 77E9: (0A) jmpIf(VAR(0xF6) > 0, @77F4)
-77EF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x6010 (bank2.mat)
+77EF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x6010 (bank2.mat)
 77F4: loc_77F4:
 77F4: (0A) jmpIf(VAR(0x13) > VAR(0x30), @774F)
 77FA: (01) VAR(0xF8) = VAR(0x31)
 77FD: (14) VAR(0xF8) &= 4
 7801: (0A) jmpIf(VAR(0xF8) == 0, @774F)
-7807: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5CC4 (bank2.mat)
+7807: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5CC4 (bank2.mat)
 780C: (07) jmp(@774F)
 
 780F: // func_780F
-780F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4058 (bank2.mat)
+780F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4058 (bank2.mat)
 7814: (0A) jmpIf(VAR(0x13) > VAR(0x30), @776F)
 781A: (01) VAR(0xF8) = VAR(0x31)
 781D: (14) VAR(0xF8) &= 4
 7821: (0A) jmpIf(VAR(0xF8) == 0, @776F)
-7827: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5CCC (bank2.mat)
+7827: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5CCC (bank2.mat)
 782C: (07) jmp(@776F)
 
 782F: // func_782F
-782F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4416 (bank2.mat)
+782F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4416 (bank2.mat)
 7834: (07) jmp(@776F)
 
 7837: // func_7837
@@ -10407,12 +10407,12 @@
 7842: (05) ret // RETURN FROM CALL
 
 7843: // func_7843
-7843: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3C3A (bank2.mat)
+7843: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3C3A (bank2.mat)
 7848: (0A) jmpIf(VAR(0x13) > VAR(0x30), @78B5)
 784E: (01) VAR(0xF8) = VAR(0x31)
 7851: (14) VAR(0xF8) &= 4
 7855: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-785B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5C5C (bank2.mat)
+785B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5C5C (bank2.mat)
 7860: (05) ret // RETURN FROM CALL
 
 7861: // func_7861
@@ -10422,21 +10422,21 @@
 786C: (05) ret // RETURN FROM CALL
 
 786D: // func_786D
-786D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3C66 (bank2.mat)
+786D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3C66 (bank2.mat)
 7872: (0A) jmpIf(VAR(0x13) > VAR(0x30), @78B5)
 7878: (01) VAR(0xF8) = VAR(0x31)
 787B: (14) VAR(0xF8) &= 4
 787F: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-7885: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5C64 (bank2.mat)
+7885: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5C64 (bank2.mat)
 788A: (05) ret // RETURN FROM CALL
 
 788B: // func_788B
-788B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3C92 (bank2.mat)
+788B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3C92 (bank2.mat)
 7890: (0A) jmpIf(VAR(0x13) > VAR(0x30), @78B5)
 7896: (01) VAR(0xF8) = VAR(0x31)
 7899: (14) VAR(0xF8) &= 4
 789D: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-78A3: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5C6C (bank2.mat)
+78A3: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5C6C (bank2.mat)
 78A8: (05) ret // RETURN FROM CALL
 
 78A9: // func_78A9
@@ -10455,13 +10455,13 @@
 78C9: (0A) jmpIf(VAR(0xF8) == 3, @78DC)
 78CF: (05) ret // RETURN FROM CALL
 78D0: loc_78D0:
-78D0: (54) drawShape(code=0x54, x=7, y=8); // offset=0x49EA (bank1.mat)
+78D0: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x49EA (bank1.mat)
 78D5: (05) ret // RETURN FROM CALL
 78D6: loc_78D6:
-78D6: (54) drawShape(code=0x54, x=7, y=8); // offset=0x65EA (bank1.mat)
+78D6: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x65EA (bank1.mat)
 78DB: (05) ret // RETURN FROM CALL
 78DC: loc_78DC:
-78DC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x65CE (bank1.mat)
+78DC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x65CE (bank1.mat)
 78E1: (05) ret // RETURN FROM CALL
 78E2: loc_78E2:
 78E2: (01) VAR(0xF8) = VAR(0x09)
@@ -10470,122 +10470,122 @@
 78EF: (0A) jmpIf(VAR(0xF8) == 2, @78FC)
 78F5: (05) ret // RETURN FROM CALL
 78F6: loc_78F6:
-78F6: (54) drawShape(code=0x54, x=245, y=8); // offset=0x49CE (bank1.mat)
+78F6: (54) drawShape(code=0x54, x=VAR(0xF5), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x49CE (bank1.mat)
 78FB: (05) ret // RETURN FROM CALL
 78FC: loc_78FC:
-78FC: (54) drawShape(code=0x54, x=245, y=8); // offset=0x65E2 (bank1.mat)
+78FC: (54) drawShape(code=0x54, x=VAR(0xF5), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x65E2 (bank1.mat)
 7901: (05) ret // RETURN FROM CALL
 
 7902: // func_7902
 7902: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-7909: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2A7E (bank2.mat)
+7909: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2A7E (bank2.mat)
 790E: (01) VAR(0xF5) = VAR(0x07)
 7911: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-7917: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FBC (bank2.mat)
+7917: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FBC (bank2.mat)
 791C: (07) jmp(@78E2)
 
 791F: // func_791F
 791F: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-7926: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2AC6 (bank2.mat)
+7926: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2AC6 (bank2.mat)
 792B: (01) VAR(0xF5) = VAR(0x07)
 792E: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-7934: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FC4 (bank2.mat)
+7934: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FC4 (bank2.mat)
 7939: (07) jmp(@78E2)
 
 793C: // func_793C
 793C: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-7943: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2B0E (bank2.mat)
+7943: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2B0E (bank2.mat)
 7948: (01) VAR(0xF5) = VAR(0x07)
 794B: (03) VAR(0xF5) -= 1
 794F: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-7955: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FCC (bank2.mat)
+7955: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FCC (bank2.mat)
 795A: (07) jmp(@78E2)
 
 795D: // func_795D
 795D: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-7964: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2B56 (bank2.mat)
+7964: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2B56 (bank2.mat)
 7969: (01) VAR(0xF5) = VAR(0x07)
 796C: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-7972: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FD4 (bank2.mat)
+7972: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FD4 (bank2.mat)
 7977: (07) jmp(@78E2)
 
 797A: // func_797A
 797A: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-7981: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2B9E (bank2.mat)
+7981: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2B9E (bank2.mat)
 7986: (01) VAR(0xF5) = VAR(0x07)
 7989: (03) VAR(0xF5) += 1
 798D: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-7993: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FDC (bank2.mat)
+7993: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FDC (bank2.mat)
 7998: (07) jmp(@78E2)
 
 799B: // func_799B
 799B: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-79A2: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2BE6 (bank2.mat)
+79A2: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2BE6 (bank2.mat)
 79A7: (01) VAR(0xF5) = VAR(0x07)
 79AA: (03) VAR(0xF5) += 1
 79AE: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-79B4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FE4 (bank2.mat)
+79B4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FE4 (bank2.mat)
 79B9: (07) jmp(@78E2)
 
 79BC: // func_79BC
 79BC: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-79C3: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2C2E (bank2.mat)
+79C3: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2C2E (bank2.mat)
 79C8: (01) VAR(0xF5) = VAR(0x07)
 79CB: (03) VAR(0xF5) += 2
 79CF: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-79D5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FEC (bank2.mat)
+79D5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FEC (bank2.mat)
 79DA: (07) jmp(@78E2)
 
 79DD: // func_79DD
 79DD: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-79E4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2C76 (bank2.mat)
+79E4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2C76 (bank2.mat)
 79E9: (01) VAR(0xF5) = VAR(0x07)
 79EC: (03) VAR(0xF5) += 2
 79F0: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-79F6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FF4 (bank2.mat)
+79F6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FF4 (bank2.mat)
 79FB: (07) jmp(@78E2)
 
 79FE: // func_79FE
 79FE: (0A) jmpIf(VAR(0x09) > 1023, @78B5)
-7A05: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2CBE (bank2.mat)
+7A05: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2CBE (bank2.mat)
 7A0A: (01) VAR(0xF5) = VAR(0x07)
 7A0D: (03) VAR(0xF5) += 2
 7A11: (0A) jmpIf(VAR(0xF6) > 0, @78E2)
-7A17: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FFC (bank2.mat)
+7A17: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FFC (bank2.mat)
 7A1C: (07) jmp(@78E2)
 
 7A1F: // func_7A1F
-7A1F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3116 (bank2.mat)
+7A1F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3116 (bank2.mat)
 7A24: (01) VAR(0xF5) = VAR(0x07)
 7A27: (07) jmp(@78E2)
 
 7A2A: // func_7A2A
-7A2A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3124 (bank2.mat)
+7A2A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3124 (bank2.mat)
 7A2F: (01) VAR(0xF5) = VAR(0x07)
 7A32: (07) jmp(@78E2)
 
 7A35: // func_7A35
-7A35: (57) drawShape(code=0x57, x=7, y=8); // offset=0x316E (bank2.mat)
+7A35: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x316E (bank2.mat)
 7A3A: (01) VAR(0xF5) = VAR(0x07)
 7A3D: (07) jmp(@78E2)
 
 7A40: // func_7A40
-7A40: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3180 (bank2.mat)
+7A40: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3180 (bank2.mat)
 7A45: (01) VAR(0xF5) = VAR(0x07)
 7A48: (07) jmp(@78E2)
 
 7A4B: // func_7A4B
-7A4B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31A8 (bank2.mat)
+7A4B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31A8 (bank2.mat)
 7A50: (01) VAR(0xF5) = VAR(0x07)
 7A53: (07) jmp(@78E2)
 
 7A56: // func_7A56
-7A56: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31CA (bank2.mat)
+7A56: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31CA (bank2.mat)
 7A5B: (01) VAR(0xF5) = VAR(0x07)
 7A5E: (07) jmp(@78E2)
 
 7A61: // func_7A61
-7A61: (57) drawShape(code=0x57, x=7, y=8); // offset=0x61A2 (bank2.mat)
+7A61: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x61A2 (bank2.mat)
 7A66: (01) VAR(0xF5) = VAR(0x07)
 7A69: (07) jmp(@78E2)
 
@@ -10595,10 +10595,10 @@
 7A78: (04) call(@78A9)
 7A7B: (07) jmp(@7A83)
 7A7E: loc_7A7E:
-7A7E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D6E (bank2.mat)
+7A7E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D6E (bank2.mat)
 7A83: loc_7A83:
 7A83: (04) call(@7647)
-7A86: (57) drawShape(code=0x57, x=7, y=8); // offset=0x257A (bank2.mat)
+7A86: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x257A (bank2.mat)
 7A8B: (04) call(@78B6)
 7A8E: (04) call(@791F)
 7A91: (05) ret // RETURN FROM CALL
@@ -10610,11 +10610,11 @@
 7AA1: (07) jmp(@7AB1)
 7AA4: loc_7AA4:
 7AA4: (03) VAR(0x07) += 1
-7AA8: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D6E (bank2.mat)
+7AA8: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D6E (bank2.mat)
 7AAD: (03) VAR(0x07) -= 1
 7AB1: loc_7AB1:
 7AB1: (04) call(@7647)
-7AB4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2610 (bank2.mat)
+7AB4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2610 (bank2.mat)
 7AB9: (04) call(@78B6)
 7ABC: (04) call(@791F)
 7ABF: (05) ret // RETURN FROM CALL
@@ -10625,7 +10625,7 @@
 7ACC: (04) call(@788B)
 7ACF: loc_7ACF:
 7ACF: (04) call(@7647)
-7AD2: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2672 (bank2.mat)
+7AD2: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2672 (bank2.mat)
 7AD7: (04) call(@78B6)
 7ADA: (04) call(@793C)
 7ADD: (05) ret // RETURN FROM CALL
@@ -10637,7 +10637,7 @@
 7AF0: (04) call(@788B)
 7AF3: loc_7AF3:
 7AF3: (04) call(@7647)
-7AF6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x270C (bank2.mat)
+7AF6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x270C (bank2.mat)
 7AFB: (04) call(@78B6)
 7AFE: (04) call(@795D)
 7B01: (18) playSound(res=85, freq=15, vol=20, channel=0)
@@ -10649,7 +10649,7 @@
 7B14: (04) call(@788B)
 7B17: loc_7B17:
 7B17: (04) call(@7647)
-7B1A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2786 (bank2.mat)
+7B1A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2786 (bank2.mat)
 7B1F: (04) call(@78B6)
 7B22: (04) call(@797A)
 7B25: (05) ret // RETURN FROM CALL
@@ -10660,10 +10660,10 @@
 7B32: (04) call(@786D)
 7B35: (07) jmp(@7B3D)
 7B38: loc_7B38:
-7B38: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D66 (bank2.mat)
+7B38: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D66 (bank2.mat)
 7B3D: loc_7B3D:
 7B3D: (04) call(@7647)
-7B40: (57) drawShape(code=0x57, x=7, y=8); // offset=0x27FC (bank2.mat)
+7B40: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x27FC (bank2.mat)
 7B45: (04) call(@78B6)
 7B48: (04) call(@799B)
 7B4B: (05) ret // RETURN FROM CALL
@@ -10674,10 +10674,10 @@
 7B58: (04) call(@7861)
 7B5B: (07) jmp(@7B63)
 7B5E: loc_7B5E:
-7B5E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D5E (bank2.mat)
+7B5E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D5E (bank2.mat)
 7B63: loc_7B63:
 7B63: (04) call(@7647)
-7B66: (57) drawShape(code=0x57, x=7, y=8); // offset=0x287E (bank2.mat)
+7B66: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x287E (bank2.mat)
 7B6B: (04) call(@78B6)
 7B6E: (04) call(@79BC)
 7B71: (05) ret // RETURN FROM CALL
@@ -10688,10 +10688,10 @@
 7B7E: (04) call(@7843)
 7B81: (07) jmp(@7B89)
 7B84: loc_7B84:
-7B84: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D4E (bank2.mat)
+7B84: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D4E (bank2.mat)
 7B89: loc_7B89:
 7B89: (04) call(@7647)
-7B8C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x28F8 (bank2.mat)
+7B8C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x28F8 (bank2.mat)
 7B91: (04) call(@78B6)
 7B94: (04) call(@79DD)
 7B97: (05) ret // RETURN FROM CALL
@@ -10702,10 +10702,10 @@
 7BA4: (04) call(@7837)
 7BA7: (07) jmp(@7BAF)
 7BAA: loc_7BAA:
-7BAA: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D56 (bank2.mat)
+7BAA: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D56 (bank2.mat)
 7BAF: loc_7BAF:
 7BAF: (04) call(@7647)
-7BB2: (57) drawShape(code=0x57, x=7, y=8); // offset=0x296E (bank2.mat)
+7BB2: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x296E (bank2.mat)
 7BB7: (04) call(@78B6)
 7BBA: (04) call(@79FE)
 7BBD: (05) ret // RETURN FROM CALL
@@ -10716,10 +10716,10 @@
 7BCA: (04) call(@7837)
 7BCD: (07) jmp(@7BD5)
 7BD0: loc_7BD0:
-7BD0: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D56 (bank2.mat)
+7BD0: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D56 (bank2.mat)
 7BD5: loc_7BD5:
 7BD5: (04) call(@7647)
-7BD8: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2990 (bank2.mat)
+7BD8: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2990 (bank2.mat)
 7BDD: (04) call(@78B6)
 7BE0: (03) VAR(0x07) += 1
 7BE4: (04) call(@79FE)
@@ -10732,10 +10732,10 @@
 7BF8: (04) call(@7843)
 7BFB: (07) jmp(@7C03)
 7BFE: loc_7BFE:
-7BFE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D5E (bank2.mat)
+7BFE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D5E (bank2.mat)
 7C03: loc_7C03:
 7C03: (04) call(@7647)
-7C06: (57) drawShape(code=0x57, x=7, y=8); // offset=0x29B2 (bank2.mat)
+7C06: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x29B2 (bank2.mat)
 7C0B: (04) call(@78B6)
 7C0E: (04) call(@79BC)
 7C11: (05) ret // RETURN FROM CALL
@@ -10747,10 +10747,10 @@
 7C24: (04) call(@7843)
 7C27: (07) jmp(@7C2F)
 7C2A: loc_7C2A:
-7C2A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D66 (bank2.mat)
+7C2A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D66 (bank2.mat)
 7C2F: loc_7C2F:
 7C2F: (04) call(@7647)
-7C32: (57) drawShape(code=0x57, x=7, y=8); // offset=0x29D4 (bank2.mat)
+7C32: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x29D4 (bank2.mat)
 7C37: (04) call(@78B6)
 7C3A: (04) call(@799B)
 7C3D: (18) playSound(res=85, freq=20, vol=20, channel=0)
@@ -10762,7 +10762,7 @@
 7C50: (04) call(@7843)
 7C53: loc_7C53:
 7C53: (04) call(@7647)
-7C56: (57) drawShape(code=0x57, x=7, y=8); // offset=0x29F6 (bank2.mat)
+7C56: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x29F6 (bank2.mat)
 7C5B: (04) call(@78B6)
 7C5E: (04) call(@797A)
 7C61: (05) ret // RETURN FROM CALL
@@ -10773,7 +10773,7 @@
 7C6E: (04) call(@7861)
 7C71: loc_7C71:
 7C71: (04) call(@7647)
-7C74: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2A18 (bank2.mat)
+7C74: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2A18 (bank2.mat)
 7C79: (04) call(@78B6)
 7C7C: (04) call(@795D)
 7C7F: (05) ret // RETURN FROM CALL
@@ -10784,7 +10784,7 @@
 7C8C: (04) call(@786D)
 7C8F: loc_7C8F:
 7C8F: (04) call(@7647)
-7C92: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2A3A (bank2.mat)
+7C92: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2A3A (bank2.mat)
 7C97: (04) call(@78B6)
 7C9A: (04) call(@793C)
 7C9D: (05) ret // RETURN FROM CALL
@@ -10795,7 +10795,7 @@
 7CAA: (04) call(@788B)
 7CAD: loc_7CAD:
 7CAD: (04) call(@7647)
-7CB0: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2A5C (bank2.mat)
+7CB0: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2A5C (bank2.mat)
 7CB5: (04) call(@78B6)
 7CB8: (04) call(@7902)
 7CBB: (05) ret // RETURN FROM CALL
@@ -10806,7 +10806,7 @@
 7CC8: (04) call(@788B)
 7CCB: loc_7CCB:
 7CCB: (04) call(@7647)
-7CCE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+7CCE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 7CD3: (04) call(@78B6)
 7CD6: (04) call(@793C)
 7CD9: (05) ret // RETURN FROM CALL
@@ -10817,7 +10817,7 @@
 7CE6: (04) call(@786D)
 7CE9: loc_7CE9:
 7CE9: (04) call(@7647)
-7CEC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+7CEC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 7CF1: (04) call(@78B6)
 7CF4: (04) call(@795D)
 7CF7: (05) ret // RETURN FROM CALL
@@ -10828,58 +10828,58 @@
 7D04: (04) call(@7861)
 7D07: loc_7D07:
 7D07: (04) call(@7647)
-7D0A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+7D0A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 7D0F: (04) call(@78B6)
 7D12: (04) call(@797A)
 7D15: (05) ret // RETURN FROM CALL
 7D16: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-7D1C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1648 (bank1.mat)
+7D1C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1648 (bank1.mat)
 7D21: (04) call(@7647)
-7D24: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+7D24: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 7D29: (04) call(@78B6)
 7D2C: (04) call(@795D)
 7D2F: (05) ret // RETURN FROM CALL
 
 7D30: // func_7D30
 7D30: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-7D36: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D66 (bank2.mat)
+7D36: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D66 (bank2.mat)
 7D3B: (04) call(@7647)
-7D3E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+7D3E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 7D43: (04) call(@78B6)
-7D46: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3864 (bank1.mat)
+7D46: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3864 (bank1.mat)
 7D4B: (05) ret // RETURN FROM CALL
 
 7D4C: // func_7D4C
 7D4C: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-7D52: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D66 (bank2.mat)
+7D52: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D66 (bank2.mat)
 7D57: (04) call(@7647)
-7D5A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+7D5A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 7D5F: (04) call(@78B6)
-7D62: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3828 (bank1.mat)
+7D62: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3828 (bank1.mat)
 7D67: (05) ret // RETURN FROM CALL
 
 7D68: // func_7D68
 7D68: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 7D6E: (04) call(@7647)
-7D71: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF354 (bank1.mat)
+7D71: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF354 (bank1.mat)
 7D76: (05) ret // RETURN FROM CALL
 
 7D77: // func_7D77
 7D77: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 7D7D: (04) call(@7647)
-7D80: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF3D2 (bank1.mat)
+7D80: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF3D2 (bank1.mat)
 7D85: (05) ret // RETURN FROM CALL
 
 7D86: // func_7D86
 7D86: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 7D8C: (04) call(@7647)
-7D8F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF3FC (bank1.mat)
+7D8F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF3FC (bank1.mat)
 7D94: (05) ret // RETURN FROM CALL
 
 7D95: // func_7D95
 7D95: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 7D9B: (04) call(@7647)
-7D9E: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF43A (bank1.mat)
+7D9E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF43A (bank1.mat)
 7DA3: (05) ret // RETURN FROM CALL
 7DA4: loc_7DA4:
 7DA4: (04) call(@8C16)
@@ -11010,10 +11010,10 @@
 7F30: (04) call(@7861)
 7F33: (07) jmp(@7F3B)
 7F36: loc_7F36:
-7F36: (57) drawShape(code=0x57, x=7, y=8); // offset=0x320A (bank2.mat)
+7F36: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x320A (bank2.mat)
 7F3B: loc_7F3B:
 7F3B: (04) call(@7647)
-7F3E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2D76 (bank2.mat)
+7F3E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2D76 (bank2.mat)
 7F43: (04) call(@7A61)
 7F46: (03) VAR(0x08) += 1
 7F4A: (05) ret // RETURN FROM CALL
@@ -11024,10 +11024,10 @@
 7F57: (04) call(@7861)
 7F5A: (07) jmp(@7F62)
 7F5D: loc_7F5D:
-7F5D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3200 (bank2.mat)
+7F5D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3200 (bank2.mat)
 7F62: loc_7F62:
 7F62: (04) call(@7647)
-7F65: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2E0A (bank2.mat)
+7F65: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2E0A (bank2.mat)
 7F6A: (04) call(@7A1F)
 7F6D: (05) ret // RETURN FROM CALL
 
@@ -11038,10 +11038,10 @@
 7F7E: (04) call(@788B)
 7F81: (07) jmp(@7F89)
 7F84: loc_7F84:
-7F84: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31F6 (bank2.mat)
+7F84: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31F6 (bank2.mat)
 7F89: loc_7F89:
 7F89: (04) call(@7647)
-7F8C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2E9E (bank2.mat)
+7F8C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2E9E (bank2.mat)
 7F91: (04) call(@7A2A)
 7F94: (03) VAR(0x08) -= 1
 7F98: (05) ret // RETURN FROM CALL
@@ -11054,10 +11054,10 @@
 7FAF: (04) call(@788B)
 7FB2: (07) jmp(@7FBA)
 7FB5: loc_7FB5:
-7FB5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31EC (bank2.mat)
+7FB5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31EC (bank2.mat)
 7FBA: loc_7FBA:
 7FBA: (04) call(@7647)
-7FBD: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2F3A (bank2.mat)
+7FBD: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2F3A (bank2.mat)
 7FC2: (04) call(@7A35)
 7FC5: (03) VAR(0x08) -= 1
 7FC9: (05) ret // RETURN FROM CALL
@@ -11068,10 +11068,10 @@
 7FD6: (04) call(@788B)
 7FD9: (07) jmp(@7FE1)
 7FDC: loc_7FDC:
-7FDC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3212 (bank2.mat)
+7FDC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3212 (bank2.mat)
 7FE1: loc_7FE1:
 7FE1: (04) call(@7647)
-7FE4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2FD6 (bank2.mat)
+7FE4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2FD6 (bank2.mat)
 7FE9: (04) call(@7A40)
 7FEC: (05) ret // RETURN FROM CALL
 
@@ -11082,10 +11082,10 @@
 7FFD: (04) call(@7861)
 8000: (07) jmp(@8008)
 8003: loc_8003:
-8003: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31EC (bank2.mat)
+8003: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31EC (bank2.mat)
 8008: loc_8008:
 8008: (04) call(@7647)
-800B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x304A (bank2.mat)
+800B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x304A (bank2.mat)
 8010: (04) call(@7A40)
 8013: (03) VAR(0x08) += 1
 8017: (05) ret // RETURN FROM CALL
@@ -11096,10 +11096,10 @@
 8024: (04) call(@7861)
 8027: (07) jmp(@802F)
 802A: loc_802A:
-802A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31EC (bank2.mat)
+802A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31EC (bank2.mat)
 802F: loc_802F:
 802F: (04) call(@7647)
-8032: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3066 (bank2.mat)
+8032: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3066 (bank2.mat)
 8037: (04) call(@7A35)
 803A: (05) ret // RETURN FROM CALL
 
@@ -11111,10 +11111,10 @@
 8051: (04) call(@7843)
 8054: (07) jmp(@805C)
 8057: loc_8057:
-8057: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31F6 (bank2.mat)
+8057: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31F6 (bank2.mat)
 805C: loc_805C:
 805C: (04) call(@7647)
-805F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3082 (bank2.mat)
+805F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3082 (bank2.mat)
 8064: (04) call(@7A4B)
 8067: (03) VAR(0x08) -= 1
 806B: (05) ret // RETURN FROM CALL
@@ -11126,10 +11126,10 @@
 807C: (04) call(@7837)
 807F: (07) jmp(@8087)
 8082: loc_8082:
-8082: (57) drawShape(code=0x57, x=7, y=8); // offset=0x31F6 (bank2.mat)
+8082: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x31F6 (bank2.mat)
 8087: loc_8087:
 8087: (04) call(@7647)
-808A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x309E (bank2.mat)
+808A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x309E (bank2.mat)
 808F: (04) call(@7A56)
 8092: (03) VAR(0x08) -= 1
 8096: (05) ret // RETURN FROM CALL
@@ -11140,10 +11140,10 @@
 80A3: (04) call(@7843)
 80A6: (07) jmp(@80AE)
 80A9: loc_80A9:
-80A9: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3200 (bank2.mat)
+80A9: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3200 (bank2.mat)
 80AE: loc_80AE:
 80AE: (04) call(@7647)
-80B1: (57) drawShape(code=0x57, x=7, y=8); // offset=0x30BA (bank2.mat)
+80B1: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x30BA (bank2.mat)
 80B6: (03) VAR(0x07) += 1
 80BA: (04) call(@7A61)
 80BD: (03) VAR(0x07) -= 1
@@ -11228,30 +11228,30 @@
 81AB: (11) removeTask // STOP SCRIPT TASK
 
 81AC: // func_81AC
-81AC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x41A8 (bank2.mat)
+81AC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x41A8 (bank2.mat)
 81B1: (0A) jmpIf(VAR(0x13) > VAR(0x30), @78B5)
 81B7: (01) VAR(0xF8) = VAR(0x31)
 81BA: (14) VAR(0xF8) &= 2
 81BE: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-81C4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5C74 (bank2.mat)
+81C4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5C74 (bank2.mat)
 81C9: (05) ret // RETURN FROM CALL
 
 81CA: // func_81CA
-81CA: (57) drawShape(code=0x57, x=7, y=8); // offset=0x41E0 (bank2.mat)
+81CA: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x41E0 (bank2.mat)
 81CF: (0A) jmpIf(VAR(0x13) > VAR(0x30), @78B5)
 81D5: (01) VAR(0xF8) = VAR(0x31)
 81D8: (14) VAR(0xF8) &= 2
 81DC: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-81E2: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5C7C (bank2.mat)
+81E2: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5C7C (bank2.mat)
 81E7: (05) ret // RETURN FROM CALL
 
 81E8: // func_81E8
-81E8: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4218 (bank2.mat)
+81E8: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4218 (bank2.mat)
 81ED: (0A) jmpIf(VAR(0x13) > VAR(0x30), @78B5)
 81F3: (01) VAR(0xF8) = VAR(0x31)
 81F6: (14) VAR(0xF8) &= 4
 81FA: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-8200: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5C84 (bank2.mat)
+8200: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5C84 (bank2.mat)
 8205: (05) ret // RETURN FROM CALL
 
 8206: // func_8206
@@ -11261,13 +11261,13 @@
 8211: (05) ret // RETURN FROM CALL
 
 8212: // func_8212
-8212: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3B44 (bank2.mat)
+8212: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3B44 (bank2.mat)
 8217: (01) VAR(0xF5) = VAR(0x07)
 821A: (0A) jmpIf(VAR(0x13) > VAR(0x30), @854D)
 8220: (01) VAR(0xF8) = VAR(0x31)
 8223: (14) VAR(0xF8) &= 4
 8227: (0A) jmpIf(VAR(0xF8) == 0, @854D)
-822D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5CA4 (bank2.mat)
+822D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5CA4 (bank2.mat)
 8232: (07) jmp(@854D)
 
 8235: // func_8235
@@ -11277,23 +11277,23 @@
 8240: (05) ret // RETURN FROM CALL
 
 8241: // func_8241
-8241: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3B96 (bank2.mat)
+8241: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3B96 (bank2.mat)
 8246: (01) VAR(0xF5) = VAR(0x07)
 8249: (0A) jmpIf(VAR(0x13) > VAR(0x30), @854D)
 824F: (01) VAR(0xF8) = VAR(0x31)
 8252: (14) VAR(0xF8) &= 4
 8256: (0A) jmpIf(VAR(0xF8) == 0, @854D)
-825C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5CAC (bank2.mat)
+825C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5CAC (bank2.mat)
 8261: (07) jmp(@854D)
 
 8264: // func_8264
-8264: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3BE8 (bank2.mat)
+8264: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3BE8 (bank2.mat)
 8269: (01) VAR(0xF5) = VAR(0x07)
 826C: (0A) jmpIf(VAR(0x13) > VAR(0x30), @854D)
 8272: (01) VAR(0xF8) = VAR(0x31)
 8275: (14) VAR(0xF8) &= 4
 8279: (0A) jmpIf(VAR(0xF8) == 0, @854D)
-827F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5CB4 (bank2.mat)
+827F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5CB4 (bank2.mat)
 8284: (07) jmp(@854D)
 
 8287: // func_8287
@@ -11306,13 +11306,13 @@
 8293: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8299: (03) VAR(0x08) -= 1
 829D: (04) call(@8449)
-82A0: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2566 (bank2.mat)
-82A5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1F70 (bank2.mat)
+82A0: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2566 (bank2.mat)
+82A5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1F70 (bank2.mat)
 82AA: (0A) jmpIf(VAR(0x0D) == 0, @82B6)
 82B0: (04) call(@8235)
 82B3: (07) jmp(@82BB)
 82B6: loc_82B6:
-82B6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x6108 (bank2.mat)
+82B6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x6108 (bank2.mat)
 82BB: loc_82BB:
 82BB: (03) VAR(0x08) += 1
 82BF: (05) ret // RETURN FROM CALL
@@ -11320,13 +11320,13 @@
 82C0: // func_82C0
 82C0: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 82C6: (04) call(@8449)
-82C9: (57) drawShape(code=0x57, x=7, y=8); // offset=0x255C (bank2.mat)
-82CE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1FE4 (bank2.mat)
+82C9: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x255C (bank2.mat)
+82CE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1FE4 (bank2.mat)
 82D3: (0A) jmpIf(VAR(0x0D) == 0, @82DF)
 82D9: (04) call(@8235)
 82DC: (07) jmp(@82E4)
 82DF: loc_82DF:
-82DF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x21A8 (bank2.mat)
+82DF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x21A8 (bank2.mat)
 82E4: loc_82E4:
 82E4: (05) ret // RETURN FROM CALL
 
@@ -11335,13 +11335,13 @@
 82EB: (18) playSound(res=85, freq=15, vol=20, channel=0)
 82F1: (03) VAR(0x08) += 1
 82F5: (04) call(@8449)
-82F8: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2552 (bank2.mat)
-82FD: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2058 (bank2.mat)
+82F8: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2552 (bank2.mat)
+82FD: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2058 (bank2.mat)
 8302: (0A) jmpIf(VAR(0x0D) == 0, @830E)
 8308: (04) call(@8212)
 830B: (07) jmp(@8313)
 830E: loc_830E:
-830E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x21D6 (bank2.mat)
+830E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x21D6 (bank2.mat)
 8313: loc_8313:
 8313: (03) VAR(0x08) -= 1
 8317: (05) ret // RETURN FROM CALL
@@ -11350,13 +11350,13 @@
 8318: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 831E: (03) VAR(0x08) += 1
 8322: (04) call(@8449)
-8325: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2548 (bank2.mat)
-832A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x20B8 (bank2.mat)
+8325: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2548 (bank2.mat)
+832A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x20B8 (bank2.mat)
 832F: (0A) jmpIf(VAR(0x0D) == 0, @833B)
 8335: (04) call(@8206)
 8338: (07) jmp(@8340)
 833B: loc_833B:
-833B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2200 (bank2.mat)
+833B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2200 (bank2.mat)
 8340: loc_8340:
 8340: (03) VAR(0x08) -= 1
 8344: (05) ret // RETURN FROM CALL
@@ -11364,13 +11364,13 @@
 8345: // func_8345
 8345: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 834B: (04) call(@8449)
-834E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2570 (bank2.mat)
-8353: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2134 (bank2.mat)
+834E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2570 (bank2.mat)
+8353: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2134 (bank2.mat)
 8358: (0A) jmpIf(VAR(0x0D) == 0, @8364)
 835E: (04) call(@8212)
 8361: (07) jmp(@8369)
 8364: loc_8364:
-8364: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2212 (bank2.mat)
+8364: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2212 (bank2.mat)
 8369: loc_8369:
 8369: (05) ret // RETURN FROM CALL
 
@@ -11378,13 +11378,13 @@
 836A: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8370: (03) VAR(0x08) -= 1
 8374: (04) call(@8449)
-8377: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2548 (bank2.mat)
-837C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2310 (bank2.mat)
+8377: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2548 (bank2.mat)
+837C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2310 (bank2.mat)
 8381: (0A) jmpIf(VAR(0x0D) == 0, @838D)
 8387: (04) call(@8235)
 838A: (07) jmp(@8392)
 838D: loc_838D:
-838D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2212 (bank2.mat)
+838D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2212 (bank2.mat)
 8392: loc_8392:
 8392: (03) VAR(0x08) += 1
 8396: (05) ret // RETURN FROM CALL
@@ -11392,13 +11392,13 @@
 8397: // func_8397
 8397: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 839D: (04) call(@8449)
-83A0: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2548 (bank2.mat)
-83A5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x232C (bank2.mat)
+83A0: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2548 (bank2.mat)
+83A5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x232C (bank2.mat)
 83AA: (0A) jmpIf(VAR(0x0D) == 0, @83B6)
 83B0: (04) call(@8235)
 83B3: (07) jmp(@83BB)
 83B6: loc_83B6:
-83B6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2200 (bank2.mat)
+83B6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2200 (bank2.mat)
 83BB: loc_83BB:
 83BB: (05) ret // RETURN FROM CALL
 
@@ -11407,13 +11407,13 @@
 83C2: (18) playSound(res=85, freq=20, vol=20, channel=0)
 83C8: (03) VAR(0x08) += 1
 83CC: (04) call(@8449)
-83CF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2552 (bank2.mat)
-83D4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2348 (bank2.mat)
+83CF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2552 (bank2.mat)
+83D4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2348 (bank2.mat)
 83D9: (0A) jmpIf(VAR(0x0D) == 0, @83E5)
 83DF: (04) call(@8264)
 83E2: (07) jmp(@83EA)
 83E5: loc_83E5:
-83E5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x224C (bank2.mat)
+83E5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x224C (bank2.mat)
 83EA: loc_83EA:
 83EA: (03) VAR(0x08) -= 1
 83EE: (05) ret // RETURN FROM CALL
@@ -11422,13 +11422,13 @@
 83EF: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 83F5: (03) VAR(0x08) += 1
 83F9: (04) call(@8449)
-83FC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2552 (bank2.mat)
-8401: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2364 (bank2.mat)
+83FC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2552 (bank2.mat)
+8401: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2364 (bank2.mat)
 8406: (0A) jmpIf(VAR(0x0D) == 0, @8412)
 840C: (04) call(@8287)
 840F: (07) jmp(@8417)
 8412: loc_8412:
-8412: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2276 (bank2.mat)
+8412: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2276 (bank2.mat)
 8417: loc_8417:
 8417: (03) VAR(0x08) -= 1
 841B: (05) ret // RETURN FROM CALL
@@ -11436,14 +11436,14 @@
 841C: // func_841C
 841C: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8422: (04) call(@8449)
-8425: (57) drawShape(code=0x57, x=7, y=8); // offset=0x255C (bank2.mat)
-842A: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2380 (bank2.mat)
+8425: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x255C (bank2.mat)
+842A: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2380 (bank2.mat)
 842F: (03) VAR(0x07) -= 1
 8433: (0A) jmpIf(VAR(0x0D) == 0, @843F)
 8439: (04) call(@8264)
 843C: (07) jmp(@8444)
 843F: loc_843F:
-843F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x6108 (bank2.mat)
+843F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x6108 (bank2.mat)
 8444: loc_8444:
 8444: (03) VAR(0x07) += 1
 8448: (05) ret // RETURN FROM CALL
@@ -11485,46 +11485,46 @@
 84CB: loc_84CB:
 84CB: (05) ret // RETURN FROM CALL
 84CC: loc_84CC:
-84CC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x08F0 (bank1.mat)
+84CC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x08F0 (bank1.mat)
 84D1: (05) ret // RETURN FROM CALL
 84D2: loc_84D2:
-84D2: (54) drawShape(code=0x54, x=7, y=8); // offset=0x456A (bank1.mat)
+84D2: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x456A (bank1.mat)
 84D7: (05) ret // RETURN FROM CALL
 84D8: loc_84D8:
-84D8: (54) drawShape(code=0x54, x=7, y=8); // offset=0x459A (bank1.mat)
+84D8: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x459A (bank1.mat)
 84DD: (05) ret // RETURN FROM CALL
 84DE: loc_84DE:
-84DE: (54) drawShape(code=0x54, x=7, y=8); // offset=0x45B4 (bank1.mat)
+84DE: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x45B4 (bank1.mat)
 84E3: (05) ret // RETURN FROM CALL
 84E4: loc_84E4:
-84E4: (54) drawShape(code=0x54, x=7, y=8); // offset=0x6566 (bank1.mat)
+84E4: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6566 (bank1.mat)
 84E9: (05) ret // RETURN FROM CALL
 84EA: loc_84EA:
-84EA: (54) drawShape(code=0x54, x=7, y=8); // offset=0x65B2 (bank1.mat)
+84EA: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x65B2 (bank1.mat)
 84EF: (05) ret // RETURN FROM CALL
 84F0: loc_84F0:
-84F0: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF674 (bank1.mat)
+84F0: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF674 (bank1.mat)
 84F5: (05) ret // RETURN FROM CALL
 84F6: loc_84F6:
-84F6: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0F02 (bank1.mat)
+84F6: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0F02 (bank1.mat)
 84FB: (05) ret // RETURN FROM CALL
 84FC: loc_84FC:
-84FC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0F3E (bank1.mat)
+84FC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0F3E (bank1.mat)
 8501: (05) ret // RETURN FROM CALL
 8502: loc_8502:
-8502: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0F56 (bank1.mat)
+8502: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0F56 (bank1.mat)
 8507: (05) ret // RETURN FROM CALL
 8508: loc_8508:
-8508: (54) drawShape(code=0x54, x=7, y=8); // offset=0x0F96 (bank1.mat)
+8508: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x0F96 (bank1.mat)
 850D: (05) ret // RETURN FROM CALL
 850E: loc_850E:
-850E: (54) drawShape(code=0x54, x=7, y=8); // offset=0x45E8 (bank1.mat)
+850E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x45E8 (bank1.mat)
 8513: (05) ret // RETURN FROM CALL
 8514: loc_8514:
-8514: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3A84 (bank1.mat)
+8514: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3A84 (bank1.mat)
 8519: (05) ret // RETURN FROM CALL
 851A: loc_851A:
-851A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4616 (bank1.mat)
+851A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4616 (bank1.mat)
 851F: (05) ret // RETURN FROM CALL
 8520: (11) removeTask // STOP SCRIPT TASK
 
@@ -11536,13 +11536,13 @@
 8534: (0A) jmpIf(VAR(0xF8) == 3, @8547)
 853A: (05) ret // RETURN FROM CALL
 853B: loc_853B:
-853B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4906 (bank1.mat)
+853B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4906 (bank1.mat)
 8540: (05) ret // RETURN FROM CALL
 8541: loc_8541:
-8541: (54) drawShape(code=0x54, x=7, y=8); // offset=0x494E (bank1.mat)
+8541: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x494E (bank1.mat)
 8546: (05) ret // RETURN FROM CALL
 8547: loc_8547:
-8547: (54) drawShape(code=0x54, x=7, y=8); // offset=0x6526 (bank1.mat)
+8547: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x6526 (bank1.mat)
 854C: (05) ret // RETURN FROM CALL
 854D: loc_854D:
 854D: (01) VAR(0xF8) = VAR(0x09)
@@ -11551,86 +11551,86 @@
 855A: (0A) jmpIf(VAR(0xF8) == 2, @8567)
 8560: (05) ret // RETURN FROM CALL
 8561: loc_8561:
-8561: (54) drawShape(code=0x54, x=245, y=8); // offset=0x493E (bank1.mat)
+8561: (54) drawShape(code=0x54, x=VAR(0xF5), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x493E (bank1.mat)
 8566: (05) ret // RETURN FROM CALL
 8567: loc_8567:
-8567: (54) drawShape(code=0x54, x=245, y=8); // offset=0x655E (bank1.mat)
+8567: (54) drawShape(code=0x54, x=VAR(0xF5), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x655E (bank1.mat)
 856C: (05) ret // RETURN FROM CALL
 
 856D: // func_856D
-856D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1A54 (bank2.mat)
+856D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1A54 (bank2.mat)
 8572: (01) VAR(0xF5) = VAR(0x07)
 8575: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-857B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5F74 (bank2.mat)
+857B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5F74 (bank2.mat)
 8580: (07) jmp(@854D)
 
 8583: // func_8583
-8583: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1A84 (bank2.mat)
+8583: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1A84 (bank2.mat)
 8588: (01) VAR(0xF5) = VAR(0x07)
 858B: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-8591: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5F7C (bank2.mat)
+8591: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5F7C (bank2.mat)
 8596: (07) jmp(@854D)
 
 8599: // func_8599
-8599: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1AB4 (bank2.mat)
+8599: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1AB4 (bank2.mat)
 859E: (01) VAR(0xF5) = VAR(0x07)
 85A1: (03) VAR(0xF5) += 1
 85A5: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-85AB: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5F84 (bank2.mat)
+85AB: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5F84 (bank2.mat)
 85B0: (07) jmp(@854D)
 
 85B3: // func_85B3
-85B3: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1AE4 (bank2.mat)
+85B3: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1AE4 (bank2.mat)
 85B8: (01) VAR(0xF5) = VAR(0x07)
 85BB: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-85C1: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5F8C (bank2.mat)
+85C1: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5F8C (bank2.mat)
 85C6: (07) jmp(@854D)
 
 85C9: // func_85C9
-85C9: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B14 (bank2.mat)
+85C9: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B14 (bank2.mat)
 85CE: (01) VAR(0xF5) = VAR(0x07)
 85D1: (03) VAR(0xF5) -= 1
 85D5: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-85DB: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5F94 (bank2.mat)
+85DB: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5F94 (bank2.mat)
 85E0: (07) jmp(@854D)
 
 85E3: // func_85E3
-85E3: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B44 (bank2.mat)
+85E3: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B44 (bank2.mat)
 85E8: (01) VAR(0xF5) = VAR(0x07)
 85EB: (03) VAR(0xF5) -= 1
 85EF: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-85F5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5F9C (bank2.mat)
+85F5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5F9C (bank2.mat)
 85FA: (07) jmp(@854D)
 
 85FD: // func_85FD
-85FD: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1B74 (bank2.mat)
+85FD: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1B74 (bank2.mat)
 8602: (01) VAR(0xF5) = VAR(0x07)
 8605: (03) VAR(0xF5) -= 2
 8609: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-860F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FA4 (bank2.mat)
+860F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FA4 (bank2.mat)
 8614: (07) jmp(@854D)
 
 8617: // func_8617
-8617: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1BA4 (bank2.mat)
+8617: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1BA4 (bank2.mat)
 861C: (01) VAR(0xF5) = VAR(0x07)
 861F: (03) VAR(0xF5) -= 2
 8623: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-8629: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FAC (bank2.mat)
+8629: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FAC (bank2.mat)
 862E: (07) jmp(@854D)
 
 8631: // func_8631
-8631: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1BD4 (bank2.mat)
+8631: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1BD4 (bank2.mat)
 8636: (01) VAR(0xF5) = VAR(0x07)
 8639: (03) VAR(0xF5) -= 2
 863D: (0A) jmpIf(VAR(0xF6) > 0, @854D)
-8643: (57) drawShape(code=0x57, x=7, y=8); // offset=0x5FB4 (bank2.mat)
+8643: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x5FB4 (bank2.mat)
 8648: (07) jmp(@854D)
 
 864B: // func_864B
 864B: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8651: (04) call(@8449)
-8654: (57) drawShape(code=0x57, x=7, y=8); // offset=0x247C (bank2.mat)
-8659: (57) drawShape(code=0x57, x=7, y=8); // offset=0x181C (bank2.mat)
+8654: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x247C (bank2.mat)
+8659: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x181C (bank2.mat)
 865E: (04) call(@8521)
 8661: (0A) jmpIf(VAR(0x0D) == 0, @866D)
 8667: (04) call(@8206)
@@ -11644,9 +11644,9 @@
 8671: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8677: (04) call(@8449)
 867A: (03) VAR(0x07) -= 1
-867E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x247C (bank2.mat)
+867E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x247C (bank2.mat)
 8683: (03) VAR(0x07) += 1
-8687: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1866 (bank2.mat)
+8687: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1866 (bank2.mat)
 868C: (04) call(@8521)
 868F: (0A) jmpIf(VAR(0x0D) == 0, @869B)
 8695: (04) call(@8206)
@@ -11659,7 +11659,7 @@
 869F: // func_869F
 869F: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 86A5: (04) call(@8449)
-86A8: (57) drawShape(code=0x57, x=7, y=8); // offset=0x18B0 (bank2.mat)
+86A8: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x18B0 (bank2.mat)
 86AD: (04) call(@8521)
 86B0: (0A) jmpIf(VAR(0x0D) == 0, @86BC)
 86B6: (04) call(@8212)
@@ -11673,7 +11673,7 @@
 86C0: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 86C6: (18) playSound(res=85, freq=15, vol=20, channel=0)
 86CC: (04) call(@8449)
-86CF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x18FA (bank2.mat)
+86CF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x18FA (bank2.mat)
 86D4: (04) call(@8521)
 86D7: (18) playSound(res=85, freq=15, vol=20, channel=0)
 86DD: (0A) jmpIf(VAR(0x0D) == 0, @86E9)
@@ -11687,7 +11687,7 @@
 86ED: // func_86ED
 86ED: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 86F3: (04) call(@8449)
-86F6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1944 (bank2.mat)
+86F6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1944 (bank2.mat)
 86FB: (04) call(@8521)
 86FE: (0A) jmpIf(VAR(0x0D) == 0, @870A)
 8704: (04) call(@8212)
@@ -11700,8 +11700,8 @@
 870E: // func_870E
 870E: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8714: (04) call(@8449)
-8717: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2474 (bank2.mat)
-871C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x198E (bank2.mat)
+8717: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2474 (bank2.mat)
+871C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x198E (bank2.mat)
 8721: (04) call(@8521)
 8724: (0A) jmpIf(VAR(0x0D) == 0, @8730)
 872A: (04) call(@8235)
@@ -11714,8 +11714,8 @@
 8734: // func_8734
 8734: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 873A: (04) call(@8449)
-873D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x246C (bank2.mat)
-8742: (57) drawShape(code=0x57, x=7, y=8); // offset=0x19C4 (bank2.mat)
+873D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x246C (bank2.mat)
+8742: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x19C4 (bank2.mat)
 8747: (04) call(@8521)
 874A: (0A) jmpIf(VAR(0x0D) == 0, @8756)
 8750: (04) call(@8241)
@@ -11728,8 +11728,8 @@
 875A: // func_875A
 875A: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8760: (04) call(@8449)
-8763: (57) drawShape(code=0x57, x=7, y=8); // offset=0x245C (bank2.mat)
-8768: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1A0E (bank2.mat)
+8763: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x245C (bank2.mat)
+8768: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1A0E (bank2.mat)
 876D: (04) call(@8521)
 8770: (0A) jmpIf(VAR(0x0D) == 0, @877C)
 8776: (04) call(@8264)
@@ -11742,8 +11742,8 @@
 8780: // func_8780
 8780: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8786: (04) call(@8449)
-8789: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2464 (bank2.mat)
-878E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1D78 (bank2.mat)
+8789: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2464 (bank2.mat)
+878E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1D78 (bank2.mat)
 8793: (04) call(@8521)
 8796: (0A) jmpIf(VAR(0x0D) == 0, @87A2)
 879C: (04) call(@8287)
@@ -11756,8 +11756,8 @@
 87A6: // func_87A6
 87A6: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 87AC: (04) call(@8449)
-87AF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2464 (bank2.mat)
-87B4: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1D9A (bank2.mat)
+87AF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2464 (bank2.mat)
+87B4: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1D9A (bank2.mat)
 87B9: (04) call(@8521)
 87BC: (0A) jmpIf(VAR(0x0D) == 0, @87C8)
 87C2: (04) call(@8287)
@@ -11772,8 +11772,8 @@
 87D4: // func_87D4
 87D4: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 87DA: (04) call(@8449)
-87DD: (57) drawShape(code=0x57, x=7, y=8); // offset=0x246C (bank2.mat)
-87E2: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1DBC (bank2.mat)
+87DD: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x246C (bank2.mat)
+87E2: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1DBC (bank2.mat)
 87E7: (04) call(@8521)
 87EA: (0A) jmpIf(VAR(0x0D) == 0, @87F6)
 87F0: (04) call(@8264)
@@ -11787,8 +11787,8 @@
 87FA: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8800: (18) playSound(res=85, freq=20, vol=20, channel=0)
 8806: (04) call(@8449)
-8809: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2474 (bank2.mat)
-880E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1DDE (bank2.mat)
+8809: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2474 (bank2.mat)
+880E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1DDE (bank2.mat)
 8813: (04) call(@8521)
 8816: (18) playSound(res=85, freq=20, vol=20, channel=0)
 881C: (0A) jmpIf(VAR(0x0D) == 0, @8828)
@@ -11802,7 +11802,7 @@
 882C: // func_882C
 882C: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8832: (04) call(@8449)
-8835: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1E00 (bank2.mat)
+8835: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1E00 (bank2.mat)
 883A: (04) call(@8521)
 883D: (0A) jmpIf(VAR(0x0D) == 0, @8849)
 8843: (04) call(@8264)
@@ -11815,7 +11815,7 @@
 884D: // func_884D
 884D: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8853: (04) call(@8449)
-8856: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1E22 (bank2.mat)
+8856: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1E22 (bank2.mat)
 885B: (04) call(@8521)
 885E: (0A) jmpIf(VAR(0x0D) == 0, @886A)
 8864: (04) call(@8241)
@@ -11828,7 +11828,7 @@
 886E: // func_886E
 886E: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8874: (04) call(@8449)
-8877: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1E44 (bank2.mat)
+8877: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1E44 (bank2.mat)
 887C: (04) call(@8521)
 887F: (0A) jmpIf(VAR(0x0D) == 0, @888B)
 8885: (04) call(@8235)
@@ -11841,7 +11841,7 @@
 888F: // func_888F
 888F: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8895: (04) call(@8449)
-8898: (57) drawShape(code=0x57, x=7, y=8); // offset=0x1E66 (bank2.mat)
+8898: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x1E66 (bank2.mat)
 889D: (04) call(@8521)
 88A0: (0A) jmpIf(VAR(0x0D) == 0, @88AC)
 88A6: (04) call(@8212)
@@ -11854,7 +11854,7 @@
 88B0: // func_88B0
 88B0: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 88B6: (04) call(@8449)
-88B9: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40CA (bank2.mat)
+88B9: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40CA (bank2.mat)
 88BE: (04) call(@8521)
 88C1: (0A) jmpIf(VAR(0x0D) == 0, @88CD)
 88C7: (04) call(@8212)
@@ -11867,7 +11867,7 @@
 88D1: // func_88D1
 88D1: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 88D7: (04) call(@8449)
-88DA: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40CA (bank2.mat)
+88DA: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40CA (bank2.mat)
 88DF: (04) call(@8521)
 88E2: (0A) jmpIf(VAR(0x0D) == 0, @88EE)
 88E8: (04) call(@8235)
@@ -11880,7 +11880,7 @@
 88F2: // func_88F2
 88F2: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 88F8: (04) call(@8449)
-88FB: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40CA (bank2.mat)
+88FB: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40CA (bank2.mat)
 8900: (04) call(@8521)
 8903: (0A) jmpIf(VAR(0x0D) == 0, @890F)
 8909: (04) call(@8241)
@@ -11893,7 +11893,7 @@
 8913: // func_8913
 8913: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8919: (04) call(@8449)
-891C: (54) drawShape(code=0x54, x=7, y=8); // offset=0x49FE (bank1.mat)
+891C: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x49FE (bank1.mat)
 8921: (04) call(@8521)
 8924: (04) call(@8241)
 8927: (05) ret // RETURN FROM CALL
@@ -11901,7 +11901,7 @@
 8928: // func_8928
 8928: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 892E: (04) call(@8449)
-8931: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A1E (bank1.mat)
+8931: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A1E (bank1.mat)
 8936: (04) call(@8521)
 8939: (04) call(@8241)
 893C: (05) ret // RETURN FROM CALL
@@ -11909,7 +11909,7 @@
 893D: // func_893D
 893D: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8943: (04) call(@8449)
-8946: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A3E (bank1.mat)
+8946: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A3E (bank1.mat)
 894B: (04) call(@8521)
 894E: (04) call(@8241)
 8951: (05) ret // RETURN FROM CALL
@@ -11917,7 +11917,7 @@
 8952: // func_8952
 8952: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8958: (04) call(@8449)
-895B: (54) drawShape(code=0x54, x=7, y=8); // offset=0x4A5E (bank1.mat)
+895B: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x4A5E (bank1.mat)
 8960: (04) call(@8521)
 8963: (04) call(@8241)
 8966: (05) ret // RETURN FROM CALL
@@ -11925,42 +11925,42 @@
 8967: // func_8967
 8967: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 896D: (04) call(@8449)
-8970: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF478 (bank1.mat)
+8970: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF478 (bank1.mat)
 8975: (05) ret // RETURN FROM CALL
 
 8976: // func_8976
 8976: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 897C: (04) call(@8449)
-897F: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF49E (bank1.mat)
+897F: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF49E (bank1.mat)
 8984: (05) ret // RETURN FROM CALL
 
 8985: // func_8985
 8985: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 898B: (04) call(@8449)
-898E: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF4C4 (bank1.mat)
+898E: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF4C4 (bank1.mat)
 8993: (05) ret // RETURN FROM CALL
 
 8994: // func_8994
 8994: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 899A: (04) call(@8449)
-899D: (54) drawShape(code=0x54, x=7, y=8); // offset=0xF506 (bank1.mat)
+899D: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0xF506 (bank1.mat)
 89A2: (05) ret // RETURN FROM CALL
 
 89A3: // func_89A3
 89A3: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-89A9: (54) drawShape(code=0x54, x=7, y=8); // offset=0x452E (bank1.mat)
+89A9: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x452E (bank1.mat)
 89AE: (05) ret // RETURN FROM CALL
 
 89AF: // func_89AF
 89AF: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-89B5: (54) drawShape(code=0x54, x=7, y=8); // offset=0x454C (bank1.mat)
+89B5: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x454C (bank1.mat)
 89BA: (05) ret // RETURN FROM CALL
 
 89BB: // func_89BB
 89BB: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 89C1: (04) call(@81AC)
 89C4: (04) call(@8C65)
-89C7: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+89C7: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 89CC: (03) VAR(0x08) += 13
 89D0: (04) call(@7902)
 89D3: (03) VAR(0x08) -= 13
@@ -11973,7 +11973,7 @@
 89E6: (04) call(@81CA)
 89E9: (03) VAR(0x08) += 1
 89ED: (04) call(@8C65)
-89F0: (57) drawShape(code=0x57, x=7, y=8); // offset=0x42BA (bank2.mat)
+89F0: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x42BA (bank2.mat)
 89F5: (03) VAR(0x08) += 13
 89F9: (04) call(@791F)
 89FC: (03) VAR(0x08) -= 13
@@ -11984,7 +11984,7 @@
 8A05: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8A0B: (04) call(@81E8)
 8A0E: (04) call(@8C65)
-8A11: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8A11: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8A16: (03) VAR(0x08) += 13
 8A1A: (04) call(@7902)
 8A1D: (03) VAR(0x08) -= 13
@@ -11994,7 +11994,7 @@
 8A22: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8A28: (04) call(@81CA)
 8A2B: (04) call(@8C65)
-8A2E: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8A2E: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8A33: (03) VAR(0x08) += 13
 8A37: (04) call(@7902)
 8A3A: (03) VAR(0x08) -= 13
@@ -12008,7 +12008,7 @@
 8A52: (03) VAR(0x08) -= 13
 8A56: loc_8A56:
 8A56: (04) call(@8C65)
-8A59: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8A59: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8A5E: (03) VAR(0x08) += 13
 8A62: (04) call(@791F)
 8A65: (03) VAR(0x08) -= 13
@@ -12016,7 +12016,7 @@
 
 8A6A: // func_8A6A
 8A6A: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-8A70: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1EF4 (bank1.mat)
+8A70: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1EF4 (bank1.mat)
 8A75: (04) call(@8A3F)
 8A78: (05) ret // RETURN FROM CALL
 
@@ -12024,10 +12024,10 @@
 8A79: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8A7F: (03) VAR(0x07) += 1
 8A83: (03) VAR(0x08) -= 1
-8A87: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4314 (bank2.mat)
+8A87: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4314 (bank2.mat)
 8A8C: (03) VAR(0x08) += 1
 8A90: (04) call(@8C65)
-8A93: (57) drawShape(code=0x57, x=7, y=8); // offset=0x42BA (bank2.mat)
+8A93: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x42BA (bank2.mat)
 8A98: (03) VAR(0x08) += 13
 8A9C: (04) call(@791F)
 8A9F: (03) VAR(0x08) -= 13
@@ -12036,9 +12036,9 @@
 
 8AA8: // func_8AA8
 8AA8: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-8AAE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4314 (bank2.mat)
+8AAE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4314 (bank2.mat)
 8AB3: (04) call(@8C65)
-8AB6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8AB6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8ABB: (03) VAR(0x08) += 13
 8ABF: (04) call(@7902)
 8AC2: (03) VAR(0x08) -= 13
@@ -12048,11 +12048,11 @@
 8AC7: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8ACD: (03) VAR(0x08) += 13
 8AD1: (03) VAR(0x07) += 4
-8AD5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3212 (bank2.mat)
+8AD5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3212 (bank2.mat)
 8ADA: (03) VAR(0x07) -= 4
 8ADE: (03) VAR(0x08) -= 13
 8AE2: (04) call(@8C65)
-8AE5: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8AE5: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8AEA: (03) VAR(0x08) += 13
 8AEE: (04) call(@793C)
 8AF1: (03) VAR(0x08) -= 13
@@ -12061,7 +12061,7 @@
 8AF6: // func_8AF6
 8AF6: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8AFC: (04) call(@8C65)
-8AFF: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8AFF: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8B04: (03) VAR(0x08) += 13
 8B08: (04) call(@793C)
 8B0B: (03) VAR(0x08) -= 13
@@ -12070,10 +12070,10 @@
 8B10: // func_8B10
 8B10: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8B16: (03) VAR(0x08) += 13
-8B1A: (54) drawShape(code=0x54, x=7, y=8); // offset=0x38FC (bank1.mat)
+8B1A: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x38FC (bank1.mat)
 8B1F: (03) VAR(0x08) -= 13
 8B23: (04) call(@8C65)
-8B26: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4132 (bank2.mat)
+8B26: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4132 (bank2.mat)
 8B2B: (03) VAR(0x08) += 13
 8B2F: (04) call(@793C)
 8B32: (03) VAR(0x08) -= 13
@@ -12083,10 +12083,10 @@
 8B37: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8B3D: (03) VAR(0x07) += 1
 8B41: (03) VAR(0x08) += 13
-8B45: (54) drawShape(code=0x54, x=7, y=8); // offset=0x392C (bank1.mat)
+8B45: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x392C (bank1.mat)
 8B4A: (03) VAR(0x08) -= 13
 8B4E: (04) call(@8C65)
-8B51: (57) drawShape(code=0x57, x=7, y=8); // offset=0x42BA (bank2.mat)
+8B51: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x42BA (bank2.mat)
 8B56: (03) VAR(0x08) += 13
 8B5A: (04) call(@791F)
 8B5D: (03) VAR(0x08) -= 13
@@ -12095,10 +12095,10 @@
 8B66: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8B6C: (03) VAR(0x78) -= 10
 8B70: (03) VAR(0x79) += 5
-8B74: (57) drawShape(code=0x57, x=120, y=121); // offset=0x4314 (bank2.mat)
+8B74: (57) drawShape(code=0x57, x=VAR(0x78), y=VAR(0x79), polygons=polygons2); // offset=0x4314 (bank2.mat)
 8B79: (03) VAR(0x79) -= 5
 8B7D: (03) VAR(0x78) += 10
-8B81: (54) drawShape(code=0x54, x=120, y=121); // offset=0x5A2E (bank1.mat)
+8B81: (54) drawShape(code=0x54, x=VAR(0x78), y=VAR(0x79), zoom=64, polygons=polygons1); // offset=0x5A2E (bank1.mat)
 8B86: (05) ret // RETURN FROM CALL
 
 8B87: // func_8B87
@@ -12107,7 +12107,7 @@
 8B91: (04) call(@81AC)
 8B94: (03) VAR(0x08) += 13
 8B98: (04) call(@7647)
-8B9B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+8B9B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 8BA0: (04) call(@797A)
 8BA3: (05) ret // RETURN FROM CALL
 
@@ -12118,7 +12118,7 @@
 8BB2: (04) call(@81CA)
 8BB5: (03) VAR(0x08) += 14
 8BB9: (04) call(@7647)
-8BBC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x426C (bank2.mat)
+8BBC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x426C (bank2.mat)
 8BC1: (03) VAR(0x07) += 1
 8BC5: (04) call(@797A)
 8BC8: (03) VAR(0x07) -= 2
@@ -12128,7 +12128,7 @@
 8BD7: (04) call(@81E8)
 8BDA: (03) VAR(0x08) += 13
 8BDE: (04) call(@7647)
-8BE1: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+8BE1: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 8BE6: (04) call(@797A)
 8BE9: (05) ret // RETURN FROM CALL
 
@@ -12138,32 +12138,32 @@
 8BF4: (04) call(@81CA)
 8BF7: (03) VAR(0x08) += 13
 8BFB: (04) call(@7647)
-8BFE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+8BFE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 8C03: (04) call(@797A)
 8C06: (05) ret // RETURN FROM CALL
 8C07: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8C0D: (04) call(@7647)
-8C10: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40EC (bank2.mat)
+8C10: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40EC (bank2.mat)
 8C15: (05) ret // RETURN FROM CALL
 
 8C16: // func_8C16
 8C16: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8C1C: (04) call(@8C77)
-8C1F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x40BE (bank2.mat)
-8C24: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3FD4 (bank2.mat)
+8C1F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x40BE (bank2.mat)
+8C24: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3FD4 (bank2.mat)
 8C29: (05) ret // RETURN FROM CALL
 
 8C2A: // func_8C2A
 8C2A: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-8C30: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1278 (bank1.mat)
+8C30: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1278 (bank1.mat)
 8C35: (05) ret // RETURN FROM CALL
 8C36: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8C3C: (04) call(@8C77)
-8C3F: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3FD4 (bank2.mat)
+8C3F: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3FD4 (bank2.mat)
 8C44: (05) ret // RETURN FROM CALL
 8C45: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-8C4B: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3FA8 (bank2.mat)
-8C50: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3F8C (bank2.mat)
+8C4B: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3FA8 (bank2.mat)
+8C50: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3F8C (bank2.mat)
 8C55: (04) call(@8C71)
 8C58: (05) ret // RETURN FROM CALL
 
@@ -12180,17 +12180,17 @@
 8C70: (05) ret // RETURN FROM CALL
 
 8C71: // func_8C71
-8C71: (54) drawShape(code=0x54, x=7, y=8); // offset=0x114C (bank1.mat)
+8C71: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x114C (bank1.mat)
 8C76: (05) ret // RETURN FROM CALL
 
 8C77: // func_8C77
-8C77: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3FB8 (bank2.mat)
+8C77: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3FB8 (bank2.mat)
 8C7C: (05) ret // RETURN FROM CALL
 
 8C7D: // func_8C7D
 8C7D: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8C83: (04) call(@8C59)
-8C86: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8C86: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8C8B: (04) call(@77AF)
 8C8E: (05) ret // RETURN FROM CALL
 
@@ -12198,7 +12198,7 @@
 8C8F: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8C95: (03) VAR(0x07) -= 1
 8C99: (04) call(@8C59)
-8C9C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4324 (bank2.mat)
+8C9C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4324 (bank2.mat)
 8CA1: (03) VAR(0x08) -= 1
 8CA5: (04) call(@77DD)
 8CA8: (03) VAR(0x08) += 1
@@ -12208,21 +12208,21 @@
 8CB1: // func_8CB1
 8CB1: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8CB7: (04) call(@8C59)
-8CBA: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8CBA: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8CBF: (04) call(@780F)
 8CC2: (05) ret // RETURN FROM CALL
 
 8CC3: // func_8CC3
 8CC3: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8CC9: (04) call(@8C59)
-8CCC: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8CCC: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8CD1: (04) call(@77DD)
 8CD4: (05) ret // RETURN FROM CALL
 
 8CD5: // func_8CD5
 8CD5: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8CDB: (04) call(@8C59)
-8CDE: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8CDE: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8CE3: (03) VAR(0x08) += 13
 8CE7: (0A) jmpIf(VAR(0x0D) == 0, @8CF3)
 8CED: (04) call(@8264)
@@ -12235,7 +12235,7 @@
 
 8CFB: // func_8CFB
 8CFB: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
-8D01: (54) drawShape(code=0x54, x=7, y=8); // offset=0x1EF4 (bank1.mat)
+8D01: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x1EF4 (bank1.mat)
 8D06: (04) call(@8CD5)
 8D09: (05) ret // RETURN FROM CALL
 
@@ -12243,7 +12243,7 @@
 8D0A: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8D10: (03) VAR(0x07) -= 1
 8D14: (04) call(@8C59)
-8D17: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4324 (bank2.mat)
+8D17: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4324 (bank2.mat)
 8D1C: (03) VAR(0x08) -= 1
 8D20: (04) call(@782F)
 8D23: (03) VAR(0x08) += 1
@@ -12253,7 +12253,7 @@
 8D2C: // func_8D2C
 8D2C: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8D32: (04) call(@8C59)
-8D35: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8D35: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8D3A: (04) call(@782F)
 8D3D: (05) ret // RETURN FROM CALL
 
@@ -12261,11 +12261,11 @@
 8D3E: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8D44: (03) VAR(0x08) += 13
 8D48: (03) VAR(0x07) -= 4
-8D4C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x2570 (bank2.mat)
+8D4C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x2570 (bank2.mat)
 8D51: (03) VAR(0x07) += 4
 8D55: (03) VAR(0x08) -= 13
 8D59: (04) call(@8C59)
-8D5C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8D5C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8D61: (03) VAR(0x08) += 13
 8D65: (04) call(@8599)
 8D68: (03) VAR(0x08) -= 13
@@ -12274,7 +12274,7 @@
 8D6D: // func_8D6D
 8D6D: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8D73: (04) call(@8C59)
-8D76: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8D76: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8D7B: (03) VAR(0x08) += 13
 8D7F: (04) call(@8599)
 8D82: (03) VAR(0x08) -= 13
@@ -12283,10 +12283,10 @@
 8D87: // func_8D87
 8D87: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8D8D: (03) VAR(0x08) += 13
-8D91: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3938 (bank1.mat)
+8D91: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3938 (bank1.mat)
 8D96: (03) VAR(0x08) -= 13
 8D9A: (04) call(@8C59)
-8D9D: (57) drawShape(code=0x57, x=7, y=8); // offset=0x3E4E (bank2.mat)
+8D9D: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x3E4E (bank2.mat)
 8DA2: (03) VAR(0x08) += 13
 8DA6: (04) call(@8599)
 8DA9: (03) VAR(0x08) -= 13
@@ -12296,10 +12296,10 @@
 8DAE: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8DB4: (03) VAR(0x07) -= 1
 8DB8: (03) VAR(0x08) += 13
-8DBC: (54) drawShape(code=0x54, x=7, y=8); // offset=0x3968 (bank1.mat)
+8DBC: (54) drawShape(code=0x54, x=VAR(0x07), y=VAR(0x08), zoom=64, polygons=polygons1); // offset=0x3968 (bank1.mat)
 8DC1: (03) VAR(0x08) -= 13
 8DC5: (04) call(@8C59)
-8DC8: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4324 (bank2.mat)
+8DC8: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4324 (bank2.mat)
 8DCD: (03) VAR(0x08) += 13
 8DD1: (04) call(@8583)
 8DD4: (03) VAR(0x08) -= 13
@@ -12309,7 +12309,7 @@
 8DDD: // func_8DDD
 8DDD: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8DE3: (04) call(@8449)
-8DE6: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4346 (bank2.mat)
+8DE6: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4346 (bank2.mat)
 8DEB: (03) VAR(0x08) -= 13
 8DEF: (04) call(@77AF)
 8DF2: (03) VAR(0x08) += 13
@@ -12319,7 +12319,7 @@
 8DF7: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8DFD: (03) VAR(0x07) -= 1
 8E01: (04) call(@8449)
-8E04: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4368 (bank2.mat)
+8E04: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4368 (bank2.mat)
 8E09: (03) VAR(0x08) -= 14
 8E0D: (04) call(@77DD)
 8E10: (03) VAR(0x08) += 14
@@ -12327,7 +12327,7 @@
 8E18: (05) ret // RETURN FROM CALL
 8E19: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8E1F: (04) call(@8449)
-8E22: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4346 (bank2.mat)
+8E22: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4346 (bank2.mat)
 8E27: (03) VAR(0x08) -= 13
 8E2B: (04) call(@780F)
 8E2E: (03) VAR(0x08) += 13
@@ -12336,14 +12336,14 @@
 8E33: // func_8E33
 8E33: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8E39: (04) call(@8449)
-8E3C: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4346 (bank2.mat)
+8E3C: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4346 (bank2.mat)
 8E41: (03) VAR(0x08) -= 13
 8E45: (04) call(@77DD)
 8E48: (03) VAR(0x08) += 13
 8E4C: (05) ret // RETURN FROM CALL
 8E4D: (0A) jmpIf(VAR(0x67) != VAR(0x10), @78B5)
 8E53: (04) call(@8449)
-8E56: (57) drawShape(code=0x57, x=7, y=8); // offset=0x4346 (bank2.mat)
+8E56: (57) drawShape(code=0x57, x=VAR(0x07), y=VAR(0x08), polygons=polygons2); // offset=0x4346 (bank2.mat)
 8E5B: (05) ret // RETURN FROM CALL
 8E5C: loc_8E5C:
 8E5C: (04) call(@8C7D)
@@ -12597,233 +12597,233 @@
 9145: (05) ret // RETURN FROM CALL
 
 9146: // func_9146
-9146: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3764 (bank2.mat)
+9146: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3764 (bank2.mat)
 914B: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 9151: (01) VAR(0xF8) = VAR(0x31)
 9154: (14) VAR(0xF8) &= 4
 9158: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-915E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C4C (bank2.mat)
+915E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C4C (bank2.mat)
 9163: (05) ret // RETURN FROM CALL
 
 9164: // func_9164
-9164: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0DCE (bank1.mat)
+9164: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0DCE (bank1.mat)
 9169: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 916F: (01) VAR(0xF8) = VAR(0x31)
 9172: (14) VAR(0xF8) &= 4
 9176: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-917C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C54 (bank2.mat)
+917C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C54 (bank2.mat)
 9181: (05) ret // RETURN FROM CALL
 
 9182: // func_9182
 9182: (0A) jmpIf(VAR(0x05) != 0, @918E)
-9188: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5DDC (bank2.mat)
+9188: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5DDC (bank2.mat)
 918D: (05) ret // RETURN FROM CALL
 918E: loc_918E:
 918E: (0A) jmpIf(VAR(0x05) != 1, @919A)
-9194: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5CD4 (bank2.mat)
+9194: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5CD4 (bank2.mat)
 9199: (05) ret // RETURN FROM CALL
 919A: loc_919A:
 919A: (0A) jmpIf(VAR(0x05) != 2, @91A6)
-91A0: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5D2C (bank2.mat)
+91A0: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5D2C (bank2.mat)
 91A5: (05) ret // RETURN FROM CALL
 91A6: loc_91A6:
 91A6: (0A) jmpIf(VAR(0x05) != 3, @91B2)
-91AC: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5D84 (bank2.mat)
+91AC: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5D84 (bank2.mat)
 91B1: (05) ret // RETURN FROM CALL
 91B2: loc_91B2:
 91B2: (05) ret // RETURN FROM CALL
 
 91B3: // func_91B3
-91B3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0CBA (bank2.mat)
+91B3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0CBA (bank2.mat)
 91B8: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-91BE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3352 (bank2.mat)
+91BE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3352 (bank2.mat)
 91C3: (05) ret // RETURN FROM CALL
 91C4: loc_91C4:
 91C4: (04) call(@9110)
 91C7: (0A) jmpIf(VAR(0x0A) != 1, @91EB)
-91CD: (57) drawShape(code=0x57, x=1, y=2); // offset=0x347C (bank2.mat)
+91CD: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x347C (bank2.mat)
 91D2: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 91D8: (01) VAR(0xF8) = VAR(0x31)
 91DB: (14) VAR(0xF8) &= 2
 91DF: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-91E5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5BF8 (bank2.mat)
+91E5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5BF8 (bank2.mat)
 91EA: (05) ret // RETURN FROM CALL
 91EB: loc_91EB:
 91EB: (0A) jmpIf(VAR(0x0A) != 2, @920F)
-91F1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33F2 (bank2.mat)
+91F1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33F2 (bank2.mat)
 91F6: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 91FC: (01) VAR(0xF8) = VAR(0x31)
 91FF: (14) VAR(0xF8) &= 4
 9203: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-9209: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C0C (bank2.mat)
+9209: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C0C (bank2.mat)
 920E: (05) ret // RETURN FROM CALL
 920F: loc_920F:
 920F: (0A) jmpIf(VAR(0x0A) != 3, @9233)
-9215: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3420 (bank2.mat)
+9215: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3420 (bank2.mat)
 921A: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 9220: (01) VAR(0xF8) = VAR(0x31)
 9223: (14) VAR(0xF8) &= 4
 9227: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-922D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C14 (bank2.mat)
+922D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C14 (bank2.mat)
 9232: (05) ret // RETURN FROM CALL
 9233: loc_9233:
-9233: (57) drawShape(code=0x57, x=1, y=2); // offset=0x344E (bank2.mat)
+9233: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x344E (bank2.mat)
 9238: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 923E: (01) VAR(0xF8) = VAR(0x31)
 9241: (14) VAR(0xF8) &= 4
 9245: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-924B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C1C (bank2.mat)
+924B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C1C (bank2.mat)
 9250: (05) ret // RETURN FROM CALL
 
 9251: // func_9251
-9251: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0D48 (bank2.mat)
+9251: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0D48 (bank2.mat)
 9256: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-925C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x335C (bank2.mat)
+925C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x335C (bank2.mat)
 9261: (05) ret // RETURN FROM CALL
 
 9262: // func_9262
-9262: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0DB6 (bank2.mat)
+9262: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0DB6 (bank2.mat)
 9267: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-926D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3366 (bank2.mat)
+926D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3366 (bank2.mat)
 9272: (05) ret // RETURN FROM CALL
 
 9273: // func_9273
-9273: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0E38 (bank2.mat)
+9273: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0E38 (bank2.mat)
 9278: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-927E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3370 (bank2.mat)
+927E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3370 (bank2.mat)
 9283: (05) ret // RETURN FROM CALL
 
 9284: // func_9284
-9284: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0EB6 (bank2.mat)
+9284: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0EB6 (bank2.mat)
 9289: (18) playSound(res=96, freq=11, vol=34, channel=1)
 928F: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-9295: (57) drawShape(code=0x57, x=1, y=2); // offset=0x337A (bank2.mat)
+9295: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x337A (bank2.mat)
 929A: (05) ret // RETURN FROM CALL
 
 929B: // func_929B
-929B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0F28 (bank2.mat)
+929B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0F28 (bank2.mat)
 92A0: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-92A6: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3384 (bank2.mat)
+92A6: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3384 (bank2.mat)
 92AB: (05) ret // RETURN FROM CALL
 
 92AC: // func_92AC
 92AC: (04) call(@9182)
-92AF: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0F90 (bank2.mat)
+92AF: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0F90 (bank2.mat)
 92B4: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-92BA: (57) drawShape(code=0x57, x=1, y=2); // offset=0x338E (bank2.mat)
+92BA: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x338E (bank2.mat)
 92BF: (05) ret // RETURN FROM CALL
 
 92C0: // func_92C0
-92C0: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0FF8 (bank2.mat)
+92C0: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0FF8 (bank2.mat)
 92C5: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-92CB: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3398 (bank2.mat)
+92CB: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3398 (bank2.mat)
 92D0: (05) ret // RETURN FROM CALL
 
 92D1: // func_92D1
-92D1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1060 (bank2.mat)
+92D1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1060 (bank2.mat)
 92D6: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-92DC: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33A2 (bank2.mat)
+92DC: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33A2 (bank2.mat)
 92E1: (05) ret // RETURN FROM CALL
 
 92E2: // func_92E2
-92E2: (57) drawShape(code=0x57, x=1, y=2); // offset=0x108C (bank2.mat)
+92E2: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x108C (bank2.mat)
 92E7: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-92ED: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33AC (bank2.mat)
+92ED: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33AC (bank2.mat)
 92F2: (05) ret // RETURN FROM CALL
 
 92F3: // func_92F3
-92F3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x10B8 (bank2.mat)
+92F3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x10B8 (bank2.mat)
 92F8: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-92FE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33B6 (bank2.mat)
+92FE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33B6 (bank2.mat)
 9303: (05) ret // RETURN FROM CALL
 
 9304: // func_9304
-9304: (57) drawShape(code=0x57, x=1, y=2); // offset=0x10E4 (bank2.mat)
+9304: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x10E4 (bank2.mat)
 9309: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-930F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33C0 (bank2.mat)
+930F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33C0 (bank2.mat)
 9314: (05) ret // RETURN FROM CALL
 
 9315: // func_9315
-9315: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1110 (bank2.mat)
+9315: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1110 (bank2.mat)
 931A: (18) playSound(res=96, freq=20, vol=32, channel=1)
 9320: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-9326: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33CA (bank2.mat)
+9326: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33CA (bank2.mat)
 932B: (05) ret // RETURN FROM CALL
 
 932C: // func_932C
-932C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1136 (bank2.mat)
+932C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1136 (bank2.mat)
 9331: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-9337: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33D4 (bank2.mat)
+9337: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33D4 (bank2.mat)
 933C: (05) ret // RETURN FROM CALL
 
 933D: // func_933D
 933D: (04) call(@9182)
-9340: (57) drawShape(code=0x57, x=1, y=2); // offset=0x115C (bank2.mat)
+9340: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x115C (bank2.mat)
 9345: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-934B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33DE (bank2.mat)
+934B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33DE (bank2.mat)
 9350: (05) ret // RETURN FROM CALL
 
 9351: // func_9351
-9351: (57) drawShape(code=0x57, x=1, y=2); // offset=0x117E (bank2.mat)
+9351: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x117E (bank2.mat)
 9356: (0A) jmpIf(VAR(0x0A) != 0, @91C4)
-935C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x33E8 (bank2.mat)
+935C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x33E8 (bank2.mat)
 9361: (05) ret // RETURN FROM CALL
 
 9362: // func_9362
-9362: (57) drawShape(code=0x57, x=1, y=2); // offset=0x39A2 (bank2.mat)
+9362: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x39A2 (bank2.mat)
 9367: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 936D: (01) VAR(0xF8) = VAR(0x31)
 9370: (14) VAR(0xF8) &= 4
 9374: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-937A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C94 (bank2.mat)
+937A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C94 (bank2.mat)
 937F: (05) ret // RETURN FROM CALL
 
 9380: // func_9380
-9380: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3A64 (bank2.mat)
+9380: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3A64 (bank2.mat)
 9385: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 938B: (01) VAR(0xF8) = VAR(0x31)
 938E: (14) VAR(0xF8) &= 4
 9392: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-9398: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C9C (bank2.mat)
+9398: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C9C (bank2.mat)
 939D: (05) ret // RETURN FROM CALL
 
 939E: // func_939E
 939E: (04) call(@9110)
 93A1: (0A) jmpIf(VAR(0x0A) != 1, @93AD)
-93A7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x35B4 (bank2.mat)
+93A7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x35B4 (bank2.mat)
 93AC: (05) ret // RETURN FROM CALL
 93AD: loc_93AD:
 93AD: (0A) jmpIf(VAR(0x0A) != 2, @93B9)
-93B3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x35D0 (bank2.mat)
+93B3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x35D0 (bank2.mat)
 93B8: (05) ret // RETURN FROM CALL
 93B9: loc_93B9:
 93B9: (0A) jmpIf(VAR(0x0A) != 3, @93C5)
-93BF: (57) drawShape(code=0x57, x=1, y=2); // offset=0x35F8 (bank2.mat)
+93BF: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x35F8 (bank2.mat)
 93C4: (05) ret // RETURN FROM CALL
 93C5: loc_93C5:
-93C5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3614 (bank2.mat)
+93C5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3614 (bank2.mat)
 93CA: (0A) jmpIf(VAR(0x06) > VAR(0x30), @78B5)
 93D0: (01) VAR(0xF8) = VAR(0x31)
 93D3: (14) VAR(0xF8) &= 4
 93D7: (0A) jmpIf(VAR(0xF8) == 0, @78B5)
-93DD: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5C8C (bank2.mat)
+93DD: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5C8C (bank2.mat)
 93E2: (05) ret // RETURN FROM CALL
 
 93E3: // func_93E3
 93E3: (0A) jmpIf(VAR(0x05) != 0, @93EF)
-93E9: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5DE4 (bank2.mat)
+93E9: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5DE4 (bank2.mat)
 93EE: (05) ret // RETURN FROM CALL
 93EF: loc_93EF:
 93EF: (0A) jmpIf(VAR(0x05) != 1, @93FB)
-93F5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5DEC (bank2.mat)
+93F5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5DEC (bank2.mat)
 93FA: (05) ret // RETURN FROM CALL
 93FB: loc_93FB:
 93FB: (0A) jmpIf(VAR(0x05) != 2, @9407)
-9401: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5E44 (bank2.mat)
+9401: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5E44 (bank2.mat)
 9406: (05) ret // RETURN FROM CALL
 9407: loc_9407:
 9407: (0A) jmpIf(VAR(0x05) != 3, @9413)
-940D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5E9C (bank2.mat)
+940D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5E9C (bank2.mat)
 9412: (05) ret // RETURN FROM CALL
 9413: loc_9413:
 9413: (05) ret // RETURN FROM CALL
@@ -12832,114 +12832,114 @@
 9414: (0A) jmpIf(VAR(0x0A) == 0, @941D)
 941A: (04) call(@939E)
 941D: loc_941D:
-941D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0020 (bank2.mat)
+941D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0020 (bank2.mat)
 9422: (05) ret // RETURN FROM CALL
 
 9423: // func_9423
 9423: (0A) jmpIf(VAR(0x0A) == 0, @942C)
 9429: (04) call(@939E)
 942C: loc_942C:
-942C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x00B4 (bank2.mat)
+942C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x00B4 (bank2.mat)
 9431: (05) ret // RETURN FROM CALL
 
 9432: // func_9432
 9432: (0A) jmpIf(VAR(0x0A) == 0, @943B)
 9438: (04) call(@939E)
 943B: loc_943B:
-943B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0128 (bank2.mat)
+943B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0128 (bank2.mat)
 9440: (05) ret // RETURN FROM CALL
 
 9441: // func_9441
 9441: (0A) jmpIf(VAR(0x0A) == 0, @944A)
 9447: (04) call(@939E)
 944A: loc_944A:
-944A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x01B0 (bank2.mat)
+944A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x01B0 (bank2.mat)
 944F: (05) ret // RETURN FROM CALL
 
 9450: // func_9450
 9450: (0A) jmpIf(VAR(0x0A) == 0, @9459)
 9456: (04) call(@939E)
 9459: loc_9459:
-9459: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0234 (bank2.mat)
+9459: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0234 (bank2.mat)
 945E: (18) playSound(res=96, freq=11, vol=34, channel=1)
 9464: (05) ret // RETURN FROM CALL
 
 9465: // func_9465
 9465: (0A) jmpIf(VAR(0x0A) != 0, @9473)
-946B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x331A (bank2.mat)
+946B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x331A (bank2.mat)
 9470: (07) jmp(@9476)
 9473: loc_9473:
 9473: (04) call(@939E)
 9476: loc_9476:
-9476: (57) drawShape(code=0x57, x=1, y=2); // offset=0x02AC (bank2.mat)
+9476: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x02AC (bank2.mat)
 947B: (05) ret // RETURN FROM CALL
 
 947C: // func_947C
 947C: (0A) jmpIf(VAR(0x0A) != 0, @948A)
-9482: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3322 (bank2.mat)
+9482: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3322 (bank2.mat)
 9487: (07) jmp(@948D)
 948A: loc_948A:
 948A: (04) call(@939E)
 948D: loc_948D:
 948D: (04) call(@93E3)
-9490: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0358 (bank2.mat)
+9490: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0358 (bank2.mat)
 9495: (05) ret // RETURN FROM CALL
 
 9496: // func_9496
 9496: (0A) jmpIf(VAR(0x0A) != 0, @94A4)
-949C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x332A (bank2.mat)
+949C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x332A (bank2.mat)
 94A1: (07) jmp(@94A7)
 94A4: loc_94A4:
 94A4: (04) call(@939E)
 94A7: loc_94A7:
-94A7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x037C (bank2.mat)
+94A7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x037C (bank2.mat)
 94AC: (05) ret // RETURN FROM CALL
 
 94AD: // func_94AD
 94AD: (0A) jmpIf(VAR(0x0A) != 0, @94BB)
-94B3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3332 (bank2.mat)
+94B3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3332 (bank2.mat)
 94B8: (07) jmp(@94BE)
 94BB: loc_94BB:
 94BB: (04) call(@939E)
 94BE: loc_94BE:
-94BE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0764 (bank2.mat)
+94BE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0764 (bank2.mat)
 94C3: (05) ret // RETURN FROM CALL
 
 94C4: // func_94C4
 94C4: (0A) jmpIf(VAR(0x0A) != 0, @94D2)
-94CA: (57) drawShape(code=0x57, x=1, y=2); // offset=0x333A (bank2.mat)
+94CA: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x333A (bank2.mat)
 94CF: (07) jmp(@94D5)
 94D2: loc_94D2:
 94D2: (04) call(@939E)
 94D5: loc_94D5:
-94D5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0790 (bank2.mat)
+94D5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0790 (bank2.mat)
 94DA: (05) ret // RETURN FROM CALL
 
 94DB: // func_94DB
 94DB: (0A) jmpIf(VAR(0x0A) != 0, @94E9)
-94E1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3342 (bank2.mat)
+94E1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3342 (bank2.mat)
 94E6: (07) jmp(@94EC)
 94E9: loc_94E9:
 94E9: (04) call(@939E)
 94EC: loc_94EC:
-94EC: (57) drawShape(code=0x57, x=1, y=2); // offset=0x07BC (bank2.mat)
+94EC: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x07BC (bank2.mat)
 94F1: (05) ret // RETURN FROM CALL
 
 94F2: // func_94F2
 94F2: (0A) jmpIf(VAR(0x0A) != 0, @9500)
-94F8: (57) drawShape(code=0x57, x=1, y=2); // offset=0x334A (bank2.mat)
+94F8: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x334A (bank2.mat)
 94FD: (07) jmp(@9503)
 9500: loc_9500:
 9500: (04) call(@939E)
 9503: loc_9503:
-9503: (57) drawShape(code=0x57, x=1, y=2); // offset=0x07E8 (bank2.mat)
+9503: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x07E8 (bank2.mat)
 9508: (05) ret // RETURN FROM CALL
 
 9509: // func_9509
 9509: (0A) jmpIf(VAR(0x0A) == 0, @9512)
 950F: (04) call(@939E)
 9512: loc_9512:
-9512: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0814 (bank2.mat)
+9512: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0814 (bank2.mat)
 9517: (18) playSound(res=96, freq=20, vol=32, channel=1)
 951D: (05) ret // RETURN FROM CALL
 
@@ -12947,7 +12947,7 @@
 951E: (0A) jmpIf(VAR(0x0A) == 0, @9527)
 9524: (04) call(@939E)
 9527: loc_9527:
-9527: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0844 (bank2.mat)
+9527: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0844 (bank2.mat)
 952C: (05) ret // RETURN FROM CALL
 
 952D: // func_952D
@@ -12955,95 +12955,95 @@
 9530: (0A) jmpIf(VAR(0x0A) == 0, @9539)
 9536: (04) call(@939E)
 9539: loc_9539:
-9539: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0874 (bank2.mat)
+9539: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0874 (bank2.mat)
 953E: (05) ret // RETURN FROM CALL
 
 953F: // func_953F
 953F: (0A) jmpIf(VAR(0x0A) == 0, @9548)
 9545: (04) call(@939E)
 9548: loc_9548:
-9548: (57) drawShape(code=0x57, x=1, y=2); // offset=0x08A0 (bank2.mat)
+9548: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x08A0 (bank2.mat)
 954D: (05) ret // RETURN FROM CALL
 954E: loc_954E:
-954E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x356E (bank2.mat)
+954E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x356E (bank2.mat)
 9553: (05) ret // RETURN FROM CALL
 9554: loc_9554:
-9554: (57) drawShape(code=0x57, x=1, y=2); // offset=0x352C (bank2.mat)
+9554: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x352C (bank2.mat)
 9559: (05) ret // RETURN FROM CALL
 955A: loc_955A:
-955A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3542 (bank2.mat)
+955A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3542 (bank2.mat)
 955F: (05) ret // RETURN FROM CALL
 9560: loc_9560:
-9560: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3558 (bank2.mat)
+9560: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3558 (bank2.mat)
 9565: (05) ret // RETURN FROM CALL
 9566: loc_9566:
-9566: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34FE (bank2.mat)
+9566: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34FE (bank2.mat)
 956B: (05) ret // RETURN FROM CALL
 
 956C: // func_956C
-956C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x03E4 (bank2.mat)
+956C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x03E4 (bank2.mat)
 9571: (18) playSound(res=96, freq=15, vol=42, channel=1)
 9577: (0A) jmpIf(VAR(0x0A) != 0, @955A)
-957D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34AA (bank2.mat)
+957D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34AA (bank2.mat)
 9582: (05) ret // RETURN FROM CALL
 
 9583: // func_9583
-9583: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0472 (bank2.mat)
+9583: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0472 (bank2.mat)
 9588: (0A) jmpIf(VAR(0x0A) != 0, @9560)
-958E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34B2 (bank2.mat)
+958E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34B2 (bank2.mat)
 9593: (05) ret // RETURN FROM CALL
 
 9594: // func_9594
-9594: (57) drawShape(code=0x57, x=1, y=2); // offset=0x04F4 (bank2.mat)
+9594: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x04F4 (bank2.mat)
 9599: (0A) jmpIf(VAR(0x0A) != 0, @9554)
-959F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34BA (bank2.mat)
+959F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34BA (bank2.mat)
 95A4: (05) ret // RETURN FROM CALL
 
 95A5: // func_95A5
-95A5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x058E (bank2.mat)
+95A5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x058E (bank2.mat)
 95AA: (0A) jmpIf(VAR(0x0A) != 0, @954E)
-95B0: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34C2 (bank2.mat)
+95B0: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34C2 (bank2.mat)
 95B5: (05) ret // RETURN FROM CALL
 
 95B6: // func_95B6
-95B6: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0624 (bank2.mat)
+95B6: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0624 (bank2.mat)
 95BB: (0A) jmpIf(VAR(0x0A) != 0, @954E)
-95C1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34CE (bank2.mat)
+95C1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34CE (bank2.mat)
 95C6: (05) ret // RETURN FROM CALL
 
 95C7: // func_95C7
-95C7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x06A2 (bank2.mat)
+95C7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x06A2 (bank2.mat)
 95CC: (18) playSound(res=96, freq=10, vol=42, channel=1)
 95D2: (0A) jmpIf(VAR(0x0A) != 0, @955A)
-95D8: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34D6 (bank2.mat)
+95D8: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34D6 (bank2.mat)
 95DD: (05) ret // RETURN FROM CALL
 
 95DE: // func_95DE
-95DE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x06C8 (bank2.mat)
+95DE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x06C8 (bank2.mat)
 95E3: (0A) jmpIf(VAR(0x0A) != 0, @955A)
-95E9: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34DE (bank2.mat)
+95E9: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34DE (bank2.mat)
 95EE: (05) ret // RETURN FROM CALL
 
 95EF: // func_95EF
-95EF: (57) drawShape(code=0x57, x=1, y=2); // offset=0x06EE (bank2.mat)
+95EF: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x06EE (bank2.mat)
 95F4: (0A) jmpIf(VAR(0x0A) != 0, @9560)
-95FA: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34E6 (bank2.mat)
+95FA: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34E6 (bank2.mat)
 95FF: (05) ret // RETURN FROM CALL
 
 9600: // func_9600
-9600: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0714 (bank2.mat)
+9600: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0714 (bank2.mat)
 9605: (0A) jmpIf(VAR(0x0A) != 0, @9566)
-960B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34EE (bank2.mat)
+960B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34EE (bank2.mat)
 9610: (05) ret // RETURN FROM CALL
 
 9611: // func_9611
-9611: (57) drawShape(code=0x57, x=1, y=2); // offset=0x073E (bank2.mat)
+9611: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x073E (bank2.mat)
 9616: (0A) jmpIf(VAR(0x0A) != 0, @9566)
-961C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x34F6 (bank2.mat)
+961C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x34F6 (bank2.mat)
 9621: (05) ret // RETURN FROM CALL
 
 9622: // func_9622
-9622: (57) drawShape(code=0x57, x=1, y=2); // offset=0x367C (bank2.mat)
+9622: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x367C (bank2.mat)
 9627: (05) ret // RETURN FROM CALL
 
 9628: // func_9628
@@ -13051,9 +13051,9 @@
 962E: (04) call(@9622)
 9631: (07) jmp(@9639)
 9634: loc_9634:
-9634: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3630 (bank2.mat)
+9634: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3630 (bank2.mat)
 9639: loc_9639:
-9639: (57) drawShape(code=0x57, x=1, y=2); // offset=0x11B8 (bank2.mat)
+9639: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x11B8 (bank2.mat)
 963E: (18) playSound(res=96, freq=15, vol=42, channel=1)
 9644: (05) ret // RETURN FROM CALL
 
@@ -13062,9 +13062,9 @@
 964B: (04) call(@9622)
 964E: (07) jmp(@9656)
 9651: loc_9651:
-9651: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3638 (bank2.mat)
+9651: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3638 (bank2.mat)
 9656: loc_9656:
-9656: (57) drawShape(code=0x57, x=1, y=2); // offset=0x125A (bank2.mat)
+9656: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x125A (bank2.mat)
 965B: (05) ret // RETURN FROM CALL
 
 965C: // func_965C
@@ -13072,9 +13072,9 @@
 9662: (04) call(@9622)
 9665: (07) jmp(@966D)
 9668: loc_9668:
-9668: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3640 (bank2.mat)
+9668: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3640 (bank2.mat)
 966D: loc_966D:
-966D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1304 (bank2.mat)
+966D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1304 (bank2.mat)
 9672: (05) ret // RETURN FROM CALL
 
 9673: // func_9673
@@ -13082,16 +13082,16 @@
 9679: (04) call(@9622)
 967C: (07) jmp(@9684)
 967F: loc_967F:
-967F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3648 (bank2.mat)
+967F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3648 (bank2.mat)
 9684: loc_9684:
-9684: (57) drawShape(code=0x57, x=1, y=2); // offset=0x13B2 (bank2.mat)
+9684: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x13B2 (bank2.mat)
 9689: (05) ret // RETURN FROM CALL
 
 968A: // func_968A
 968A: (0A) jmpIf(VAR(0x0A) == 0, @9693)
 9690: (04) call(@9622)
 9693: loc_9693:
-9693: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1474 (bank2.mat)
+9693: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1474 (bank2.mat)
 9698: (05) ret // RETURN FROM CALL
 
 9699: // func_9699
@@ -13099,9 +13099,9 @@
 969F: (04) call(@9622)
 96A2: (07) jmp(@96AA)
 96A5: loc_96A5:
-96A5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3650 (bank2.mat)
+96A5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3650 (bank2.mat)
 96AA: loc_96AA:
-96AA: (57) drawShape(code=0x57, x=1, y=2); // offset=0x150A (bank2.mat)
+96AA: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x150A (bank2.mat)
 96AF: (18) playSound(res=96, freq=10, vol=42, channel=1)
 96B5: (05) ret // RETURN FROM CALL
 
@@ -13110,9 +13110,9 @@
 96BC: (04) call(@9622)
 96BF: (07) jmp(@96C7)
 96C2: loc_96C2:
-96C2: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3674 (bank2.mat)
+96C2: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3674 (bank2.mat)
 96C7: loc_96C7:
-96C7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1530 (bank2.mat)
+96C7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1530 (bank2.mat)
 96CC: (05) ret // RETURN FROM CALL
 
 96CD: // func_96CD
@@ -13120,9 +13120,9 @@
 96D3: (04) call(@9622)
 96D6: (07) jmp(@96DE)
 96D9: loc_96D9:
-96D9: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3658 (bank2.mat)
+96D9: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3658 (bank2.mat)
 96DE: loc_96DE:
-96DE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1556 (bank2.mat)
+96DE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1556 (bank2.mat)
 96E3: (05) ret // RETURN FROM CALL
 
 96E4: // func_96E4
@@ -13130,9 +13130,9 @@
 96EA: (04) call(@9622)
 96ED: (07) jmp(@96F5)
 96F0: loc_96F0:
-96F0: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3660 (bank2.mat)
+96F0: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3660 (bank2.mat)
 96F5: loc_96F5:
-96F5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x157C (bank2.mat)
+96F5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x157C (bank2.mat)
 96FA: (05) ret // RETURN FROM CALL
 
 96FB: // func_96FB
@@ -13140,9 +13140,9 @@
 9701: (04) call(@9622)
 9704: (07) jmp(@970C)
 9707: loc_9707:
-9707: (57) drawShape(code=0x57, x=1, y=2); // offset=0x366C (bank2.mat)
+9707: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x366C (bank2.mat)
 970C: loc_970C:
-970C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x15A2 (bank2.mat)
+970C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x15A2 (bank2.mat)
 9711: (05) ret // RETURN FROM CALL
 9712: (0A) jmpIf(VAR(0x1F) == 0, @9741)
 9718: (0A) jmpIf(VAR(0x1E) < 0, @9730)
@@ -13211,12 +13211,12 @@
 97BC: (03) VAR(0x02) -= 80
 97C0: (00) VAR(0x32) = 1
 97C4: (0A) jmpIf(VAR(0x67) != 170, @97D6)
-97CA: (58) drawShape(code=0x58, x=1, y=160); // offset=0x157C (bank1.mat)
+97CA: (58) drawShape(code=0x58, x=VAR(0x01), y=160, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 97CF: (06) yieldTask // PAUSE SCRIPT TASK
-97D0: (58) drawShape(code=0x58, x=1, y=200); // offset=0x157C (bank1.mat)
+97D0: (58) drawShape(code=0x58, x=VAR(0x01), y=200, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 97D5: (06) yieldTask // PAUSE SCRIPT TASK
 97D6: loc_97D6:
-97D6: (58) drawShape(code=0x58, x=1, y=240); // offset=0x157C (bank1.mat)
+97D6: (58) drawShape(code=0x58, x=VAR(0x01), y=240, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 97DB: (00) VAR(0x02) = 300
 97DF: (08) installTask(23, @1470)
 97E3: (06) yieldTask // PAUSE SCRIPT TASK
@@ -13228,13 +13228,13 @@
 97F4: (06) yieldTask // PAUSE SCRIPT TASK
 97F5: (0A) jmpIf(VAR(0x67) == 206, @9976)
 97FB: (00) VAR(0x32) = 1
-97FF: (58) drawShape(code=0x58, x=1, y=77); // offset=0x157C (bank1.mat)
+97FF: (58) drawShape(code=0x58, x=VAR(0x01), y=77, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 9804: (01) VAR(0x02) = VAR(0x52)
 9807: (06) yieldTask // PAUSE SCRIPT TASK
 9808: (00) VAR(0x32) = 1
-980C: (58) drawShape(code=0x58, x=1, y=146); // offset=0x157C (bank1.mat)
+980C: (58) drawShape(code=0x58, x=VAR(0x01), y=146, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 9811: (06) yieldTask // PAUSE SCRIPT TASK
-9812: (58) drawShape(code=0x58, x=1, y=189); // offset=0x157C (bank1.mat)
+9812: (58) drawShape(code=0x58, x=VAR(0x01), y=189, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 9817: (01) VAR(0x02) = VAR(0x52)
 981A: (08) installTask(26, @9774)
 981E: (07) jmp(@99FB)
@@ -13259,26 +13259,26 @@
 985A: (03) VAR(0x02) -= 100
 985E: (0A) jmpIf(VAR(0x67) == 170, @986E)
 9864: (00) VAR(0x32) = 1
-9868: (58) drawShape(code=0x58, x=1, y=115); // offset=0x1538 (bank1.mat)
+9868: (58) drawShape(code=0x58, x=VAR(0x01), y=115, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 986D: (06) yieldTask // PAUSE SCRIPT TASK
 986E: loc_986E:
 986E: (00) VAR(0x32) = 1
-9872: (58) drawShape(code=0x58, x=1, y=60); // offset=0x1538 (bank1.mat)
+9872: (58) drawShape(code=0x58, x=VAR(0x01), y=60, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 9877: (08) installTask(23, @1470)
 987B: (06) yieldTask // PAUSE SCRIPT TASK
 987C: (00) VAR(0x0F) = 0
 9880: (00) VAR(0x32) = 1
-9884: (50) drawShape(code=0x50, x=1, y=255); // offset=0x1538 (bank1.mat)
+9884: (50) drawShape(code=0x50, x=VAR(0x01), y=65529, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 988A: (06) yieldTask // PAUSE SCRIPT TASK
 988B: (01) VAR(0x02) = VAR(0x51)
 988E: (06) yieldTask // PAUSE SCRIPT TASK
 988F: (0A) jmpIf(VAR(0x67) == 206, @993D)
-9895: (58) drawShape(code=0x58, x=1, y=180); // offset=0x1538 (bank1.mat)
+9895: (58) drawShape(code=0x58, x=VAR(0x01), y=180, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 989A: (0A) jmpIf(VAR(0x67) != 170, @98AC)
 98A0: (06) yieldTask // PAUSE SCRIPT TASK
-98A1: (58) drawShape(code=0x58, x=1, y=130); // offset=0x1538 (bank1.mat)
+98A1: (58) drawShape(code=0x58, x=VAR(0x01), y=130, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 98A6: (06) yieldTask // PAUSE SCRIPT TASK
-98A7: (58) drawShape(code=0x58, x=1, y=70); // offset=0x1538 (bank1.mat)
+98A7: (58) drawShape(code=0x58, x=VAR(0x01), y=70, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 98AC: loc_98AC:
 98AC: (01) VAR(0x02) = VAR(0x51)
 98AF: (08) installTask(26, @9765)
@@ -13287,7 +13287,7 @@
 98B6: (00) VAR(0x63) = 100
 98BA: (03) VAR(0x02) -= 30
 98BE: (00) VAR(0x32) = 1
-98C2: (58) drawShape(code=0x58, x=1, y=240); // offset=0x157C (bank1.mat)
+98C2: (58) drawShape(code=0x58, x=VAR(0x01), y=240, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 98C7: (00) VAR(0x02) = 300
 98CB: (06) yieldTask // PAUSE SCRIPT TASK
 98CC: (08) installTask(23, @1470)
@@ -13299,11 +13299,11 @@
 98E0: (06) yieldTask // PAUSE SCRIPT TASK
 98E1: (00) VAR(0x01) = 54
 98E5: (00) VAR(0x32) = 9
-98E9: (58) drawShape(code=0x58, x=1, y=40); // offset=0x157C (bank1.mat)
+98E9: (58) drawShape(code=0x58, x=VAR(0x01), y=40, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 98EE: (01) VAR(0x02) = VAR(0x52)
 98F1: (06) yieldTask // PAUSE SCRIPT TASK
 98F2: (00) VAR(0x32) = 9
-98F6: (58) drawShape(code=0x58, x=1, y=80); // offset=0x157C (bank1.mat)
+98F6: (58) drawShape(code=0x58, x=VAR(0x01), y=80, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 98FB: (01) VAR(0x02) = VAR(0x52)
 98FE: (08) installTask(26, @9774)
 9902: (07) jmp(@99FB)
@@ -13311,16 +13311,16 @@
 9905: (00) VAR(0x63) = 100
 9909: (03) VAR(0x02) -= 100
 990D: (00) VAR(0x32) = 1
-9911: (58) drawShape(code=0x58, x=1, y=40); // offset=0x1538 (bank1.mat)
+9911: (58) drawShape(code=0x58, x=VAR(0x01), y=40, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 9916: (06) yieldTask // PAUSE SCRIPT TASK
 9917: (00) VAR(0x32) = 1
-991B: (50) drawShape(code=0x50, x=1, y=255); // offset=0x1538 (bank1.mat)
+991B: (50) drawShape(code=0x50, x=VAR(0x01), y=65524, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 9921: (06) yieldTask // PAUSE SCRIPT TASK
 9922: (01) VAR(0x02) = VAR(0x51)
 9925: (06) yieldTask // PAUSE SCRIPT TASK
 9926: (00) VAR(0x32) = 9
 992A: (00) VAR(0x01) = 41
-992E: (58) drawShape(code=0x58, x=1, y=180); // offset=0x1538 (bank1.mat)
+992E: (58) drawShape(code=0x58, x=VAR(0x01), y=180, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 9933: (01) VAR(0x02) = VAR(0x51)
 9936: (08) installTask(26, @9765)
 993A: (07) jmp(@99FB)
@@ -13329,16 +13329,16 @@
 9941: (00) VAR(0x32) = 1
 9945: (00) VAR(0x02) = 220
 9949: loc_9949:
-9949: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1538 (bank1.mat)
+9949: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 994E: (03) VAR(0xF9) += 0
 9952: (03) VAR(0x02) -= 40
 9956: (06) yieldTask // PAUSE SCRIPT TASK
 9957: (09) jmpIfVar(VAR(0x03), @9949)
-995B: (50) drawShape(code=0x50, x=1, y=255); // offset=0x1538 (bank1.mat)
+995B: (50) drawShape(code=0x50, x=VAR(0x01), y=65516, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 9961: (06) yieldTask // PAUSE SCRIPT TASK
 9962: (01) VAR(0x02) = VAR(0x51)
 9965: (06) yieldTask // PAUSE SCRIPT TASK
-9966: (58) drawShape(code=0x58, x=1, y=180); // offset=0x1538 (bank1.mat)
+9966: (58) drawShape(code=0x58, x=VAR(0x01), y=180, zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 996B: (01) VAR(0x02) = VAR(0x51)
 996E: (08) installTask(26, @9765)
 9972: (07) jmp(@99FB)
@@ -13348,24 +13348,24 @@
 997A: (00) VAR(0x32) = 1
 997E: (00) VAR(0x02) = 0
 9982: loc_9982:
-9982: (54) drawShape(code=0x54, x=1, y=2); // offset=0x157C (bank1.mat)
+9982: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 9987: (03) VAR(0x02) += 40
 998B: (06) yieldTask // PAUSE SCRIPT TASK
 998C: (09) jmpIfVar(VAR(0x03), @9982)
-9990: (58) drawShape(code=0x58, x=1, y=240); // offset=0x157C (bank1.mat)
+9990: (58) drawShape(code=0x58, x=VAR(0x01), y=240, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 9995: (06) yieldTask // PAUSE SCRIPT TASK
 9996: (00) VAR(0x32) = 1
-999A: (50) drawShape(code=0x50, x=1, y=1); // offset=0x157C (bank1.mat)
+999A: (50) drawShape(code=0x50, x=VAR(0x01), y=280, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 99A0: (06) yieldTask // PAUSE SCRIPT TASK
 99A1: (01) VAR(0x02) = VAR(0x52)
 99A4: (06) yieldTask // PAUSE SCRIPT TASK
 99A5: (00) VAR(0x32) = 1
-99A9: (58) drawShape(code=0x58, x=1, y=77); // offset=0x157C (bank1.mat)
+99A9: (58) drawShape(code=0x58, x=VAR(0x01), y=77, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 99AE: (06) yieldTask // PAUSE SCRIPT TASK
 99AF: (00) VAR(0x32) = 1
-99B3: (58) drawShape(code=0x58, x=1, y=146); // offset=0x157C (bank1.mat)
+99B3: (58) drawShape(code=0x58, x=VAR(0x01), y=146, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 99B8: (06) yieldTask // PAUSE SCRIPT TASK
-99B9: (58) drawShape(code=0x58, x=1, y=189); // offset=0x157C (bank1.mat)
+99B9: (58) drawShape(code=0x58, x=VAR(0x01), y=189, zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 99BE: (01) VAR(0x02) = VAR(0x52)
 99C1: (08) installTask(26, @9774)
 99C5: (07) jmp(@99FB)
@@ -13374,10 +13374,10 @@
 99C8: (01) VAR(0xF8) = VAR(0x04)
 99CB: (14) VAR(0xF8) &= 16
 99CF: (0A) jmpIf(VAR(0xF8) != 0, @99DB)
-99D5: (54) drawShape(code=0x54, x=1, y=2); // offset=0x369C (bank1.mat)
+99D5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x369C (bank1.mat)
 99DA: (05) ret // RETURN FROM CALL
 99DB: loc_99DB:
-99DB: (54) drawShape(code=0x54, x=1, y=2); // offset=0x1538 (bank1.mat)
+99DB: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x1538 (bank1.mat)
 99E0: (05) ret // RETURN FROM CALL
 99E1: (11) removeTask // STOP SCRIPT TASK
 
@@ -13385,10 +13385,10 @@
 99E2: (01) VAR(0xF8) = VAR(0x04)
 99E5: (14) VAR(0xF8) &= 16
 99E9: (0A) jmpIf(VAR(0xF8) != 0, @99F5)
-99EF: (54) drawShape(code=0x54, x=1, y=2); // offset=0x36B0 (bank1.mat)
+99EF: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x36B0 (bank1.mat)
 99F4: (05) ret // RETURN FROM CALL
 99F5: loc_99F5:
-99F5: (54) drawShape(code=0x54, x=1, y=2); // offset=0x157C (bank1.mat)
+99F5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x157C (bank1.mat)
 99FA: (05) ret // RETURN FROM CALL
 99FB: loc_99FB:
 99FB: (01) VAR(0xF8) = VAR(0x04)
@@ -13422,42 +13422,42 @@
 9A41: (07) jmp(@9A44)
 9A44: loc_9A44:
 9A44: (03) VAR(0x01) -= 1
-9A48: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9A48: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9A4D: (06) yieldTask // PAUSE SCRIPT TASK
 9A4E: (03) VAR(0x01) += 1
-9A52: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9A52: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9A57: (06) yieldTask // PAUSE SCRIPT TASK
 9A58: (03) VAR(0x01) += 2
-9A5C: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9A5C: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9A61: (06) yieldTask // PAUSE SCRIPT TASK
 9A62: (03) VAR(0x01) += 3
-9A66: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9A66: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9A6B: (06) yieldTask // PAUSE SCRIPT TASK
 9A6C: (03) VAR(0x01) += 4
-9A70: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9A70: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9A75: (06) yieldTask // PAUSE SCRIPT TASK
 9A76: (03) VAR(0x01) += 3
-9A7A: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9A7A: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9A7F: (06) yieldTask // PAUSE SCRIPT TASK
 9A80: (03) VAR(0x01) += 2
-9A84: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9A84: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9A89: (06) yieldTask // PAUSE SCRIPT TASK
 9A8A: (03) VAR(0x01) += 1
-9A8E: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9A8E: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9A93: (06) yieldTask // PAUSE SCRIPT TASK
 9A94: (03) VAR(0x01) += 1
-9A98: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9A98: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9A9D: (06) yieldTask // PAUSE SCRIPT TASK
 9A9E: (03) VAR(0x01) += 1
-9AA2: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9AA2: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9AA7: (06) yieldTask // PAUSE SCRIPT TASK
 9AA8: (03) VAR(0x02) -= 1
-9AAC: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9AAC: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9AB1: (06) yieldTask // PAUSE SCRIPT TASK
 9AB2: (03) VAR(0x02) += 1
 9AB6: (03) VAR(0x01) += 1
 9ABA: loc_9ABA:
-9ABA: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9ABA: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9ABF: (06) yieldTask // PAUSE SCRIPT TASK
 9AC0: (0A) jmpIf(VAR(0xFC) == 1, @9A44)
 9AC6: (0A) jmpIf(VAR(0xFC) == -1, @9AD1)
@@ -13465,42 +13465,42 @@
 9AD0: (11) removeTask // STOP SCRIPT TASK
 9AD1: loc_9AD1:
 9AD1: (03) VAR(0x01) += 1
-9AD5: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9AD5: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9ADA: (06) yieldTask // PAUSE SCRIPT TASK
 9ADB: (03) VAR(0x01) -= 1
-9ADF: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9ADF: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9AE4: (06) yieldTask // PAUSE SCRIPT TASK
 9AE5: (03) VAR(0x01) -= 2
-9AE9: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9AE9: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9AEE: (06) yieldTask // PAUSE SCRIPT TASK
 9AEF: (03) VAR(0x01) -= 3
-9AF3: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9AF3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9AF8: (06) yieldTask // PAUSE SCRIPT TASK
 9AF9: (03) VAR(0x01) -= 4
-9AFD: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9AFD: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9B02: (06) yieldTask // PAUSE SCRIPT TASK
 9B03: (03) VAR(0x01) -= 3
-9B07: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9B07: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9B0C: (06) yieldTask // PAUSE SCRIPT TASK
 9B0D: (03) VAR(0x01) -= 2
-9B11: (54) drawShape(code=0x54, x=1, y=2); // offset=0x947E (bank1.mat)
+9B11: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x947E (bank1.mat)
 9B16: (06) yieldTask // PAUSE SCRIPT TASK
 9B17: (03) VAR(0x01) -= 1
-9B1B: (54) drawShape(code=0x54, x=1, y=2); // offset=0x94A6 (bank1.mat)
+9B1B: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x94A6 (bank1.mat)
 9B20: (06) yieldTask // PAUSE SCRIPT TASK
 9B21: (03) VAR(0x01) -= 1
-9B25: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9B25: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9B2A: (06) yieldTask // PAUSE SCRIPT TASK
 9B2B: (03) VAR(0x01) -= 1
-9B2F: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9B2F: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9B34: (06) yieldTask // PAUSE SCRIPT TASK
 9B35: (03) VAR(0x02) -= 1
-9B39: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9B39: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9B3E: (06) yieldTask // PAUSE SCRIPT TASK
 9B3F: (03) VAR(0x02) += 1
 9B43: (03) VAR(0x01) -= 1
 9B47: loc_9B47:
-9B47: (54) drawShape(code=0x54, x=1, y=2); // offset=0x940A (bank1.mat)
+9B47: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x940A (bank1.mat)
 9B4C: (06) yieldTask // PAUSE SCRIPT TASK
 9B4D: (0A) jmpIf(VAR(0xFC) == 1, @9A44)
 9B53: (0A) jmpIf(VAR(0xFC) == -1, @9AD1)
@@ -13568,16 +13568,16 @@
 
 9C16: // func_9C16
 9C16: (0E) fillPage(page=0, color=3)
-9C19: (FC) drawShape(code=0xFC, x=160, y=100); // offset=0xF9A8 (bank1.mat)
-9C1D: (FD) drawShape(code=0xFD, x=160, y=100); // offset=0xFAB8 (bank1.mat)
+9C19: (FC) drawShape(code=0xFC, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF9A8 (bank1.mat)
+9C1D: (FD) drawShape(code=0xFD, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFAB8 (bank1.mat)
 9C21: (05) ret // RETURN FROM CALL
 
 9C22: // func_9C22
 9C22: (0E) fillPage(page=0, color=11)
-9C25: (FD) drawShape(code=0xFD, x=160, y=100); // offset=0xFB48 (bank1.mat)
-9C29: (48) drawShape(code=0x48, x=255, y=96); // offset=0xEA86 (bank1.mat)
+9C25: (FD) drawShape(code=0xFD, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFB48 (bank1.mat)
+9C29: (48) drawShape(code=0x48, x=65513, y=96, zoom=64, polygons=polygons1); // offset=0xEA86 (bank1.mat)
 9C2F: (05) ret // RETURN FROM CALL
-9C30: (FD) drawShape(code=0xFD, x=160, y=100); // offset=0xFAB8 (bank1.mat)
+9C30: (FD) drawShape(code=0xFD, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFAB8 (bank1.mat)
 
 9C34: // func_9C34
 9C34: (19) updateResources(res=144)
@@ -13587,124 +13587,124 @@
 
 9C3E: // func_9C3E
 9C3E: (0E) fillPage(page=0, color=8)
-9C41: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x8724 (bank1.mat)
-9C45: (C6) drawShape(code=0xC6, x=160, y=100); // offset=0x8D6E (bank1.mat)
-9C49: (D2) drawShape(code=0xD2, x=160, y=100); // offset=0xA4BC (bank1.mat)
-9C4D: (D9) drawShape(code=0xD9, x=160, y=100); // offset=0xB39E (bank1.mat)
+9C41: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8724 (bank1.mat)
+9C45: (C6) drawShape(code=0xC6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8D6E (bank1.mat)
+9C49: (D2) drawShape(code=0xD2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA4BC (bank1.mat)
+9C4D: (D9) drawShape(code=0xD9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB39E (bank1.mat)
 9C51: (05) ret // RETURN FROM CALL
 
 9C52: // func_9C52
 9C52: (0E) fillPage(page=0, color=8)
-9C55: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x8724 (bank1.mat)
-9C59: (DA) drawShape(code=0xDA, x=160, y=100); // offset=0xB42A (bank1.mat)
-9C5D: (DA) drawShape(code=0xDA, x=160, y=100); // offset=0xB4DA (bank1.mat)
-9C61: (DA) drawShape(code=0xDA, x=160, y=100); // offset=0xB566 (bank1.mat)
-9C65: (DE) drawShape(code=0xDE, x=160, y=100); // offset=0xBDC4 (bank1.mat)
+9C55: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8724 (bank1.mat)
+9C59: (DA) drawShape(code=0xDA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB42A (bank1.mat)
+9C5D: (DA) drawShape(code=0xDA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB4DA (bank1.mat)
+9C61: (DA) drawShape(code=0xDA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB566 (bank1.mat)
+9C65: (DE) drawShape(code=0xDE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBDC4 (bank1.mat)
 9C69: (05) ret // RETURN FROM CALL
-9C6A: (E8) drawShape(code=0xE8, x=160, y=100); // offset=0xD156 (bank1.mat)
-9C6E: (E7) drawShape(code=0xE7, x=160, y=100); // offset=0xCE78 (bank1.mat)
+9C6A: (E8) drawShape(code=0xE8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xD156 (bank1.mat)
+9C6E: (E7) drawShape(code=0xE7, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xCE78 (bank1.mat)
 9C72: (05) ret // RETURN FROM CALL
 9C73: (0E) fillPage(page=0, color=8)
-9C76: (C3) drawShape(code=0xC3, x=160, y=100); // offset=0x8724 (bank1.mat)
-9C7A: (DA) drawShape(code=0xDA, x=160, y=100); // offset=0xB42A (bank1.mat)
-9C7E: (DA) drawShape(code=0xDA, x=160, y=100); // offset=0xB4DA (bank1.mat)
-9C82: (DA) drawShape(code=0xDA, x=160, y=100); // offset=0xB566 (bank1.mat)
-9C86: (DE) drawShape(code=0xDE, x=160, y=100); // offset=0xBDC4 (bank1.mat)
+9C76: (C3) drawShape(code=0xC3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x8724 (bank1.mat)
+9C7A: (DA) drawShape(code=0xDA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB42A (bank1.mat)
+9C7E: (DA) drawShape(code=0xDA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB4DA (bank1.mat)
+9C82: (DA) drawShape(code=0xDA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xB566 (bank1.mat)
+9C86: (DE) drawShape(code=0xDE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xBDC4 (bank1.mat)
 9C8A: (05) ret // RETURN FROM CALL
 
 9C8B: // func_9C8B
 9C8B: (0E) fillPage(page=0, color=11)
-9C8E: (E3) drawShape(code=0xE3, x=160, y=198); // offset=0xC7EC (bank1.mat)
-9C92: (E4) drawShape(code=0xE4, x=160, y=198); // offset=0xC820 (bank1.mat)
-9C96: (F1) drawShape(code=0xF1, x=160, y=100); // offset=0xE284 (bank1.mat)
-9C9A: (F9) drawShape(code=0xF9, x=160, y=100); // offset=0xF2A8 (bank1.mat)
+9C8E: (E3) drawShape(code=0xE3, x=160, y=198, zoom=0, polygons=polygons1); // offset=0xC7EC (bank1.mat)
+9C92: (E4) drawShape(code=0xE4, x=160, y=198, zoom=0, polygons=polygons1); // offset=0xC820 (bank1.mat)
+9C96: (F1) drawShape(code=0xF1, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE284 (bank1.mat)
+9C9A: (F9) drawShape(code=0xF9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF2A8 (bank1.mat)
 9C9E: (05) ret // RETURN FROM CALL
 
 9C9F: // func_9C9F
 9C9F: (0E) fillPage(page=0, color=0)
-9CA2: (F9) drawShape(code=0xF9, x=160, y=100); // offset=0xF2D0 (bank1.mat)
+9CA2: (F9) drawShape(code=0xF9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF2D0 (bank1.mat)
 9CA6: (05) ret // RETURN FROM CALL
 
 9CA7: // func_9CA7
 9CA7: (0E) fillPage(page=0, color=0)
-9CAA: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDEB6 (bank1.mat)
+9CAA: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDEB6 (bank1.mat)
 9CAE: (05) ret // RETURN FROM CALL
 
 9CAF: // func_9CAF
 9CAF: (0E) fillPage(page=0, color=0)
-9CB2: (F8) drawShape(code=0xF8, x=160, y=100); // offset=0xF1C2 (bank1.mat)
-9CB6: (FA) drawShape(code=0xFA, x=160, y=100); // offset=0xF5F8 (bank1.mat)
-9CBA: (F9) drawShape(code=0xF9, x=160, y=100); // offset=0xF250 (bank1.mat)
+9CB2: (F8) drawShape(code=0xF8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF1C2 (bank1.mat)
+9CB6: (FA) drawShape(code=0xFA, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF5F8 (bank1.mat)
+9CBA: (F9) drawShape(code=0xF9, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF250 (bank1.mat)
 9CBE: (05) ret // RETURN FROM CALL
 
 9CBF: // func_9CBF
 9CBF: (0E) fillPage(page=0, color=0)
-9CC2: (E3) drawShape(code=0xE3, x=155, y=95); // offset=0xC71E (bank1.mat)
-9CC6: (F7) drawShape(code=0xF7, x=160, y=100); // offset=0xEF7A (bank1.mat)
+9CC2: (E3) drawShape(code=0xE3, x=155, y=95, zoom=0, polygons=polygons1); // offset=0xC71E (bank1.mat)
+9CC6: (F7) drawShape(code=0xF7, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xEF7A (bank1.mat)
 9CCA: (05) ret // RETURN FROM CALL
 
 9CCB: // func_9CCB
 9CCB: (0E) fillPage(page=0, color=11)
-9CCE: (E3) drawShape(code=0xE3, x=160, y=151); // offset=0xC7EC (bank1.mat)
-9CD2: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE496 (bank1.mat)
+9CCE: (E3) drawShape(code=0xE3, x=160, y=151, zoom=0, polygons=polygons1); // offset=0xC7EC (bank1.mat)
+9CD2: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE496 (bank1.mat)
 9CD6: (05) ret // RETURN FROM CALL
 
 9CD7: // func_9CD7
 9CD7: (0E) fillPage(page=0, color=0)
-9CDA: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE560 (bank1.mat)
-9CDE: (F4) drawShape(code=0xF4, x=160, y=100); // offset=0xE83A (bank1.mat)
+9CDA: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE560 (bank1.mat)
+9CDE: (F4) drawShape(code=0xF4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE83A (bank1.mat)
 9CE2: (05) ret // RETURN FROM CALL
 
 9CE3: // func_9CE3
 9CE3: (0E) fillPage(page=0, color=0)
-9CE6: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE5E2 (bank1.mat)
-9CEA: (F3) drawShape(code=0xF3, x=160, y=100); // offset=0xE668 (bank1.mat)
-9CEE: (F3) drawShape(code=0xF3, x=160, y=100); // offset=0xE680 (bank1.mat)
+9CE6: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE5E2 (bank1.mat)
+9CEA: (F3) drawShape(code=0xF3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE668 (bank1.mat)
+9CEE: (F3) drawShape(code=0xF3, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE680 (bank1.mat)
 9CF2: (05) ret // RETURN FROM CALL
 
 9CF3: // func_9CF3
 9CF3: (0E) fillPage(page=0, color=11)
-9CF6: (E5) drawShape(code=0xE5, x=160, y=100); // offset=0xCA3A (bank1.mat)
-9CFA: (F5) drawShape(code=0xF5, x=160, y=100); // offset=0xEAAE (bank1.mat)
+9CF6: (E5) drawShape(code=0xE5, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xCA3A (bank1.mat)
+9CFA: (F5) drawShape(code=0xF5, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xEAAE (bank1.mat)
 9CFE: (05) ret // RETURN FROM CALL
 
 9CFF: // func_9CFF
 9CFF: (0E) fillPage(page=0, color=11)
-9D02: (E3) drawShape(code=0xE3, x=160, y=187); // offset=0xC7EC (bank1.mat)
-9D06: (E5) drawShape(code=0xE5, x=160, y=100); // offset=0xCA92 (bank1.mat)
+9D02: (E3) drawShape(code=0xE3, x=160, y=187, zoom=0, polygons=polygons1); // offset=0xC7EC (bank1.mat)
+9D06: (E5) drawShape(code=0xE5, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xCA92 (bank1.mat)
 9D0A: (05) ret // RETURN FROM CALL
 
 9D0B: // func_9D0B
 9D0B: (0E) fillPage(page=0, color=11)
-9D0E: (E3) drawShape(code=0xE3, x=160, y=23); // offset=0xC71E (bank1.mat)
-9D12: (F5) drawShape(code=0xF5, x=160, y=50); // offset=0xEA26 (bank1.mat)
+9D0E: (E3) drawShape(code=0xE3, x=160, y=23, zoom=0, polygons=polygons1); // offset=0xC71E (bank1.mat)
+9D12: (F5) drawShape(code=0xF5, x=160, y=50, zoom=0, polygons=polygons1); // offset=0xEA26 (bank1.mat)
 9D16: (01) VAR(0xF8) = VAR(0xB9)
 9D19: (14) VAR(0xF8) &= 128
 9D1D: (0A) jmpIf(VAR(0xF8) != 0, @9D2C)
-9D23: (E5) drawShape(code=0xE5, x=232, y=65); // offset=0xCBBE (bank1.mat)
-9D27: (F2) drawShape(code=0xF2, x=151, y=14); // offset=0xE442 (bank1.mat)
+9D23: (E5) drawShape(code=0xE5, x=232, y=65, zoom=0, polygons=polygons1); // offset=0xCBBE (bank1.mat)
+9D27: (F2) drawShape(code=0xF2, x=151, y=14, zoom=0, polygons=polygons1); // offset=0xE442 (bank1.mat)
 9D2B: (05) ret // RETURN FROM CALL
 9D2C: loc_9D2C:
-9D2C: (60) drawShape(code=0x60, x=151, y=255); // offset=0xE442 (bank1.mat)
-9D32: (85) drawShape(code=0x85, x=6, y=99); // offset=0x0B18 (bank1.mat)
+9D2C: (60) drawShape(code=0x60, x=151, y=65496, zoom=64, polygons=polygons1); // offset=0xE442 (bank1.mat)
+9D32: (85) drawShape(code=0x85, x=6, y=99, zoom=64, polygons=polygons1); // offset=0x0B18 (bank1.mat)
 9D36: (05) ret // RETURN FROM CALL
 
 9D37: // func_9D37
 9D37: (0E) fillPage(page=0, color=11)
-9D3A: (E3) drawShape(code=0xE3, x=160, y=23); // offset=0xC71E (bank1.mat)
-9D3E: (F7) drawShape(code=0xF7, x=160, y=100); // offset=0xEE64 (bank1.mat)
-9D42: (E5) drawShape(code=0xE5, x=74, y=64); // offset=0xCBBE (bank1.mat)
-9D46: (E6) drawShape(code=0xE6, x=74, y=64); // offset=0xCC1A (bank1.mat)
-9D4A: (E6) drawShape(code=0xE6, x=74, y=64); // offset=0xCCBE (bank1.mat)
-9D4E: (E5) drawShape(code=0xE5, x=191, y=65); // offset=0xCBBE (bank1.mat)
-9D52: (E6) drawShape(code=0xE6, x=191, y=65); // offset=0xCC1A (bank1.mat)
-9D56: (E6) drawShape(code=0xE6, x=191, y=65); // offset=0xCCBE (bank1.mat)
-9D5A: (78) drawShape(code=0x78, x=39, y=64); // offset=0xCBBE (bank1.mat)
-9D5F: (78) drawShape(code=0x78, x=39, y=64); // offset=0xCC1A (bank1.mat)
-9D64: (78) drawShape(code=0x78, x=39, y=64); // offset=0xCCDE (bank1.mat)
-9D69: (48) drawShape(code=0x48, x=255, y=15); // offset=0xE442 (bank1.mat)
-9D6F: (F2) drawShape(code=0xF2, x=107, y=14); // offset=0xE442 (bank1.mat)
-9D73: (F2) drawShape(code=0xF2, x=212, y=15); // offset=0xE442 (bank1.mat)
+9D3A: (E3) drawShape(code=0xE3, x=160, y=23, zoom=0, polygons=polygons1); // offset=0xC71E (bank1.mat)
+9D3E: (F7) drawShape(code=0xF7, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xEE64 (bank1.mat)
+9D42: (E5) drawShape(code=0xE5, x=74, y=64, zoom=0, polygons=polygons1); // offset=0xCBBE (bank1.mat)
+9D46: (E6) drawShape(code=0xE6, x=74, y=64, zoom=0, polygons=polygons1); // offset=0xCC1A (bank1.mat)
+9D4A: (E6) drawShape(code=0xE6, x=74, y=64, zoom=0, polygons=polygons1); // offset=0xCCBE (bank1.mat)
+9D4E: (E5) drawShape(code=0xE5, x=191, y=65, zoom=0, polygons=polygons1); // offset=0xCBBE (bank1.mat)
+9D52: (E6) drawShape(code=0xE6, x=191, y=65, zoom=0, polygons=polygons1); // offset=0xCC1A (bank1.mat)
+9D56: (E6) drawShape(code=0xE6, x=191, y=65, zoom=0, polygons=polygons1); // offset=0xCCBE (bank1.mat)
+9D5A: (78) drawShape(code=0x78, x=295, y=64, zoom=64, polygons=polygons1); // offset=0xCBBE (bank1.mat)
+9D5F: (78) drawShape(code=0x78, x=295, y=64, zoom=64, polygons=polygons1); // offset=0xCC1A (bank1.mat)
+9D64: (78) drawShape(code=0x78, x=295, y=64, zoom=64, polygons=polygons1); // offset=0xCCDE (bank1.mat)
+9D69: (48) drawShape(code=0x48, x=65528, y=15, zoom=64, polygons=polygons1); // offset=0xE442 (bank1.mat)
+9D6F: (F2) drawShape(code=0xF2, x=107, y=14, zoom=64, polygons=polygons1); // offset=0xE442 (bank1.mat)
+9D73: (F2) drawShape(code=0xF2, x=212, y=15, zoom=64, polygons=polygons1); // offset=0xE442 (bank1.mat)
 9D77: (04) call(@369F)
 9D7A: (01) VAR(0x10) = VAR(0x67)
 9D7D: (01) VAR(0x08) = VAR(0x40)
@@ -13730,120 +13730,120 @@
 
 9DC3: // func_9DC3
 9DC3: (0E) fillPage(page=0, color=1)
-9DC6: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6C28 (bank1.mat)
-9DCA: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6C4C (bank1.mat)
-9DCE: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA8FA (bank1.mat)
-9DD2: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA952 (bank1.mat)
+9DC6: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6C28 (bank1.mat)
+9DCA: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6C4C (bank1.mat)
+9DCE: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA8FA (bank1.mat)
+9DD2: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA952 (bank1.mat)
 9DD6: (05) ret // RETURN FROM CALL
 
 9DD7: // func_9DD7
 9DD7: (0E) fillPage(page=0, color=1)
-9DDA: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CF0 (bank1.mat)
-9DDE: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6D00 (bank1.mat)
-9DE2: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA8FA (bank1.mat)
-9DE6: (EE) drawShape(code=0xEE, x=160, y=100); // offset=0xDC7E (bank1.mat)
-9DEA: (EE) drawShape(code=0xEE, x=160, y=100); // offset=0xDCA6 (bank1.mat)
+9DDA: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CF0 (bank1.mat)
+9DDE: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6D00 (bank1.mat)
+9DE2: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA8FA (bank1.mat)
+9DE6: (EE) drawShape(code=0xEE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDC7E (bank1.mat)
+9DEA: (EE) drawShape(code=0xEE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDCA6 (bank1.mat)
 9DEE: (05) ret // RETURN FROM CALL
-9DEF: (F4) drawShape(code=0xF4, x=160, y=100); // offset=0xE8AC (bank1.mat)
+9DEF: (F4) drawShape(code=0xF4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE8AC (bank1.mat)
 
 9DF3: // func_9DF3
 9DF3: (0E) fillPage(page=0, color=1)
-9DF6: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CF0 (bank1.mat)
-9DFA: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6D00 (bank1.mat)
-9DFE: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA8FA (bank1.mat)
-9E02: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC5BC (bank1.mat)
-9E06: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC5F4 (bank1.mat)
+9DF6: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CF0 (bank1.mat)
+9DFA: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6D00 (bank1.mat)
+9DFE: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA8FA (bank1.mat)
+9E02: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC5BC (bank1.mat)
+9E06: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC5F4 (bank1.mat)
 9E0A: (05) ret // RETURN FROM CALL
 
 9E0B: // func_9E0B
 9E0B: (0E) fillPage(page=0, color=1)
-9E0E: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE51A (bank1.mat)
+9E0E: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE51A (bank1.mat)
 9E12: (05) ret // RETURN FROM CALL
 9E13: (0E) fillPage(page=0, color=1)
-9E16: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CA8 (bank1.mat)
-9E1A: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6C4C (bank1.mat)
+9E16: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CA8 (bank1.mat)
+9E1A: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6C4C (bank1.mat)
 9E1E: (05) ret // RETURN FROM CALL
 
 9E1F: // func_9E1F
 9E1F: (0E) fillPage(page=0, color=1)
-9E22: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CC0 (bank1.mat)
-9E26: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CA8 (bank1.mat)
-9E2A: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA8FA (bank1.mat)
-9E2E: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC574 (bank1.mat)
-9E32: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC5B0 (bank1.mat)
+9E22: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CC0 (bank1.mat)
+9E26: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CA8 (bank1.mat)
+9E2A: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA8FA (bank1.mat)
+9E2E: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC574 (bank1.mat)
+9E32: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC5B0 (bank1.mat)
 9E36: (05) ret // RETURN FROM CALL
 
 9E37: // func_9E37
 9E37: (0E) fillPage(page=0, color=1)
-9E3A: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CC0 (bank1.mat)
-9E3E: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CA8 (bank1.mat)
-9E42: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA8FA (bank1.mat)
-9E46: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC574 (bank1.mat)
-9E4A: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC5B0 (bank1.mat)
-9E4E: (FD) drawShape(code=0xFD, x=160, y=100); // offset=0xFBC8 (bank1.mat)
+9E3A: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CC0 (bank1.mat)
+9E3E: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CA8 (bank1.mat)
+9E42: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA8FA (bank1.mat)
+9E46: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC574 (bank1.mat)
+9E4A: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC5B0 (bank1.mat)
+9E4E: (FD) drawShape(code=0xFD, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFBC8 (bank1.mat)
 9E52: (05) ret // RETURN FROM CALL
-9E53: (60) drawShape(code=0x60, x=4, y=255); // offset=0xE544 (bank1.mat)
+9E53: (60) drawShape(code=0x60, x=4, y=65518, zoom=64, polygons=polygons1); // offset=0xE544 (bank1.mat)
 
 9E59: // func_9E59
 9E59: (0E) fillPage(page=0, color=1)
-9E5C: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6CF0 (bank1.mat)
-9E60: (B6) drawShape(code=0xB6, x=160, y=100); // offset=0x6D00 (bank1.mat)
-9E64: (D4) drawShape(code=0xD4, x=160, y=100); // offset=0xA8FA (bank1.mat)
-9E68: (E2) drawShape(code=0xE2, x=160, y=100); // offset=0xC5BC (bank1.mat)
-9E6C: (EB) drawShape(code=0xEB, x=160, y=100); // offset=0xD790 (bank1.mat)
-9E70: (FD) drawShape(code=0xFD, x=160, y=100); // offset=0xFB90 (bank1.mat)
-9E74: (A5) drawShape(code=0xA5, x=58, y=100); // offset=0x4BCE (bank1.mat)
+9E5C: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6CF0 (bank1.mat)
+9E60: (B6) drawShape(code=0xB6, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x6D00 (bank1.mat)
+9E64: (D4) drawShape(code=0xD4, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xA8FA (bank1.mat)
+9E68: (E2) drawShape(code=0xE2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xC5BC (bank1.mat)
+9E6C: (EB) drawShape(code=0xEB, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xD790 (bank1.mat)
+9E70: (FD) drawShape(code=0xFD, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFB90 (bank1.mat)
+9E74: (A5) drawShape(code=0xA5, x=58, y=100, zoom=0, polygons=polygons1); // offset=0x4BCE (bank1.mat)
 9E78: (05) ret // RETURN FROM CALL
 9E79: (0E) fillPage(page=0, color=1)
-9E7C: (EE) drawShape(code=0xEE, x=160, y=100); // offset=0xDC6A (bank1.mat)
-9E80: (EE) drawShape(code=0xEE, x=160, y=100); // offset=0xDCD6 (bank1.mat)
+9E7C: (EE) drawShape(code=0xEE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDC6A (bank1.mat)
+9E80: (EE) drawShape(code=0xEE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDCD6 (bank1.mat)
 9E84: (05) ret // RETURN FROM CALL
 
 9E85: // func_9E85
 9E85: (0E) fillPage(page=0, color=11)
-9E88: (FC) drawShape(code=0xFC, x=160, y=100); // offset=0xF926 (bank1.mat)
+9E88: (FC) drawShape(code=0xFC, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF926 (bank1.mat)
 9E8C: (05) ret // RETURN FROM CALL
 
 9E8D: // func_9E8D
 9E8D: (0E) fillPage(page=0, color=0)
-9E90: (ED) drawShape(code=0xED, x=160, y=100); // offset=0xDB56 (bank1.mat)
+9E90: (ED) drawShape(code=0xED, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDB56 (bank1.mat)
 9E94: (05) ret // RETURN FROM CALL
 
 9E95: // func_9E95
 9E95: (0E) fillPage(page=0, color=0)
-9E98: (EE) drawShape(code=0xEE, x=160, y=100); // offset=0xDD2E (bank1.mat)
+9E98: (EE) drawShape(code=0xEE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDD2E (bank1.mat)
 9E9C: (05) ret // RETURN FROM CALL
 
 9E9D: // func_9E9D
 9E9D: (0E) fillPage(page=0, color=0)
-9EA0: (F1) drawShape(code=0xF1, x=160, y=100); // offset=0xE232 (bank1.mat)
+9EA0: (F1) drawShape(code=0xF1, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE232 (bank1.mat)
 9EA4: (05) ret // RETURN FROM CALL
 
 9EA5: // func_9EA5
 9EA5: (0E) fillPage(page=0, color=0)
-9EA8: (ED) drawShape(code=0xED, x=188, y=99); // offset=0xDA36 (bank1.mat)
-9EAC: (EF) drawShape(code=0xEF, x=188, y=99); // offset=0xDFD8 (bank1.mat)
+9EA8: (ED) drawShape(code=0xED, x=188, y=99, zoom=0, polygons=polygons1); // offset=0xDA36 (bank1.mat)
+9EAC: (EF) drawShape(code=0xEF, x=188, y=99, zoom=0, polygons=polygons1); // offset=0xDFD8 (bank1.mat)
 9EB0: (05) ret // RETURN FROM CALL
 
 9EB1: // func_9EB1
 9EB1: (0E) fillPage(page=0, color=0)
-9EB4: (F0) drawShape(code=0xF0, x=188, y=99); // offset=0xE03C (bank1.mat)
+9EB4: (F0) drawShape(code=0xF0, x=188, y=99, zoom=0, polygons=polygons1); // offset=0xE03C (bank1.mat)
 9EB8: (05) ret // RETURN FROM CALL
 
 9EB9: // func_9EB9
 9EB9: (0E) fillPage(page=0, color=0)
-9EBC: (F7) drawShape(code=0xF7, x=160, y=100); // offset=0xEF48 (bank1.mat)
+9EBC: (F7) drawShape(code=0xF7, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xEF48 (bank1.mat)
 9EC0: (05) ret // RETURN FROM CALL
 
 9EC1: // func_9EC1
 9EC1: (0E) fillPage(page=0, color=8)
-9EC4: (68) drawShape(code=0x68, x=160, y=229); // offset=0xF98A (bank1.mat)
-9EC9: (FD) drawShape(code=0xFD, x=160, y=100); // offset=0xFA38 (bank1.mat)
+9EC4: (68) drawShape(code=0x68, x=160, y=229, zoom=64, polygons=polygons1); // offset=0xF98A (bank1.mat)
+9EC9: (FD) drawShape(code=0xFD, x=160, y=100, zoom=64, polygons=polygons1); // offset=0xFA38 (bank1.mat)
 9ECD: (05) ret // RETURN FROM CALL
 
 9ECE: // func_9ECE
 9ECE: (0E) fillPage(page=0, color=0)
-9ED1: (F0) drawShape(code=0xF0, x=160, y=100); // offset=0xE05E (bank1.mat)
+9ED1: (F0) drawShape(code=0xF0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE05E (bank1.mat)
 9ED5: (05) ret // RETURN FROM CALL
 9ED6: loc_9ED6:
 9ED6: (00) VAR(0x22) = 185
@@ -14259,7 +14259,7 @@ A40A: (04) call(@33C8)
 A40D: (04) call(@33A7)
 A410: (07) jmp(@B3EC)
 A413: loc_A413:
-A413: (FE) drawShape(code=0xFE, x=160, y=100); // offset=0xFD8A (bank1.mat)
+A413: (FE) drawShape(code=0xFE, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xFD8A (bank1.mat)
 A417: (07) jmp(@B3EC)
 A41A: (11) removeTask // STOP SCRIPT TASK
 A41B: loc_A41B:
@@ -14285,8 +14285,8 @@ A462: (08) installTask(55, @1FDE)
 A466: (01) VAR(0xF8) = VAR(0xBB)
 A469: (14) VAR(0xF8) &= 12
 A46D: (0A) jmpIf(VAR(0xF8) == 0, @A47B)
-A473: (85) drawShape(code=0x85, x=108, y=153); // offset=0x0B18 (bank1.mat)
-A477: (FE) drawShape(code=0xFE, x=108, y=157); // offset=0xFC2A (bank1.mat)
+A473: (85) drawShape(code=0x85, x=108, y=153, zoom=0, polygons=polygons1); // offset=0x0B18 (bank1.mat)
+A477: (FE) drawShape(code=0xFE, x=108, y=157, zoom=0, polygons=polygons1); // offset=0xFC2A (bank1.mat)
 A47B: loc_A47B:
 A47B: (0A) jmpIf(VAR(0x01) > 320, @A4C0)
 A482: (01) VAR(0x02) = VAR(0x40)
@@ -14590,7 +14590,7 @@ A8AC: (04) call(@B266)
 A8AF: (00) VAR(0xE6) = 0
 A8B3: (18) playSound(res=102, freq=7, vol=0, channel=3)
 A8B9: (0A) jmpIf(VAR(0x01) < 0, @A8CA)
-A8BF: (EF) drawShape(code=0xEF, x=160, y=100); // offset=0xDE56 (bank1.mat)
+A8BF: (EF) drawShape(code=0xEF, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xDE56 (bank1.mat)
 A8C3: (00) VAR(0x43) = 293
 A8C7: (07) jmp(@A8E3)
 A8CA: loc_A8CA:
@@ -14879,7 +14879,7 @@ ACA5: (08) installTask(39, @1470)
 ACA9: (00) VAR(0x4A) = 1000
 ACAD: (07) jmp(@ACD2)
 ACB0: loc_ACB0:
-ACB0: (F8) drawShape(code=0xF8, x=160, y=100); // offset=0xF11E (bank1.mat)
+ACB0: (F8) drawShape(code=0xF8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF11E (bank1.mat)
 ACB4: (01) VAR(0xF8) = VAR(0xB4)
 ACB7: (14) VAR(0xF8) &= 32
 ACBB: (0A) jmpIf(VAR(0xF8) != 0, @ACD2)
@@ -14919,7 +14919,7 @@ AD2A: (04) call(@335F)
 AD2D: (08) installTask(27, @28A8)
 AD31: (07) jmp(@B3EC)
 AD34: loc_AD34:
-AD34: (F8) drawShape(code=0xF8, x=160, y=100); // offset=0xF11E (bank1.mat)
+AD34: (F8) drawShape(code=0xF8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xF11E (bank1.mat)
 AD38: (01) VAR(0xF8) = VAR(0xB4)
 AD3B: (14) VAR(0xF8) &= 32
 AD3F: (0A) jmpIf(VAR(0xF8) != 0, @B3EC)
@@ -14976,13 +14976,13 @@ ADF6: (01) VAR(0xF8) = VAR(0xB9)
 ADF9: (17) VAR(0xF8) >>= 8
 ADFD: (14) VAR(0xF8) &= 7
 AE01: (0A) jmpIf(VAR(0xF8) < 1, @B3EC)
-AE07: (F0) drawShape(code=0xF0, x=160, y=100); // offset=0xE0C4 (bank1.mat)
+AE07: (F0) drawShape(code=0xF0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE0C4 (bank1.mat)
 AE0B: (0A) jmpIf(VAR(0xF8) < 2, @B3EC)
-AE11: (F0) drawShape(code=0xF0, x=160, y=100); // offset=0xE112 (bank1.mat)
+AE11: (F0) drawShape(code=0xF0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE112 (bank1.mat)
 AE15: (0A) jmpIf(VAR(0xF8) < 3, @B3EC)
-AE1B: (F0) drawShape(code=0xF0, x=160, y=100); // offset=0xE132 (bank1.mat)
+AE1B: (F0) drawShape(code=0xF0, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE132 (bank1.mat)
 AE1F: (0A) jmpIf(VAR(0xF8) < 4, @B3EC)
-AE25: (F2) drawShape(code=0xF2, x=160, y=100); // offset=0xE5BE (bank1.mat)
+AE25: (F2) drawShape(code=0xF2, x=160, y=100, zoom=0, polygons=polygons1); // offset=0xE5BE (bank1.mat)
 AE29: (07) jmp(@B3EC)
 AE2C: loc_AE2C:
 AE2C: (00) VAR(0x46) = -4000
@@ -15069,7 +15069,7 @@ AF4A: (04) call(@26C9)
 AF4D: (08) installTask(1, @289B)
 AF51: (07) jmp(@B3EC)
 AF54: loc_AF54:
-AF54: (85) drawShape(code=0x85, x=180, y=149); // offset=0x0B18 (bank1.mat)
+AF54: (85) drawShape(code=0x85, x=180, y=149, zoom=0, polygons=polygons1); // offset=0x0B18 (bank1.mat)
 AF58: (08) installTask(1, @3BC9)
 AF5C: (08) installTask(3, @3D70)
 AF60: (07) jmp(@B3EC)
@@ -15175,7 +15175,7 @@ B0B4: (0C) changeTasksState(start=1,end=2,state=2)
 B0B8: (08) installTask(8, @2E27)
 B0BC: (08) installTask(60, @2F8F)
 B0C0: (0D) selectPage(page=3)
-B0C2: (A8) drawShape(code=0xA8, x=160, y=100); // offset=0x51A6 (bank1.mat)
+B0C2: (A8) drawShape(code=0xA8, x=160, y=100, zoom=0, polygons=polygons1); // offset=0x51A6 (bank1.mat)
 B0C6: (0D) selectPage(page=255)
 B0C8: (15) VAR(0xB0) |= 1
 B0CC: (05) ret // RETURN FROM CALL
@@ -15187,7 +15187,7 @@ B0DD: (00) VAR(0x13) = 112
 B0E1: (03) VAR(0x21) += 16
 B0E5: (03) VAR(0x27) += 40
 B0E9: (00) VAR(0x4B) = 32767
-B0ED: (5A) drawShape(code=0x5A, x=112, y=93); // offset=0x37E0 (bank1.mat)
+B0ED: (5A) drawShape(code=0x5A, x=VAR(0x70), y=93, zoom=90, polygons=polygons1); // offset=0x37E0 (bank1.mat)
 B0F3: (05) ret // RETURN FROM CALL
 B0F4: loc_B0F4:
 B0F4: (0A) jmpIf(VAR(0x1D) != 10, @B115)
@@ -15196,7 +15196,7 @@ B0FE: (00) VAR(0x13) = 112
 B102: (03) VAR(0x21) += 16
 B106: (03) VAR(0x27) += 40
 B10A: (00) VAR(0x49) = 32767
-B10E: (5A) drawShape(code=0x5A, x=110, y=93); // offset=0x37E0 (bank1.mat)
+B10E: (5A) drawShape(code=0x5A, x=VAR(0x6E), y=93, zoom=90, polygons=polygons1); // offset=0x37E0 (bank1.mat)
 B114: (05) ret // RETURN FROM CALL
 B115: loc_B115:
 B115: (0A) jmpIf(VAR(0x1D) != 12, @78B5)
@@ -15205,7 +15205,7 @@ B11F: (00) VAR(0x13) = 112
 B123: (03) VAR(0x21) += 16
 B127: (03) VAR(0x27) += 40
 B12B: (00) VAR(0x4D) = 32767
-B12F: (5A) drawShape(code=0x5A, x=114, y=93); // offset=0x37E0 (bank1.mat)
+B12F: (5A) drawShape(code=0x5A, x=VAR(0x72), y=93, zoom=90, polygons=polygons1); // offset=0x37E0 (bank1.mat)
 B135: (05) ret // RETURN FROM CALL
 B136: (11) removeTask // STOP SCRIPT TASK
 
@@ -15757,21 +15757,21 @@ B7EC: loc_B7EC:
 B7EC: (06) yieldTask // PAUSE SCRIPT TASK
 B7ED: (07) jmp(@B666)
 B7F0: (11) removeTask // STOP SCRIPT TASK
-B7F1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x448C (bank2.mat)
+B7F1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x448C (bank2.mat)
 B7F6: (06) yieldTask // PAUSE SCRIPT TASK
-B7F7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4528 (bank2.mat)
+B7F7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4528 (bank2.mat)
 B7FC: (03) VAR(0x01) += 6
 B800: (06) yieldTask // PAUSE SCRIPT TASK
-B801: (57) drawShape(code=0x57, x=1, y=2); // offset=0x45C0 (bank2.mat)
+B801: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x45C0 (bank2.mat)
 B806: (03) VAR(0x01) += 1
 B80A: (04) call(@B656)
 B80D: (06) yieldTask // PAUSE SCRIPT TASK
-B80E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4650 (bank2.mat)
+B80E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4650 (bank2.mat)
 B813: (06) yieldTask // PAUSE SCRIPT TASK
-B814: (57) drawShape(code=0x57, x=1, y=2); // offset=0x46D4 (bank2.mat)
+B814: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x46D4 (bank2.mat)
 B819: (03) VAR(0x01) += 3
 B81D: (06) yieldTask // PAUSE SCRIPT TASK
-B81E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4C40 (bank2.mat)
+B81E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4C40 (bank2.mat)
 B823: (03) VAR(0x01) += 5
 B827: (06) yieldTask // PAUSE SCRIPT TASK
 B828: (00) VAR(0x2A) = 15
@@ -15779,7 +15779,7 @@ B82C: (07) jmp(@B8A9)
 B82F: (11) removeTask // STOP SCRIPT TASK
 B830: loc_B830:
 B830: (06) yieldTask // PAUSE SCRIPT TASK
-B831: (57) drawShape(code=0x57, x=1, y=2); // offset=0x48D8 (bank2.mat)
+B831: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x48D8 (bank2.mat)
 B836: (03) VAR(0x01) += 3
 B83A: (06) yieldTask // PAUSE SCRIPT TASK
 B83B: (07) jmp(@B859)
@@ -15787,117 +15787,117 @@ B83E: loc_B83E:
 B83E: (03) VAR(0x01) += 2
 B842: (03) VAR(0x01) += 3
 B846: (06) yieldTask // PAUSE SCRIPT TASK
-B847: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4B4C (bank2.mat)
+B847: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4B4C (bank2.mat)
 B84C: (03) VAR(0x01) += 2
 B850: (03) VAR(0x01) += 1
 B854: (03) VAR(0x01) += 2
 B858: (06) yieldTask // PAUSE SCRIPT TASK
 B859: loc_B859:
 B859: (0A) jmpIf(VAR(0x67) == 37, @B893)
-B85F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x485C (bank2.mat)
+B85F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x485C (bank2.mat)
 B864: (03) VAR(0x01) += 3
 B868: (06) yieldTask // PAUSE SCRIPT TASK
-B869: (57) drawShape(code=0x57, x=1, y=2); // offset=0x46D4 (bank2.mat)
+B869: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x46D4 (bank2.mat)
 B86E: (03) VAR(0x01) -= 1
 B872: (06) yieldTask // PAUSE SCRIPT TASK
-B873: (57) drawShape(code=0x57, x=1, y=2); // offset=0x45C0 (bank2.mat)
+B873: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x45C0 (bank2.mat)
 B878: (03) VAR(0x01) -= 6
 B87C: (06) yieldTask // PAUSE SCRIPT TASK
-B87D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4528 (bank2.mat)
+B87D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4528 (bank2.mat)
 B882: (06) yieldTask // PAUSE SCRIPT TASK
-B883: (57) drawShape(code=0x57, x=1, y=2); // offset=0x448C (bank2.mat)
+B883: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x448C (bank2.mat)
 B888: (00) VAR(0x2A) = 15
 B88C: (04) call(@B651)
 B88F: (07) jmp(@C5E3)
 B892: (11) removeTask // STOP SCRIPT TASK
 B893: loc_B893:
-B893: (57) drawShape(code=0x57, x=1, y=2); // offset=0x485C (bank2.mat)
+B893: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x485C (bank2.mat)
 B898: (06) yieldTask // PAUSE SCRIPT TASK
 B899: (0A) jmpIf(VAR(0xFE) == 5, @B8A9)
 B89F: (0A) jmpIf(VAR(0xFE) == 6, @BA6F)
 B8A5: (07) jmp(@B893)
 B8A8: (11) removeTask // STOP SCRIPT TASK
 B8A9: loc_B8A9:
-B8A9: (57) drawShape(code=0x57, x=1, y=2); // offset=0x485C (bank2.mat)
+B8A9: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x485C (bank2.mat)
 B8AE: (03) VAR(0x01) += 2
 B8B2: (06) yieldTask // PAUSE SCRIPT TASK
 B8B3: (0A) jmpIf(VAR(0xFD) == 6, @BA59)
 B8B9: loc_B8B9:
 B8B9: (0A) jmpIf(VAR(0xFE) != 5, @B859)
-B8BF: (57) drawShape(code=0x57, x=1, y=2); // offset=0x47DC (bank2.mat)
+B8BF: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x47DC (bank2.mat)
 B8C4: (06) yieldTask // PAUSE SCRIPT TASK
 B8C5: (0A) jmpIf(VAR(0xFD) == 6, @BA4D)
 B8CB: loc_B8CB:
 B8CB: (0A) jmpIf(VAR(0xFE) != 5, @B859)
-B8D1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4754 (bank2.mat)
+B8D1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4754 (bank2.mat)
 B8D6: (03) VAR(0x01) += 1
 B8DA: (06) yieldTask // PAUSE SCRIPT TASK
 B8DB: (0A) jmpIf(VAR(0xFD) == 6, @BB1F)
 B8E1: loc_B8E1:
 B8E1: (0A) jmpIf(VAR(0xFE) != 5, @B859)
-B8E7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4BC4 (bank2.mat)
+B8E7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4BC4 (bank2.mat)
 B8EC: (03) VAR(0x01) += 2
 B8F0: (06) yieldTask // PAUSE SCRIPT TASK
 B8F1: (0A) jmpIf(VAR(0xFD) == 6, @BB09)
 B8F7: loc_B8F7:
 B8F7: (0A) jmpIf(VAR(0xFE) != 5, @B859)
-B8FD: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4B4C (bank2.mat)
+B8FD: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4B4C (bank2.mat)
 B902: (03) VAR(0x01) += 4
 B906: (06) yieldTask // PAUSE SCRIPT TASK
 B907: (0A) jmpIf(VAR(0xFD) == 6, @BAF3)
 B90D: loc_B90D:
-B90D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4ACC (bank2.mat)
+B90D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4ACC (bank2.mat)
 B912: (0A) jmpIf(VAR(0xFE) != 5, @B83E)
 B918: (03) VAR(0x01) += 3
 B91C: (06) yieldTask // PAUSE SCRIPT TASK
 B91D: (0A) jmpIf(VAR(0xFD) == 6, @BADD)
 B923: loc_B923:
-B923: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4A6C (bank2.mat)
+B923: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4A6C (bank2.mat)
 B928: (0A) jmpIf(VAR(0xFE) != 5, @B83E)
 B92E: (03) VAR(0x01) += 2
 B932: (06) yieldTask // PAUSE SCRIPT TASK
 B933: (0A) jmpIf(VAR(0xFD) == 6, @BAC7)
 B939: loc_B939:
-B939: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4A04 (bank2.mat)
+B939: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4A04 (bank2.mat)
 B93E: (0A) jmpIf(VAR(0xFE) != 5, @B83E)
 B944: (03) VAR(0x01) += 1
 B948: (06) yieldTask // PAUSE SCRIPT TASK
 B949: (0A) jmpIf(VAR(0xFD) == 6, @BAB1)
 B94F: loc_B94F:
-B94F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x49B0 (bank2.mat)
+B94F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x49B0 (bank2.mat)
 B954: (0A) jmpIf(VAR(0xFE) != 5, @B830)
 B95A: (03) VAR(0x01) += 2
 B95E: (06) yieldTask // PAUSE SCRIPT TASK
 B95F: (0A) jmpIf(VAR(0xFD) == 6, @BA9B)
 B965: loc_B965:
-B965: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4954 (bank2.mat)
+B965: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4954 (bank2.mat)
 B96A: (0A) jmpIf(VAR(0xFE) != 5, @B830)
 B970: (03) VAR(0x01) += 3
 B974: (06) yieldTask // PAUSE SCRIPT TASK
 B975: (0A) jmpIf(VAR(0xFD) == 6, @BA85)
 B97B: loc_B97B:
-B97B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x48D8 (bank2.mat)
+B97B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x48D8 (bank2.mat)
 B980: (03) VAR(0x01) += 2
 B984: (06) yieldTask // PAUSE SCRIPT TASK
 B985: (0A) jmpIf(VAR(0xFD) == 6, @BA6F)
 B98B: (0A) jmpIf(VAR(0xFE) != 5, @B859)
 B991: (07) jmp(@B8A9)
 B994: (11) removeTask // STOP SCRIPT TASK
-B995: (57) drawShape(code=0x57, x=1, y=2); // offset=0x57C4 (bank2.mat)
+B995: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x57C4 (bank2.mat)
 B99A: (06) yieldTask // PAUSE SCRIPT TASK
-B99B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5878 (bank2.mat)
+B99B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5878 (bank2.mat)
 B9A0: (03) VAR(0x01) -= 6
 B9A4: (06) yieldTask // PAUSE SCRIPT TASK
-B9A5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5944 (bank2.mat)
+B9A5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5944 (bank2.mat)
 B9AA: (03) VAR(0x01) -= 1
 B9AE: (04) call(@B656)
 B9B1: (06) yieldTask // PAUSE SCRIPT TASK
-B9B2: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5A08 (bank2.mat)
+B9B2: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5A08 (bank2.mat)
 B9B7: (06) yieldTask // PAUSE SCRIPT TASK
-B9B8: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5AAC (bank2.mat)
+B9B8: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5AAC (bank2.mat)
 B9BD: (03) VAR(0x01) -= 3
 B9C1: (06) yieldTask // PAUSE SCRIPT TASK
-B9C2: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5B4C (bank2.mat)
+B9C2: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5B4C (bank2.mat)
 B9C7: (03) VAR(0x01) -= 5
 B9CB: (06) yieldTask // PAUSE SCRIPT TASK
 B9CC: (00) VAR(0x2A) = 15
@@ -15905,7 +15905,7 @@ B9D0: (07) jmp(@BA4D)
 B9D3: (11) removeTask // STOP SCRIPT TASK
 B9D4: loc_B9D4:
 B9D4: (06) yieldTask // PAUSE SCRIPT TASK
-B9D5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4ACC (bank2.mat)
+B9D5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4ACC (bank2.mat)
 B9DA: (03) VAR(0x01) -= 3
 B9DE: (06) yieldTask // PAUSE SCRIPT TASK
 B9DF: (07) jmp(@B9FD)
@@ -15913,97 +15913,97 @@ B9E2: loc_B9E2:
 B9E2: (03) VAR(0x01) -= 2
 B9E6: (03) VAR(0x01) -= 3
 B9EA: (06) yieldTask // PAUSE SCRIPT TASK
-B9EB: (57) drawShape(code=0x57, x=1, y=2); // offset=0x485C (bank2.mat)
+B9EB: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x485C (bank2.mat)
 B9F0: (03) VAR(0x01) -= 2
 B9F4: (03) VAR(0x01) -= 1
 B9F8: (03) VAR(0x01) -= 2
 B9FC: (06) yieldTask // PAUSE SCRIPT TASK
 B9FD: loc_B9FD:
 B9FD: (0A) jmpIf(VAR(0x67) == 37, @BA37)
-BA03: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4BC4 (bank2.mat)
+BA03: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4BC4 (bank2.mat)
 BA08: (03) VAR(0x01) -= 3
 BA0C: (06) yieldTask // PAUSE SCRIPT TASK
-BA0D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5AAC (bank2.mat)
+BA0D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5AAC (bank2.mat)
 BA12: (03) VAR(0x01) += 1
 BA16: (06) yieldTask // PAUSE SCRIPT TASK
-BA17: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5944 (bank2.mat)
+BA17: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5944 (bank2.mat)
 BA1C: (03) VAR(0x01) += 6
 BA20: (06) yieldTask // PAUSE SCRIPT TASK
-BA21: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5878 (bank2.mat)
+BA21: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5878 (bank2.mat)
 BA26: (06) yieldTask // PAUSE SCRIPT TASK
-BA27: (57) drawShape(code=0x57, x=1, y=2); // offset=0x57C4 (bank2.mat)
+BA27: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x57C4 (bank2.mat)
 BA2C: (00) VAR(0x2A) = 15
 BA30: (04) call(@B64C)
 BA33: (07) jmp(@C543)
 BA36: (11) removeTask // STOP SCRIPT TASK
 BA37: loc_BA37:
-BA37: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4BC4 (bank2.mat)
+BA37: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4BC4 (bank2.mat)
 BA3C: (06) yieldTask // PAUSE SCRIPT TASK
 BA3D: (0A) jmpIf(VAR(0xFE) == 5, @B8E1)
 BA43: (0A) jmpIf(VAR(0xFE) == 6, @BA4D)
 BA49: (07) jmp(@BA37)
 BA4C: (11) removeTask // STOP SCRIPT TASK
 BA4D: loc_BA4D:
-BA4D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4754 (bank2.mat)
+BA4D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4754 (bank2.mat)
 BA52: (06) yieldTask // PAUSE SCRIPT TASK
 BA53: (0A) jmpIf(VAR(0xFD) == 5, @B8B9)
 BA59: loc_BA59:
 BA59: (0A) jmpIf(VAR(0xFE) != 6, @B9FD)
-BA5F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x47DC (bank2.mat)
+BA5F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x47DC (bank2.mat)
 BA64: (03) VAR(0x01) -= 2
 BA68: (06) yieldTask // PAUSE SCRIPT TASK
 BA69: (0A) jmpIf(VAR(0xFD) == 5, @B8A9)
 BA6F: loc_BA6F:
 BA6F: (0A) jmpIf(VAR(0xFE) != 6, @B9FD)
-BA75: (57) drawShape(code=0x57, x=1, y=2); // offset=0x485C (bank2.mat)
+BA75: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x485C (bank2.mat)
 BA7A: (03) VAR(0x01) -= 2
 BA7E: (06) yieldTask // PAUSE SCRIPT TASK
 BA7F: (0A) jmpIf(VAR(0xFD) == 5, @B97B)
 BA85: loc_BA85:
-BA85: (57) drawShape(code=0x57, x=1, y=2); // offset=0x48D8 (bank2.mat)
+BA85: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x48D8 (bank2.mat)
 BA8A: (0A) jmpIf(VAR(0xFE) != 6, @B9E2)
 BA90: (03) VAR(0x01) -= 3
 BA94: (06) yieldTask // PAUSE SCRIPT TASK
 BA95: (0A) jmpIf(VAR(0xFD) == 5, @B965)
 BA9B: loc_BA9B:
-BA9B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4954 (bank2.mat)
+BA9B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4954 (bank2.mat)
 BAA0: (0A) jmpIf(VAR(0xFE) != 6, @B9E2)
 BAA6: (03) VAR(0x01) -= 2
 BAAA: (06) yieldTask // PAUSE SCRIPT TASK
 BAAB: (0A) jmpIf(VAR(0xFD) == 5, @B94F)
 BAB1: loc_BAB1:
-BAB1: (57) drawShape(code=0x57, x=1, y=2); // offset=0x49B0 (bank2.mat)
+BAB1: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x49B0 (bank2.mat)
 BAB6: (0A) jmpIf(VAR(0xFE) != 6, @B9E2)
 BABC: (03) VAR(0x01) -= 1
 BAC0: (06) yieldTask // PAUSE SCRIPT TASK
 BAC1: (0A) jmpIf(VAR(0xFD) == 5, @B939)
 BAC7: loc_BAC7:
-BAC7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4A04 (bank2.mat)
+BAC7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4A04 (bank2.mat)
 BACC: (0A) jmpIf(VAR(0xFE) != 6, @B9D4)
 BAD2: (03) VAR(0x01) -= 2
 BAD6: (06) yieldTask // PAUSE SCRIPT TASK
 BAD7: (0A) jmpIf(VAR(0xFD) == 5, @B923)
 BADD: loc_BADD:
-BADD: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4A6C (bank2.mat)
+BADD: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4A6C (bank2.mat)
 BAE2: (0A) jmpIf(VAR(0xFE) != 6, @B9D4)
 BAE8: (03) VAR(0x01) -= 3
 BAEC: (06) yieldTask // PAUSE SCRIPT TASK
 BAED: (0A) jmpIf(VAR(0xFD) == 5, @B90D)
 BAF3: loc_BAF3:
-BAF3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4ACC (bank2.mat)
+BAF3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4ACC (bank2.mat)
 BAF8: (0A) jmpIf(VAR(0xFE) != 6, @B9D4)
 BAFE: (03) VAR(0x01) -= 4
 BB02: (06) yieldTask // PAUSE SCRIPT TASK
 BB03: (0A) jmpIf(VAR(0xFD) == 5, @B8F7)
 BB09: loc_BB09:
 BB09: (0A) jmpIf(VAR(0xFE) != 6, @B9FD)
-BB0F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4B4C (bank2.mat)
+BB0F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4B4C (bank2.mat)
 BB14: (03) VAR(0x01) -= 2
 BB18: (06) yieldTask // PAUSE SCRIPT TASK
 BB19: (0A) jmpIf(VAR(0xFD) == 5, @B8E1)
 BB1F: loc_BB1F:
 BB1F: (0A) jmpIf(VAR(0xFE) != 6, @B9FD)
-BB25: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4BC4 (bank2.mat)
+BB25: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4BC4 (bank2.mat)
 BB2A: (03) VAR(0x01) -= 1
 BB2E: (06) yieldTask // PAUSE SCRIPT TASK
 BB2F: (0A) jmpIf(VAR(0xFD) == 5, @B8CB)
@@ -16042,7 +16042,7 @@ BB7D: (11) removeTask // STOP SCRIPT TASK
 
 BB7E: // START OF SCRIPT TASK
 BB7E: (03) VAR(0x01) -= 4
-BB82: (57) drawShape(code=0x57, x=1, y=2); // offset=0x09F6 (bank2.mat)
+BB82: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x09F6 (bank2.mat)
 BB87: (03) VAR(0x01) += 1
 BB8B: (06) yieldTask // PAUSE SCRIPT TASK
 
@@ -16178,7 +16178,7 @@ BD11: (11) removeTask // STOP SCRIPT TASK
 
 BD12: // START OF SCRIPT TASK
 BD12: (03) VAR(0x01) += 0
-BD16: (57) drawShape(code=0x57, x=1, y=2); // offset=0x09F6 (bank2.mat)
+BD16: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x09F6 (bank2.mat)
 BD1B: (03) VAR(0x01) += 3
 BD1F: (06) yieldTask // PAUSE SCRIPT TASK
 
@@ -16321,7 +16321,7 @@ BEC3: (11) removeTask // STOP SCRIPT TASK
 
 BEC4: // START OF SCRIPT TASK
 BEC4: (03) VAR(0x01) -= 4
-BEC8: (54) drawShape(code=0x54, x=1, y=2); // offset=0x02C0 (bank1.mat)
+BEC8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x02C0 (bank1.mat)
 BECD: (03) VAR(0x01) += 1
 BED1: (0A) jmpIf(VAR(0xFD) == 0, @BEBC)
 BED7: (06) yieldTask // PAUSE SCRIPT TASK
@@ -16404,7 +16404,7 @@ BFAA: (07) jmp(@BE71)
 BFAD: (11) removeTask // STOP SCRIPT TASK
 
 BFAE: // START OF SCRIPT TASK
-BFAE: (54) drawShape(code=0x54, x=1, y=2); // offset=0x02C0 (bank1.mat)
+BFAE: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x02C0 (bank1.mat)
 BFB3: (03) VAR(0x01) += 3
 BFB7: (0A) jmpIf(VAR(0xFD) == 0, @BFA6)
 BFBD: (06) yieldTask // PAUSE SCRIPT TASK
@@ -16478,7 +16478,7 @@ C086: (00) VAR(0x2A) = 32
 C08A: (03) VAR(0x01) -= 1
 C08E: (04) call(@7449)
 C091: (03) VAR(0x01) -= 3
-C095: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0E1E (bank1.mat)
+C095: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0E1E (bank1.mat)
 C09A: (03) VAR(0x01) -= 1
 C09E: loc_C09E:
 C09E: (06) yieldTask // PAUSE SCRIPT TASK
@@ -16487,10 +16487,10 @@ C0A5: (04) call(@9380)
 C0A8: (0A) jmpIf(VAR(0xFE) == 0, @C09E)
 C0AE: (06) yieldTask // PAUSE SCRIPT TASK
 C0AF: (03) VAR(0x01) += 2
-C0B3: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0E1E (bank1.mat)
+C0B3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0E1E (bank1.mat)
 C0B8: (03) VAR(0x01) += 2
 C0BC: (06) yieldTask // PAUSE SCRIPT TASK
-C0BD: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0648 (bank1.mat)
+C0BD: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0648 (bank1.mat)
 C0C2: (00) VAR(0x63) = 1
 C0C6: (00) VAR(0x0A) = 1
 C0CA: (07) jmp(@BCB1)
@@ -16498,7 +16498,7 @@ C0CD: (11) removeTask // STOP SCRIPT TASK
 C0CE: loc_C0CE:
 C0CE: (0A) jmpIf(VAR(0x0F) != 0, @C107)
 C0D4: (03) VAR(0x01) -= 2
-C0D8: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0EBC (bank1.mat)
+C0D8: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0EBC (bank1.mat)
 C0DD: (01) VAR(0x21) = VAR(0x01)
 C0E0: (01) VAR(0x27) = VAR(0x02)
 C0E3: (03) VAR(0x21) -= 30
@@ -16506,7 +16506,7 @@ C0E7: (03) VAR(0x27) -= 39
 C0EB: (04) call(@5B64)
 C0EE: (06) yieldTask // PAUSE SCRIPT TASK
 C0EF: (03) VAR(0x01) += 1
-C0F3: (54) drawShape(code=0x54, x=1, y=2); // offset=0x0E1E (bank1.mat)
+C0F3: (54) drawShape(code=0x54, x=VAR(0x01), y=VAR(0x02), zoom=64, polygons=polygons1); // offset=0x0E1E (bank1.mat)
 C0F8: (03) VAR(0x01) += 1
 C0FC: (0A) jmpIf(VAR(0xFE) != 128, @C09E)
 C102: (08) installTask(23, @6AB2)
@@ -16528,50 +16528,50 @@ C129: // START OF SCRIPT TASK
 C129: loc_C129:
 C129: (0A) jmpIf(VAR(0xFD) == 9, @C29D)
 C12F: (00) VAR(0x63) = 100
-C133: (57) drawShape(code=0x57, x=1, y=2); // offset=0x52C0 (bank2.mat)
+C133: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x52C0 (bank2.mat)
 C138: (06) yieldTask // PAUSE SCRIPT TASK
-C139: (57) drawShape(code=0x57, x=1, y=2); // offset=0x52E0 (bank2.mat)
+C139: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x52E0 (bank2.mat)
 C13E: (06) yieldTask // PAUSE SCRIPT TASK
-C13F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5300 (bank2.mat)
+C13F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5300 (bank2.mat)
 C144: (06) yieldTask // PAUSE SCRIPT TASK
 C145: (04) call(@B660)
-C148: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5320 (bank2.mat)
+C148: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5320 (bank2.mat)
 C14D: (03) VAR(0x01) -= 5
 C151: (06) yieldTask // PAUSE SCRIPT TASK
-C152: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5340 (bank2.mat)
+C152: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5340 (bank2.mat)
 C157: (03) VAR(0x01) -= 7
 C15B: (06) yieldTask // PAUSE SCRIPT TASK
-C15C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5360 (bank2.mat)
+C15C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5360 (bank2.mat)
 C161: (03) VAR(0x01) -= 13
 C165: (06) yieldTask // PAUSE SCRIPT TASK
-C166: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5380 (bank2.mat)
+C166: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5380 (bank2.mat)
 C16B: (03) VAR(0x01) -= 12
 C16F: (00) VAR(0x34) = -2
 C173: (03) VAR(0x01) -= 15
 C177: (04) call(@706D)
 C17A: (06) yieldTask // PAUSE SCRIPT TASK
 C17B: (03) VAR(0x01) += 15
-C17F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x53C0 (bank2.mat)
+C17F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x53C0 (bank2.mat)
 C184: (03) VAR(0x01) -= 2
 C188: (03) VAR(0x01) -= 15
 C18C: (06) yieldTask // PAUSE SCRIPT TASK
 C18D: (03) VAR(0x01) += 15
-C191: (57) drawShape(code=0x57, x=1, y=2); // offset=0x53E0 (bank2.mat)
+C191: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x53E0 (bank2.mat)
 C196: (03) VAR(0x01) -= 7
 C19A: (04) call(@B642)
 C19D: (03) VAR(0x01) -= 12
 C1A1: (06) yieldTask // PAUSE SCRIPT TASK
 C1A2: (03) VAR(0x01) += 12
-C1A6: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5400 (bank2.mat)
+C1A6: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5400 (bank2.mat)
 C1AB: (03) VAR(0x01) -= 4
 C1AF: (03) VAR(0x01) -= 7
 C1B3: (06) yieldTask // PAUSE SCRIPT TASK
 C1B4: (03) VAR(0x01) += 7
-C1B8: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5420 (bank2.mat)
+C1B8: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5420 (bank2.mat)
 C1BD: (18) playSound(res=96, freq=20, vol=64, channel=1)
 C1C3: (03) VAR(0x01) -= 7
 C1C7: (06) yieldTask // PAUSE SCRIPT TASK
-C1C8: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5444 (bank2.mat)
+C1C8: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5444 (bank2.mat)
 C1CD: (06) yieldTask // PAUSE SCRIPT TASK
 C1CE: (00) VAR(0x63) = 1
 C1D2: (07) jmp(@BCBE)
@@ -16590,29 +16590,29 @@ C1F0: loc_C1F0:
 C1F0: (0A) jmpIf(VAR(0xFD) == 9, @C364)
 C1F6: (04) call(@B660)
 C1F9: (08) installTask(21, @1470)
-C1FD: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5360 (bank2.mat)
+C1FD: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5360 (bank2.mat)
 C202: (03) VAR(0x01) -= 13
 C206: (03) VAR(0x02) -= 2
 C20A: (06) yieldTask // PAUSE SCRIPT TASK
-C20B: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5380 (bank2.mat)
+C20B: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5380 (bank2.mat)
 C210: (03) VAR(0x01) -= 12
 C214: (06) yieldTask // PAUSE SCRIPT TASK
-C215: (57) drawShape(code=0x57, x=1, y=2); // offset=0x53A0 (bank2.mat)
+C215: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x53A0 (bank2.mat)
 C21A: (03) VAR(0x01) -= 12
 C21E: (03) VAR(0x02) += 1
 C222: (06) yieldTask // PAUSE SCRIPT TASK
-C223: (57) drawShape(code=0x57, x=1, y=2); // offset=0x53A0 (bank2.mat)
+C223: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x53A0 (bank2.mat)
 C228: (03) VAR(0x01) -= 12
 C22C: (03) VAR(0x02) += 1
 C230: (06) yieldTask // PAUSE SCRIPT TASK
-C231: (57) drawShape(code=0x57, x=1, y=2); // offset=0x53C0 (bank2.mat)
+C231: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x53C0 (bank2.mat)
 C236: (00) VAR(0x34) = -5
 C23A: (03) VAR(0x01) -= 15
 C23E: (04) call(@706D)
 C241: (03) VAR(0x01) -= 2
 C245: (06) yieldTask // PAUSE SCRIPT TASK
 C246: (03) VAR(0x01) += 15
-C24A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x53E0 (bank2.mat)
+C24A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x53E0 (bank2.mat)
 C24F: (03) VAR(0x01) -= 7
 C253: (04) call(@B642)
 C256: (03) VAR(0x01) -= 12
@@ -16622,15 +16622,15 @@ C25F: (03) VAR(0x01) -= 5
 C263: (18) playSound(res=96, freq=20, vol=64, channel=1)
 C269: (0A) jmpIf(VAR(0xFA) == 1, @BF38)
 C26F: (03) VAR(0x01) += 5
-C273: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5400 (bank2.mat)
+C273: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5400 (bank2.mat)
 C278: (03) VAR(0x01) -= 4
 C27C: (03) VAR(0x01) -= 7
 C280: (06) yieldTask // PAUSE SCRIPT TASK
 C281: (03) VAR(0x01) += 7
-C285: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5420 (bank2.mat)
+C285: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5420 (bank2.mat)
 C28A: (03) VAR(0x01) -= 7
 C28E: (06) yieldTask // PAUSE SCRIPT TASK
-C28F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5444 (bank2.mat)
+C28F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5444 (bank2.mat)
 C294: (06) yieldTask // PAUSE SCRIPT TASK
 C295: (00) VAR(0x63) = 1
 C299: (07) jmp(@BCBE)
@@ -16640,50 +16640,50 @@ C29D: // START OF SCRIPT TASK
 C29D: loc_C29D:
 C29D: (0A) jmpIf(VAR(0xFD) == 10, @C129)
 C2A3: (00) VAR(0x63) = 100
-C2A7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4D98 (bank2.mat)
+C2A7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4D98 (bank2.mat)
 C2AC: (06) yieldTask // PAUSE SCRIPT TASK
-C2AD: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4DE4 (bank2.mat)
+C2AD: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4DE4 (bank2.mat)
 C2B2: (06) yieldTask // PAUSE SCRIPT TASK
-C2B3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4E30 (bank2.mat)
+C2B3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4E30 (bank2.mat)
 C2B8: (06) yieldTask // PAUSE SCRIPT TASK
 C2B9: (04) call(@B65B)
-C2BC: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4E7C (bank2.mat)
+C2BC: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4E7C (bank2.mat)
 C2C1: (03) VAR(0x01) += 5
 C2C5: (06) yieldTask // PAUSE SCRIPT TASK
-C2C6: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4EC8 (bank2.mat)
+C2C6: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4EC8 (bank2.mat)
 C2CB: (03) VAR(0x01) += 7
 C2CF: (06) yieldTask // PAUSE SCRIPT TASK
-C2D0: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4F14 (bank2.mat)
+C2D0: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4F14 (bank2.mat)
 C2D5: (03) VAR(0x01) += 13
 C2D9: (06) yieldTask // PAUSE SCRIPT TASK
-C2DA: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4F68 (bank2.mat)
+C2DA: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4F68 (bank2.mat)
 C2DF: (03) VAR(0x01) += 12
 C2E3: (00) VAR(0x34) = 2
 C2E7: (03) VAR(0x01) += 15
 C2EB: (04) call(@706D)
 C2EE: (06) yieldTask // PAUSE SCRIPT TASK
 C2EF: (03) VAR(0x01) -= 15
-C2F3: (57) drawShape(code=0x57, x=1, y=2); // offset=0x500C (bank2.mat)
+C2F3: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x500C (bank2.mat)
 C2F8: (03) VAR(0x01) += 2
 C2FC: (03) VAR(0x01) += 15
 C300: (06) yieldTask // PAUSE SCRIPT TASK
 C301: (03) VAR(0x01) -= 15
-C305: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5058 (bank2.mat)
+C305: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5058 (bank2.mat)
 C30A: (03) VAR(0x01) += 7
 C30E: (04) call(@B647)
 C311: (03) VAR(0x01) += 12
 C315: (06) yieldTask // PAUSE SCRIPT TASK
 C316: (03) VAR(0x01) -= 12
-C31A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x50A8 (bank2.mat)
+C31A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x50A8 (bank2.mat)
 C31F: (03) VAR(0x01) += 4
 C323: (03) VAR(0x01) += 7
 C327: (06) yieldTask // PAUSE SCRIPT TASK
 C328: (03) VAR(0x01) -= 7
 C32C: (18) playSound(res=96, freq=20, vol=64, channel=1)
-C332: (57) drawShape(code=0x57, x=1, y=2); // offset=0x50F8 (bank2.mat)
+C332: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x50F8 (bank2.mat)
 C337: (03) VAR(0x01) += 7
 C33B: (06) yieldTask // PAUSE SCRIPT TASK
-C33C: (57) drawShape(code=0x57, x=1, y=2); // offset=0x514C (bank2.mat)
+C33C: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x514C (bank2.mat)
 C341: (06) yieldTask // PAUSE SCRIPT TASK
 C342: (00) VAR(0x63) = 2
 C346: (07) jmp(@BE7E)
@@ -16702,29 +16702,29 @@ C364: loc_C364:
 C364: (0A) jmpIf(VAR(0xFD) == 10, @C1F0)
 C36A: (04) call(@B65B)
 C36D: (08) installTask(21, @1470)
-C371: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4F14 (bank2.mat)
+C371: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4F14 (bank2.mat)
 C376: (03) VAR(0x01) += 13
 C37A: (03) VAR(0x02) -= 2
 C37E: (06) yieldTask // PAUSE SCRIPT TASK
-C37F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4F68 (bank2.mat)
+C37F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4F68 (bank2.mat)
 C384: (03) VAR(0x01) += 12
 C388: (06) yieldTask // PAUSE SCRIPT TASK
-C389: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4FBC (bank2.mat)
+C389: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4FBC (bank2.mat)
 C38E: (03) VAR(0x01) += 12
 C392: (03) VAR(0x02) += 1
 C396: (06) yieldTask // PAUSE SCRIPT TASK
-C397: (57) drawShape(code=0x57, x=1, y=2); // offset=0x4FBC (bank2.mat)
+C397: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x4FBC (bank2.mat)
 C39C: (03) VAR(0x01) += 12
 C3A0: (03) VAR(0x02) += 1
 C3A4: (06) yieldTask // PAUSE SCRIPT TASK
-C3A5: (57) drawShape(code=0x57, x=1, y=2); // offset=0x500C (bank2.mat)
+C3A5: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x500C (bank2.mat)
 C3AA: (00) VAR(0x34) = 5
 C3AE: (03) VAR(0x01) += 15
 C3B2: (04) call(@706D)
 C3B5: (03) VAR(0x01) += 2
 C3B9: (06) yieldTask // PAUSE SCRIPT TASK
 C3BA: (03) VAR(0x01) -= 15
-C3BE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x5058 (bank2.mat)
+C3BE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x5058 (bank2.mat)
 C3C3: (03) VAR(0x01) += 7
 C3C7: (04) call(@B647)
 C3CA: (03) VAR(0x01) += 12
@@ -16734,15 +16734,15 @@ C3D3: (03) VAR(0x01) += 5
 C3D7: (18) playSound(res=96, freq=20, vol=64, channel=1)
 C3DD: (0A) jmpIf(VAR(0xFA) == 1, @C026)
 C3E3: (03) VAR(0x01) -= 5
-C3E7: (57) drawShape(code=0x57, x=1, y=2); // offset=0x50A8 (bank2.mat)
+C3E7: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x50A8 (bank2.mat)
 C3EC: (03) VAR(0x01) += 4
 C3F0: (03) VAR(0x01) += 7
 C3F4: (06) yieldTask // PAUSE SCRIPT TASK
 C3F5: (03) VAR(0x01) -= 7
-C3F9: (57) drawShape(code=0x57, x=1, y=2); // offset=0x50F8 (bank2.mat)
+C3F9: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x50F8 (bank2.mat)
 C3FE: (03) VAR(0x01) += 7
 C402: (06) yieldTask // PAUSE SCRIPT TASK
-C403: (57) drawShape(code=0x57, x=1, y=2); // offset=0x514C (bank2.mat)
+C403: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x514C (bank2.mat)
 C408: (06) yieldTask // PAUSE SCRIPT TASK
 C409: (00) VAR(0x63) = 2
 C40D: (07) jmp(@BE7E)
@@ -16753,7 +16753,7 @@ C411: (04) call(@B647)
 C414: (00) VAR(0x2A) = 32
 C418: (04) call(@7449)
 C41B: (03) VAR(0x01) += 4
-C41F: (57) drawShape(code=0x57, x=1, y=2); // offset=0x36D2 (bank2.mat)
+C41F: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x36D2 (bank2.mat)
 C424: (03) VAR(0x01) += 1
 C428: loc_C428:
 C428: (06) yieldTask // PAUSE SCRIPT TASK
@@ -16762,10 +16762,10 @@ C42F: (04) call(@9164)
 C432: (0A) jmpIf(VAR(0xFE) == 0, @C428)
 C438: (06) yieldTask // PAUSE SCRIPT TASK
 C439: (03) VAR(0x01) -= 2
-C43D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x36D2 (bank2.mat)
+C43D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x36D2 (bank2.mat)
 C442: (03) VAR(0x01) -= 2
 C446: (06) yieldTask // PAUSE SCRIPT TASK
-C447: (57) drawShape(code=0x57, x=1, y=2); // offset=0x15DC (bank2.mat)
+C447: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x15DC (bank2.mat)
 C44C: (00) VAR(0x63) = 2
 C450: (00) VAR(0x0A) = 4
 C454: (07) jmp(@BE71)
@@ -16773,7 +16773,7 @@ C457: (11) removeTask // STOP SCRIPT TASK
 C458: loc_C458:
 C458: (0A) jmpIf(VAR(0x0F) != 0, @C491)
 C45E: (03) VAR(0x01) += 2
-C462: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3858 (bank2.mat)
+C462: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3858 (bank2.mat)
 C467: (01) VAR(0x21) = VAR(0x01)
 C46A: (01) VAR(0x27) = VAR(0x02)
 C46D: (03) VAR(0x21) += 30
@@ -16781,7 +16781,7 @@ C471: (03) VAR(0x27) -= 39
 C475: (04) call(@5BE0)
 C478: (06) yieldTask // PAUSE SCRIPT TASK
 C479: (03) VAR(0x01) -= 1
-C47D: (57) drawShape(code=0x57, x=1, y=2); // offset=0x36D2 (bank2.mat)
+C47D: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x36D2 (bank2.mat)
 C482: (03) VAR(0x01) -= 1
 C486: (0A) jmpIf(VAR(0xFE) != 128, @C428)
 C48C: (08) installTask(23, @6B1B)
@@ -16819,7 +16819,7 @@ C4E0: loc_C4E0:
 C4E0: (0A) jmpIf(VAR(0x0F) != 0, @C51C)
 C4E6: (03) VAR(0x01) -= 3
 C4EA: (04) call(@7449)
-C4ED: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3ADC (bank2.mat)
+C4ED: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3ADC (bank2.mat)
 C4F2: (01) VAR(0x21) = VAR(0x01)
 C4F5: (01) VAR(0x27) = VAR(0x02)
 C4F8: (03) VAR(0x21) -= 30
@@ -16827,7 +16827,7 @@ C4FC: (03) VAR(0x27) -= 22
 C500: (04) call(@5B64)
 C503: (06) yieldTask // PAUSE SCRIPT TASK
 C504: (03) VAR(0x01) += 2
-C508: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3B10 (bank2.mat)
+C508: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3B10 (bank2.mat)
 C50D: (03) VAR(0x01) += 1
 C511: (0A) jmpIf(VAR(0xFE) != 132, @C543)
 C517: (08) installTask(23, @6AB2)
@@ -16843,9 +16843,9 @@ C529: (00) VAR(0x2A) = 32
 C52D: (03) VAR(0x01) -= 1
 C531: (04) call(@7449)
 C534: (03) VAR(0x01) += 3
-C538: (57) drawShape(code=0x57, x=1, y=2); // offset=0x17A8 (bank2.mat)
+C538: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x17A8 (bank2.mat)
 C53D: (06) yieldTask // PAUSE SCRIPT TASK
-C53E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x3B10 (bank2.mat)
+C53E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x3B10 (bank2.mat)
 C543: loc_C543:
 C543: (06) yieldTask // PAUSE SCRIPT TASK
 C544: (0A) jmpIf(VAR(0xFE) == 132, @C4E0)
@@ -16854,7 +16854,7 @@ C550: (04) call(@9362)
 C553: (0A) jmpIf(VAR(0xFE) == 4, @C543)
 C559: (06) yieldTask // PAUSE SCRIPT TASK
 C55A: (03) VAR(0x01) -= 2
-C55E: (57) drawShape(code=0x57, x=1, y=2); // offset=0x17CC (bank2.mat)
+C55E: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x17CC (bank2.mat)
 C563: (00) VAR(0x63) = 1
 C567: (00) VAR(0x0A) = 3
 C56B: (07) jmp(@BCB1)
@@ -16872,7 +16872,7 @@ C584: loc_C584:
 C584: (0A) jmpIf(VAR(0x0F) != 0, @C5C0)
 C58A: (03) VAR(0x01) += 3
 C58E: (04) call(@7449)
-C591: (57) drawShape(code=0x57, x=1, y=2); // offset=0x389E (bank2.mat)
+C591: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x389E (bank2.mat)
 C596: (01) VAR(0x21) = VAR(0x01)
 C599: (01) VAR(0x27) = VAR(0x02)
 C59C: (03) VAR(0x21) += 30
@@ -16880,7 +16880,7 @@ C5A0: (03) VAR(0x27) -= 22
 C5A4: (04) call(@5BE0)
 C5A7: (06) yieldTask // PAUSE SCRIPT TASK
 C5A8: (03) VAR(0x01) -= 2
-C5AC: (57) drawShape(code=0x57, x=1, y=2); // offset=0x38D2 (bank2.mat)
+C5AC: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x38D2 (bank2.mat)
 C5B1: (03) VAR(0x01) -= 1
 C5B5: (0A) jmpIf(VAR(0xFE) != 132, @C5E3)
 C5BB: (08) installTask(23, @6B1B)
@@ -16895,9 +16895,9 @@ C5CD: loc_C5CD:
 C5CD: (00) VAR(0x2A) = 32
 C5D1: (04) call(@7449)
 C5D4: (03) VAR(0x01) -= 2
-C5D8: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1600 (bank2.mat)
+C5D8: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1600 (bank2.mat)
 C5DD: (06) yieldTask // PAUSE SCRIPT TASK
-C5DE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x38D2 (bank2.mat)
+C5DE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x38D2 (bank2.mat)
 C5E3: loc_C5E3:
 C5E3: (06) yieldTask // PAUSE SCRIPT TASK
 C5E4: (0A) jmpIf(VAR(0xFE) == 132, @C584)
@@ -16906,7 +16906,7 @@ C5F0: (04) call(@9146)
 C5F3: (0A) jmpIf(VAR(0xFD) == 4, @C5E3)
 C5F9: (06) yieldTask // PAUSE SCRIPT TASK
 C5FA: (03) VAR(0x01) += 2
-C5FE: (57) drawShape(code=0x57, x=1, y=2); // offset=0x1664 (bank2.mat)
+C5FE: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x1664 (bank2.mat)
 C603: (00) VAR(0x63) = 2
 C607: (00) VAR(0x0A) = 3
 C60B: (07) jmp(@BE71)
@@ -16920,7 +16920,7 @@ C616: (0A) jmpIf(VAR(0x0A) != 0, @C5CD)
 C61C: (00) VAR(0x63) = 2
 C620: (07) jmp(@BE71)
 C623: (11) removeTask // STOP SCRIPT TASK
-C624: (57) drawShape(code=0x57, x=1, y=2); // offset=0x09F6 (bank2.mat)
+C624: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x09F6 (bank2.mat)
 C629: (11) removeTask // STOP SCRIPT TASK
-C62A: (57) drawShape(code=0x57, x=1, y=2); // offset=0x0BDE (bank2.mat)
+C62A: (57) drawShape(code=0x57, x=VAR(0x01), y=VAR(0x02), polygons=polygons2); // offset=0x0BDE (bank2.mat)
 C62F: (11) removeTask // STOP SCRIPT TASK
