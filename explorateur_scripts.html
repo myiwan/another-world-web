@@ -49,6 +49,13 @@
     .link-chip:hover{filter:brightness(1.25)}
     .code-line{font-family:monospace;font-size:.82rem;padding:3px 6px;border-radius:3px;white-space:pre-wrap;overflow-wrap:anywhere}
     .code-line.highlight{background:rgba(244,63,94,.25)}
+    /* Points d'arrêt du debugger */
+    .code-line.breakpoint{background:#542323;border-left:4px solid #ff4545;color:#fff;cursor:pointer}
+    .code-line.breakpoint::before{content:"● ";color:#ff4545}
+    .code-line.breakpoint .addr{color:#ffb4b4}
+    .code-line{cursor:pointer}
+    .code-line:hover{background:rgba(255,255,255,.07)}
+    .code-line.breakpoint:hover{background:#713030}
     .addr{color:var(--muted)}
     .empty{color:var(--muted);font-size:.9rem;padding:12px}
     #dropzone{position:fixed;inset:0;background:rgba(15,23,42,.95);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
@@ -83,7 +90,7 @@
     </div>
   </div>
   <header>
-    <h1>Another World VM — Explorateur de Scripts</h1>
+    <h1>Another World VM — Explorateur de Flux</h1>
     <div class="controls">
       <span id="stats" style="font-size:.8rem;color:var(--muted);margin-right:10px"></span>
       <button class="btn secondary" id="openSource" disabled>Ouvrir le fichier source</button>
@@ -157,8 +164,49 @@ const KNOWN_VARS = {
 let parsedBlocks=Object.create(null), varMap=Object.create(null), activeBlock=null, activeVar=null;
 let sourceText='', sourceFileName='';
 let graphTransform={x:0,y:0,scale:1}, graphNodes=[], graphEdges=[];
+const debuggerBreakpoints = new Set();
 const $=id=>document.getElementById(id);
 const dropzone=$('dropzone'), fileInput=$('fileInput');
+
+// Synchronisation des points d'arrêt avec le debugger du jeu.
+function debuggerHasBreakpoint(pc){
+  return debuggerBreakpoints.has(pc);
+}
+function toggleDebuggerBreakpoint(pc){
+  // Mise à jour immédiate : l'explorateur reste utilisable même hors du jeu.
+  if(debuggerBreakpoints.has(pc))debuggerBreakpoints.delete(pc);
+  else debuggerBreakpoints.add(pc);
+  refreshScriptBreakpoints();
+
+  // Si l'explorateur est intégré au jeu, on transmet aussi le changement.
+  if(window.parent && window.parent !== window){
+    window.parent.postMessage({
+      source:'AW_EXPLORER',
+      action:'toggleBreakpoint',
+      pc:pc
+    },'*');
+  }
+}
+function refreshScriptBreakpoints(){
+  if(activeBlock)selectBlock(activeBlock);
+}
+window.addEventListener('message',event=>{
+  const msg=event.data;
+  if(!msg || msg.source!=='AW_DEBUGGER')return;
+  if(msg.action==='breakpoints'){
+    debuggerBreakpoints.clear();
+    (msg.breakpoints||[]).forEach(pc=>debuggerBreakpoints.add(Number(pc)));
+    refreshScriptBreakpoints();
+  }
+});
+
+// Demande des points d'arrêt déjà présents dans le jeu.
+if(window.parent && window.parent !== window){
+  window.parent.postMessage({source:'AW_EXPLORER',action:'getBreakpoints'},'*');
+  setTimeout(()=>{
+    window.parent.postMessage({source:'AW_EXPLORER',action:'getBreakpoints'},'*');
+  },300);
+}
 
 window.addEventListener('dragover',e=>{e.preventDefault();dropzone.classList.remove('hidden')});
 window.addEventListener('dragleave',e=>{
@@ -280,7 +328,17 @@ function selectBlock(address){
   if(b.jmps.length)c.appendChild(createCard('Sauts', [...new Set(b.jmps.map(x=>x.target))].map(t=>({label:`→ @${t}`,cls:'jmp',onClick:()=>selectBlock(t)}))));
   if(b.vars.size)c.appendChild(createCard('Variables lues / modifiées',[...b.vars].sort().map(v=>({label:`${v}${KNOWN_VARS[v]?' • '+KNOWN_VARS[v]:''}`,cls:'var',onClick:()=>selectVar(v)}))));
   const card=document.createElement('div');card.className='card';const title=document.createElement('div');title.className='card-title';title.textContent=`Instructions (${b.lines.length} lignes)`;card.appendChild(title);
-  b.lines.forEach(line=>{const row=document.createElement('div');row.className='code-line';const a=document.createElement('span');a.className='addr';a.textContent=`${line.addr}: `;const code=document.createElement('span');code.textContent=line.code;row.append(a,code);card.appendChild(row)});
+  b.lines.forEach(line=>{
+    const row=document.createElement('div');
+    const pc=parseInt(line.addr,16);
+    row.className='code-line'+(debuggerHasBreakpoint(pc)?' breakpoint':'');
+    const a=document.createElement('span');a.className='addr';a.textContent=`${line.addr}: `;
+    const code=document.createElement('span');code.textContent=line.code;
+    row.append(a,code);
+    row.title=`Adresse bytecode : 0x${line.addr}\\nCliquer pour activer/désactiver le point d'arrêt.`;
+    row.addEventListener('click',()=>toggleDebuggerBreakpoint(pc));
+    card.appendChild(row);
+  });
   if(!b.lines.length)addEmptyMessage(card,'Aucune instruction reconnue dans ce bloc.');c.appendChild(card);
   highlightGraphNode(address);
 }

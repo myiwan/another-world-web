@@ -2435,9 +2435,8 @@
         onGameStop: onGameStop
     };
 
-
     // ==========================================================
-    // COMMUNICATION AVEC L'EXPLORATEUR EXTERNE
+    // COMMUNICATION AVEC LES EXPLORATEURS EXTERNES
     // ==========================================================
 
     function sendExplorerMessage(event, data) {
@@ -2477,15 +2476,22 @@
         }
 
 
-        // Vérifier que le message provient de l'iframe explorateur.
+        // Vérifier que le message provient d'un des deux explorateurs.
 
-        var frame = $("explorerFrame");
+        var shapeFrame = $("explorerFrame");
+        var scriptFrame = $("scriptExplorerFrame");
 
-        if (
-            frame &&
-            frame.contentWindow &&
-            event.source !== frame.contentWindow
-        ) {
+        var fromShapeExplorer =
+            shapeFrame &&
+            shapeFrame.contentWindow &&
+            event.source === shapeFrame.contentWindow;
+
+        var fromScriptExplorer =
+            scriptFrame &&
+            scriptFrame.contentWindow &&
+            event.source === scriptFrame.contentWindow;
+
+        if (!fromShapeExplorer && !fromScriptExplorer) {
             return;
         }
 
@@ -2494,27 +2500,52 @@
 
             var pc = Number(msg.pc);
 
-            // Vérification élargie pour éviter le blocage si le nom du tableau diffère
-            var targetCode = typeof bytecode !== "undefined" ? bytecode : (typeof code !== "undefined" ? code : null);
+            var targetCode =
+                typeof bytecode !== "undefined"
+                    ? bytecode
+                    : (typeof code !== "undefined" ? code : null);
 
-            if (!Number.isInteger(pc) || pc < 0 || (targetCode && pc >= targetCode.length)) {
-                console.warn("AW_DEBUGGER : Impossible de poser le point d'arrêt à l'adresse 0x" + hex4(pc));
+            if (
+                !Number.isInteger(pc) ||
+                pc < 0 ||
+                (targetCode && pc >= targetCode.length)
+            ) {
+
+                console.warn(
+                    "AW_DEBUGGER : Impossible de poser le point d'arrêt à l'adresse 0x" +
+                    hex4(pc)
+                );
+
                 return;
             }
 
+
             if (DBG.breakpoints.has(pc)) {
+
                 DBG.breakpoints.delete(pc);
+
             } else {
+
                 var err = addBreakpoint(pc, "");
+
                 if (err !== "") {
-                    console.warn("AW_DEBUGger : breakpoint invalide", err);
+
+                    console.warn(
+                        "AW_DEBUGGER : breakpoint invalide",
+                        err
+                    );
+
                     return;
                 }
             }
 
+
             sendExplorerMessage(event, {
+
                 source: "AW_DEBUGGER",
+
                 action: "breakpoints",
+
                 breakpoints: getBreakpointList()
             });
 
@@ -2535,7 +2566,6 @@
         }
 
     });
-
 
     // ==========================================================
     // INITIALISATION
