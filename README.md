@@ -80,6 +80,10 @@ Il est donc recommandé d'utiliser une version récente de votre navigateur afin
 
 <img width="1556" height="816" alt="image" src="https://github.com/user-attachments/assets/a567fd39-b7a8-45bd-8625-de4a6729e9e7" />
 
+### Explorateur de scripts avec point d'arrêt (adresse 0x001E et 0x0030) 
+
+<img width="1554" height="807" alt="image" src="https://github.com/user-attachments/assets/10fcd8a3-c72a-4344-a382-8278cbc768ab" />
+
 ### Débogueur avec le point d'arrêt (adresse 0x2267)
 
 <img width="1879" height="959" alt="Débogueur avec point d'arrêt" src="https://github.com/user-attachments/assets/368011c6-c7cf-4d29-9fd1-7a953b3a01e8" />
