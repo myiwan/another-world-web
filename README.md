@@ -18,11 +18,11 @@ Cette version enrichit le projet original avec plusieurs fonctionnalités dédi�
 
 Le projet comprend également les fichiers sources **.asm** correspondant aux scripts des différents niveaux.
 
-Ces scripts ont été désassemblés à l'aide de l'outil **disasm.cpp**, développé par Grégory Montoir.
+Ces scripts ont été désassemblés à l'aide de l'outil **disasm.cpp**, développé par Grégory Montoir mais **modifié** pour corriger un problème lié aux variables dans **drawshape(..)**
 
-L'outil est également fourni dans ce projet.
+Ce programme corrigé est également fourni dans ce projet.
 
-[Consulter le code source de disasm.cpp](https://github.com/cyxx/rawgl/tree/master/tools/disasm)
+[Consulter le code source original de disasm.cpp](https://github.com/cyxx/rawgl/tree/master/tools/disasm)
 
 
 ## FICHIERS DE DONNÉES
